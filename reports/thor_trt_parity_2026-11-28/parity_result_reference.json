@@ -1,0 +1,775 @@
+{
+ "date_utc": "2026-11-28T21:49:52Z",
+ "board": "jetson-agx-thor",
+ "protocol": "reports/thor_trt_parity_2026-11-28/PROTOCOL.md",
+ "model": "gr00t_synria_thor_v6_merged40k checkpoint-40000",
+ "dataset": "synria_e46_lerobot_v21",
+ "n_obs": 20,
+ "mode": "n17_full_pipeline",
+ "versions": {
+  "python": "3.12.3",
+  "torch": "2.10.0",
+  "torch_cuda": "13.0",
+  "tensorrt": "10.15.1.29",
+  "gpu": "NVIDIA Thor"
+ },
+ "summary": {
+  "min_cosine": 0.9999558818449211,
+  "median_cosine": 0.9999890391113384,
+  "max_linf": 0.036796897649765015,
+  "max_linf_per_key": {
+   "arm": 0.036796897649765015,
+   "gripper": 0.00038037123158574104
+  },
+  "max_floor_linf": 0.0,
+  "gate": "pass if min_cosine > 0.999; drift if > 0.99; else fail (fixed in PROTOCOL.md)",
+  "verdict": "pass",
+  "eager_other_noise_max_linf_per_key": {
+   "arm": 4.074249625205994,
+   "gripper": 0.00950000062584877
+  },
+  "eager_other_noise_min_cosine": 0.08296858255643214
+ },
+ "rows": [
+  {
+   "traj_idx": 0,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999890895901495,
+    "l1_mean": 0.002436594924631663,
+    "linf": 0.024531275033950806,
+    "linf_per_key": {
+     "arm": 0.024531275033950806,
+     "gripper": 5.566410254687071e-05
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999997,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.8460475644413255,
+    "l1_mean": 0.3341974951355269,
+    "linf": 1.7294531762599945,
+    "linf_per_key": {
+     "arm": 1.7294531762599945,
+     "gripper": 0.008739258395507932
+    }
+   }
+  },
+  {
+   "traj_idx": 1,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999956860436886,
+    "l1_mean": 0.001508863196420407,
+    "linf": 0.010898351669311523,
+    "linf_per_key": {
+     "arm": 0.010898351669311523,
+     "gripper": 3.7109421100467443e-05
+    }
+   },
+   "eager_floor": {
+    "cosine": 1.0,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9074171318113629,
+    "l1_mean": 0.2597154001527997,
+    "linf": 1.4740136712789536,
+    "linf_per_key": {
+     "arm": 1.4740136712789536,
+     "gripper": 0.00950000062584877
+    }
+   }
+  },
+  {
+   "traj_idx": 2,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999889886325273,
+    "l1_mean": 0.0034091334709955845,
+    "linf": 0.02179694175720215,
+    "linf_per_key": {
+     "arm": 0.02179694175720215,
+     "gripper": 5.566398613154888e-05
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999998,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.577329464938468,
+    "l1_mean": 0.5884813608656145,
+    "linf": 2.7027426958084106,
+    "linf_per_key": {
+     "arm": 2.7027426958084106,
+     "gripper": 0.00950000062584877
+    }
+   }
+  },
+  {
+   "traj_idx": 3,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999955213240972,
+    "l1_mean": 0.0019752846918663636,
+    "linf": 0.014225006103515625,
+    "linf_per_key": {
+     "arm": 0.014225006103515625,
+     "gripper": 1.8554710550233722e-05
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999996,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9852979241096748,
+    "l1_mean": 0.11910517662278153,
+    "linf": 1.4044141173362732,
+    "linf_per_key": {
+     "arm": 1.4044141173362732,
+     "gripper": 0.00831250059127342
+    }
+   }
+  },
+  {
+   "traj_idx": 4,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999888419341096,
+    "l1_mean": 0.002870070472738462,
+    "linf": 0.027153775095939636,
+    "linf_per_key": {
+     "arm": 0.027153775095939636,
+     "gripper": 9.277346543967724e-05
+    }
+   },
+   "eager_floor": {
+    "cosine": 1.0000000000000002,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9767756360807991,
+    "l1_mean": 0.13430221239639195,
+    "linf": 1.3950001001358032,
+    "linf_per_key": {
+     "arm": 1.3950001001358032,
+     "gripper": 0.009444336559681688
+    }
+   }
+  },
+  {
+   "traj_idx": 5,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999929148592464,
+    "l1_mean": 0.0021071864539408125,
+    "linf": 0.010898470878601074,
+    "linf_per_key": {
+     "arm": 0.010898470878601074,
+     "gripper": 1.855473965406418e-05
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999993,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9370599686617687,
+    "l1_mean": 0.19426220092282165,
+    "linf": 1.4059472978115082,
+    "linf_per_key": {
+     "arm": 1.4059472978115082,
+     "gripper": 0.0020966799929738045
+    }
+   }
+  },
+  {
+   "traj_idx": 6,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999934869684822,
+    "l1_mean": 0.0021192213316680863,
+    "linf": 0.015332043170928955,
+    "linf_per_key": {
+     "arm": 0.015332043170928955,
+     "gripper": 0.0
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999997,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9903506329721674,
+    "l1_mean": 0.09480478055775166,
+    "linf": 0.5458202958106995,
+    "linf_per_key": {
+     "arm": 0.5458202958106995,
+     "gripper": 0.00029687490314245224
+    }
+   }
+  },
+  {
+   "traj_idx": 7,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999664768314909,
+    "l1_mean": 0.0043049736705143005,
+    "linf": 0.036796897649765015,
+    "linf_per_key": {
+     "arm": 0.036796897649765015,
+     "gripper": 0.0
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999994,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.45844408597473507,
+    "l1_mean": 0.599643904341292,
+    "linf": 3.1437164545059204,
+    "linf_per_key": {
+     "arm": 3.1437164545059204,
+     "gripper": 0.009351563116069883
+    }
+   }
+  },
+  {
+   "traj_idx": 8,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999920142246832,
+    "l1_mean": 0.002196356581407599,
+    "linf": 0.02454376220703125,
+    "linf_per_key": {
+     "arm": 0.02454376220703125,
+     "gripper": 1.855473965406418e-05
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999998,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.8078608918694441,
+    "l1_mean": 0.40400266090000514,
+    "linf": 1.6252018213272095,
+    "linf_per_key": {
+     "arm": 1.6252018213272095,
+     "gripper": 1.855473965406418e-05
+    }
+   }
+  },
+  {
+   "traj_idx": 9,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999558818449211,
+    "l1_mean": 0.00560184893515725,
+    "linf": 0.03269529342651367,
+    "linf_per_key": {
+     "arm": 0.03269529342651367,
+     "gripper": 0.00011132843792438507
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999993,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.5638861767909458,
+    "l1_mean": 0.5425614086061614,
+    "linf": 2.8517578840255737,
+    "linf_per_key": {
+     "arm": 2.8517578840255737,
+     "gripper": 0.009351563116069883
+    }
+   }
+  },
+  {
+   "traj_idx": 10,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999933389505681,
+    "l1_mean": 0.0019864539560217054,
+    "linf": 0.014225006103515625,
+    "linf_per_key": {
+     "arm": 0.014225006103515625,
+     "gripper": 1.8554695998318493e-05
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999999,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9790858381328484,
+    "l1_mean": 0.1477992960272445,
+    "linf": 0.7298047542572021,
+    "linf_per_key": {
+     "arm": 0.7298047542572021,
+     "gripper": 0.00031542970100417733
+    }
+   }
+  },
+  {
+   "traj_idx": 11,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999937526441792,
+    "l1_mean": 0.002244044049632521,
+    "linf": 0.02262812852859497,
+    "linf_per_key": {
+     "arm": 0.02262812852859497,
+     "gripper": 0.0003432617522776127
+    }
+   },
+   "eager_floor": {
+    "cosine": 1.0,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9552810314786809,
+    "l1_mean": 0.2136592567761113,
+    "linf": 1.5914648547768593,
+    "linf_per_key": {
+     "arm": 1.5914648547768593,
+     "gripper": 0.00950000062584877
+    }
+   }
+  },
+  {
+   "traj_idx": 12,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.999991618542545,
+    "l1_mean": 0.00216151712811552,
+    "linf": 0.01227182149887085,
+    "linf_per_key": {
+     "arm": 0.01227182149887085,
+     "gripper": 0.0
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999991,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9502282230836789,
+    "l1_mean": 0.15085278676997405,
+    "linf": 1.715654343366623,
+    "linf_per_key": {
+     "arm": 1.715654343366623,
+     "gripper": 1.855473965406418e-05
+    }
+   }
+  },
+  {
+   "traj_idx": 13,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999757828871045,
+    "l1_mean": 0.0033963238711294252,
+    "linf": 0.024531245231628418,
+    "linf_per_key": {
+     "arm": 0.024531245231628418,
+     "gripper": 0.0
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999989,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.705548931785819,
+    "l1_mean": 0.43165467439348504,
+    "linf": 1.7631836533546448,
+    "linf_per_key": {
+     "arm": 1.7631836533546448,
+     "gripper": 0.009425781870959327
+    }
+   }
+  },
+  {
+   "traj_idx": 14,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999910468895563,
+    "l1_mean": 0.0025954342804084263,
+    "linf": 0.012271881103515625,
+    "linf_per_key": {
+     "arm": 0.012271881103515625,
+     "gripper": 3.710936289280653e-05
+    }
+   },
+   "eager_floor": {
+    "cosine": 1.0,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9454209763015555,
+    "l1_mean": 0.21978412043466733,
+    "linf": 1.1069726645946503,
+    "linf_per_key": {
+     "arm": 1.1069726645946503,
+     "gripper": 0.009388672493514605
+    }
+   }
+  },
+  {
+   "traj_idx": 15,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999585605730006,
+    "l1_mean": 0.003643591124273371,
+    "linf": 0.021796882152557373,
+    "linf_per_key": {
+     "arm": 0.021796882152557373,
+     "gripper": 1.855473965406418e-05
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999996,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.5331541910762887,
+    "l1_mean": 0.4731209081437555,
+    "linf": 1.891919881105423,
+    "linf_per_key": {
+     "arm": 1.891919881105423,
+     "gripper": 0.0005195308476686478
+    }
+   }
+  },
+  {
+   "traj_idx": 16,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.999986711112159,
+    "l1_mean": 0.002093439325108193,
+    "linf": 0.016347646713256836,
+    "linf_per_key": {
+     "arm": 0.016347646713256836,
+     "gripper": 0.0
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999996,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.08296858255643214,
+    "l1_mean": 0.7282383114616096,
+    "linf": 4.074249625205994,
+    "linf_per_key": {
+     "arm": 4.074249625205994,
+     "gripper": 0.0
+    }
+   }
+  },
+  {
+   "traj_idx": 17,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999796990572298,
+    "l1_mean": 0.0035978613347538158,
+    "linf": 0.02179694175720215,
+    "linf_per_key": {
+     "arm": 0.02179694175720215,
+     "gripper": 1.855473965406418e-05
+    }
+   },
+   "eager_floor": {
+    "cosine": 1.0,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9248004290789884,
+    "l1_mean": 0.22453417550349286,
+    "linf": 1.4494922161102295,
+    "linf_per_key": {
+     "arm": 1.4494922161102295,
+     "gripper": 0.006197266047820449
+    }
+   }
+  },
+  {
+   "traj_idx": 18,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999676191273262,
+    "l1_mean": 0.004234269424671311,
+    "linf": 0.03269529342651367,
+    "linf_per_key": {
+     "arm": 0.03269529342651367,
+     "gripper": 0.00038037123158574104
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999997,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9093069610063492,
+    "l1_mean": 0.18565966925945077,
+    "linf": 1.9944140315055847,
+    "linf_per_key": {
+     "arm": 1.9944140315055847,
+     "gripper": 0.00940722692757845
+    }
+   }
+  },
+  {
+   "traj_idx": 19,
+   "noise_shape": [
+    1,
+    40,
+    132
+   ],
+   "noise_dtype": "torch.bfloat16",
+   "trt_noise_source": "init_actions",
+   "trt_vs_eager": {
+    "cosine": 0.9999840110666178,
+    "l1_mean": 0.002913637181336526,
+    "linf": 0.018407702445983887,
+    "linf_per_key": {
+     "arm": 0.018407702445983887,
+     "gripper": 0.0002597663551568985
+    }
+   },
+   "eager_floor": {
+    "cosine": 0.9999999999999993,
+    "l1_mean": 0.0,
+    "linf": 0.0,
+    "linf_per_key": {
+     "arm": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "eager_other_noise": {
+    "cosine": 0.9533267127572889,
+    "l1_mean": 0.13153512805729406,
+    "linf": 1.950234442949295,
+    "linf_per_key": {
+     "arm": 1.950234442949295,
+     "gripper": 0.0012246090918779373
+    }
+   }
+  }
+ ]
+}

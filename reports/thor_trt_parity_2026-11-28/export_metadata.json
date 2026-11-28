@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "model_version": "n1d7",
+  "sa_seq_len": 41,
+  "vl_seq_len": 151,
+  "llm_seq_len": 151,
+  "llm_hidden_size": 2048,
+  "num_deepstack": 3,
+  "num_vis_tokens": 128,
+  "num_patches": 512,
+  "num_merged_patches": 128,
+  "action_horizon": 40,
+  "max_action_dim": 132,
+  "max_state_dim": 132,
+  "state_history_length": 1,
+  "hidden_size": 1024,
+  "input_embedding_dim": 1536,
+  "backbone_embedding_dim": 2048,
+  "embodiment_tag": "EmbodimentTag.NEW_EMBODIMENT",
+  "export_mode": "full_pipeline",
+  "precision": "bf16",
+  "batch_size": 1,
+  "vit_grid_thw": [
+    [
+      1,
+      16,
+      16
+    ],
+    [
+      1,
+      16,
+      16
+    ]
+  ]
+}

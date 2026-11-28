@@ -1,0 +1,183 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.0.0
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/opt/gr00t-venv/lib/python3.12/site-packages/albumentations/__init__.py:13: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.18). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
+  check_for_updates()
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLForConditionalGeneration is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLVisionModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLTextModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+/workspace/gr00t/model/modules/dit.py:255: FutureWarning: Accessing config attribute `compute_dtype` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'compute_dtype' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.compute_dtype'.
+  embedding_dim=self.inner_dim, compute_dtype=self.compute_dtype
+/workspace/gr00t/model/modules/dit.py:286: FutureWarning: Accessing config attribute `output_dim` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'output_dim' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.output_dim'.
+  self.proj_out_2 = nn.Linear(self.inner_dim, self.output_dim)
+2026-11-28 21:49:30,088 - INFO - Using AlternateVLDiT for diffusion model
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Total number of DiT parameters:  1091722240
+Total number of SelfAttentionTransformer parameters:  201433088
+Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 51.15it/s]
+2026-11-28 21:49:37,331 - INFO - 
+Preparing observation from trajectory 0...
+2026-11-28 21:49:37,554 - INFO -   Observation prepared
+2026-11-28 21:49:37,555 - INFO - 
+Preparing observation from trajectory 1...
+2026-11-28 21:49:37,631 - INFO -   Observation prepared
+2026-11-28 21:49:37,631 - INFO - 
+Preparing observation from trajectory 2...
+2026-11-28 21:49:38,002 - INFO -   Observation prepared
+2026-11-28 21:49:38,003 - INFO - 
+Preparing observation from trajectory 3...
+2026-11-28 21:49:38,078 - INFO -   Observation prepared
+2026-11-28 21:49:38,078 - INFO - 
+Preparing observation from trajectory 4...
+2026-11-28 21:49:38,155 - INFO -   Observation prepared
+2026-11-28 21:49:38,156 - INFO - 
+Preparing observation from trajectory 5...
+2026-11-28 21:49:38,306 - INFO -   Observation prepared
+2026-11-28 21:49:38,307 - INFO - 
+Preparing observation from trajectory 6...
+2026-11-28 21:49:38,486 - INFO -   Observation prepared
+2026-11-28 21:49:38,486 - INFO - 
+Preparing observation from trajectory 7...
+2026-11-28 21:49:38,548 - INFO -   Observation prepared
+2026-11-28 21:49:38,549 - INFO - 
+Preparing observation from trajectory 8...
+2026-11-28 21:49:38,612 - INFO -   Observation prepared
+2026-11-28 21:49:38,613 - INFO - 
+Preparing observation from trajectory 9...
+2026-11-28 21:49:38,924 - INFO -   Observation prepared
+2026-11-28 21:49:38,925 - INFO - 
+Preparing observation from trajectory 10...
+2026-11-28 21:49:39,025 - INFO -   Observation prepared
+2026-11-28 21:49:39,025 - INFO - 
+Preparing observation from trajectory 11...
+2026-11-28 21:49:39,276 - INFO -   Observation prepared
+2026-11-28 21:49:39,277 - INFO - 
+Preparing observation from trajectory 12...
+2026-11-28 21:49:39,344 - INFO -   Observation prepared
+2026-11-28 21:49:39,345 - INFO - 
+Preparing observation from trajectory 13...
+2026-11-28 21:49:39,430 - INFO -   Observation prepared
+2026-11-28 21:49:39,430 - INFO - 
+Preparing observation from trajectory 14...
+2026-11-28 21:49:39,491 - INFO -   Observation prepared
+2026-11-28 21:49:39,492 - INFO - 
+Preparing observation from trajectory 15...
+2026-11-28 21:49:39,596 - INFO -   Observation prepared
+2026-11-28 21:49:39,596 - INFO - 
+Preparing observation from trajectory 16...
+2026-11-28 21:49:39,669 - INFO -   Observation prepared
+2026-11-28 21:49:39,669 - INFO - 
+Preparing observation from trajectory 17...
+2026-11-28 21:49:39,747 - INFO -   Observation prepared
+2026-11-28 21:49:39,747 - INFO - 
+Preparing observation from trajectory 18...
+2026-11-28 21:49:39,827 - INFO -   Observation prepared
+2026-11-28 21:49:39,827 - INFO - 
+Preparing observation from trajectory 19...
+2026-11-28 21:49:39,894 - INFO -   Observation prepared
+Loading ViT engine: /out/trt/engines/vit.engine
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/vit.engine
+Inputs: 1
+   0. pixel_values: 512x1536 [torch.float32]
+Outputs: 2
+   0. image_embeds: 128x2048 [torch.float32]
+   1. deepstack_features: 3x128x2048 [torch.float32]
+=============================================
+  Deleted PyTorch ViT (replaced by TRT engine)
+Loading LLM engine: /out/trt/engines/llm_bf16.engine
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/llm_bf16.engine
+Inputs: 7
+   0. inputs_embeds: 1x-1x2048 [torch.bfloat16]
+   1. attention_mask: 1x-1 [torch.int64]
+   2. position_ids: 3x1x-1 [torch.int64]
+   3. visual_pos_masks: 1x-1 [torch.bool]
+   4. deepstack_0: 128x2048 [torch.bfloat16]
+   5. deepstack_1: 128x2048 [torch.bfloat16]
+   6. deepstack_2: 128x2048 [torch.bfloat16]
+Outputs: 1
+   0. embeddings: 1x-1x2048 [torch.bfloat16]
+=============================================
+  Deleted PyTorch LLM layers (replaced by TRT engine)
+Loading VL Self-Attention engine: /out/trt/engines/vl_self_attention.engine
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/vl_self_attention.engine
+Inputs: 1
+   0. hidden_states: 1x-1x2048 [torch.bfloat16]
+Outputs: 1
+   0. output: 1x-1x2048 [torch.bfloat16]
+=============================================
+  Deleted PyTorch vl_self_attention (replaced by TRT engine)
+Loading action head engines from: /out/trt/engines
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/state_encoder.engine
+Inputs: 2
+   0. state: 1x1x132 [torch.bfloat16]
+   1. embodiment_id: 1 [torch.int64]
+Outputs: 1
+   0. output: 1x1x1536 [torch.bfloat16]
+=============================================
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/action_encoder.engine
+Inputs: 3
+   0. actions: 1x40x132 [torch.bfloat16]
+   1. timesteps: 1 [torch.int64]
+   2. embodiment_id: 1 [torch.int64]
+Outputs: 1
+   0. output: 1x40x1536 [torch.bfloat16]
+=============================================
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/dit_bf16.engine
+Inputs: 5
+   0. sa_embs: 1x41x1536 [torch.bfloat16]
+   1. vl_embs: 1x-1x2048 [torch.bfloat16]
+   2. timestep: 1 [torch.int64]
+   3. image_mask: 1x-1 [torch.bool]
+   4. backbone_attention_mask: 1x-1 [torch.bool]
+Outputs: 1
+   0. output: 1x41x1024 [torch.bfloat16]
+=============================================
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/action_decoder.engine
+Inputs: 2
+   0. model_output: 1x41x1024 [torch.bfloat16]
+   1. embodiment_id: 1 [torch.int64]
+Outputs: 1
+   0. output: 1x41x132 [torch.bfloat16]
+=============================================
+N1.7 full-pipeline TRT engines loaded.
+  ViT: TRT | LLM: TRT | Action Head: TRT
+{"traj_idx": 0, "cosine": 0.9999890895901495, "linf": 0.024531275033950806, "floor_linf": 0.0}
+{"traj_idx": 1, "cosine": 0.9999956860436886, "linf": 0.010898351669311523, "floor_linf": 0.0}
+{"traj_idx": 2, "cosine": 0.9999889886325273, "linf": 0.02179694175720215, "floor_linf": 0.0}
+{"traj_idx": 3, "cosine": 0.9999955213240972, "linf": 0.014225006103515625, "floor_linf": 0.0}
+{"traj_idx": 4, "cosine": 0.9999888419341096, "linf": 0.027153775095939636, "floor_linf": 0.0}
+{"traj_idx": 5, "cosine": 0.9999929148592464, "linf": 0.010898470878601074, "floor_linf": 0.0}
+{"traj_idx": 6, "cosine": 0.9999934869684822, "linf": 0.015332043170928955, "floor_linf": 0.0}
+{"traj_idx": 7, "cosine": 0.9999664768314909, "linf": 0.036796897649765015, "floor_linf": 0.0}
+{"traj_idx": 8, "cosine": 0.9999920142246832, "linf": 0.02454376220703125, "floor_linf": 0.0}
+{"traj_idx": 9, "cosine": 0.9999558818449211, "linf": 0.03269529342651367, "floor_linf": 0.0}
+{"traj_idx": 10, "cosine": 0.9999933389505681, "linf": 0.014225006103515625, "floor_linf": 0.0}
+{"traj_idx": 11, "cosine": 0.9999937526441792, "linf": 0.02262812852859497, "floor_linf": 0.0}
+{"traj_idx": 12, "cosine": 0.999991618542545, "linf": 0.01227182149887085, "floor_linf": 0.0}
+{"traj_idx": 13, "cosine": 0.9999757828871045, "linf": 0.024531245231628418, "floor_linf": 0.0}
+{"traj_idx": 14, "cosine": 0.9999910468895563, "linf": 0.012271881103515625, "floor_linf": 0.0}
+{"traj_idx": 15, "cosine": 0.9999585605730006, "linf": 0.021796882152557373, "floor_linf": 0.0}
+{"traj_idx": 16, "cosine": 0.999986711112159, "linf": 0.016347646713256836, "floor_linf": 0.0}
+{"traj_idx": 17, "cosine": 0.9999796990572298, "linf": 0.02179694175720215, "floor_linf": 0.0}
+{"traj_idx": 18, "cosine": 0.9999676191273262, "linf": 0.03269529342651367, "floor_linf": 0.0}
+{"traj_idx": 19, "cosine": 0.9999840110666178, "linf": 0.018407702445983887, "floor_linf": 0.0}
+VERDICT pass min_cosine 0.9999558818449211
