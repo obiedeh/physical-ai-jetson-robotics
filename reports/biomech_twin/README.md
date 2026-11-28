@@ -142,15 +142,25 @@ RMS tracking error against the recorded angles, same gains in both:
 | All 38 joints | | 9.4 (median joint 4.3) | 3.6 (median joint 2.1) |
 
 Full table: `records/results_chain_driven.json`. The worst joints are in the
-shoulder and forearm. That is consistent with what PhysX lacks: the 11
-couplings that move the shoulder girdle with the arm in MuJoCo leave those
-joints free in PhysX. The cause is not separated further here.
+shoulder and forearm, where MuJoCo's 11 couplings tie the shoulder girdle to
+the arm and PhysX has none.
+
+### Couplings as PhysX mimic joints (tried, not established)
+
+All 11 couplings are linear (`q1 = c1 q2`, `records/couplings.json`), which
+a PhysX mimic joint can express. `add_couplings.py` writes them as
+`PhysxMimicJointAPI` in an override layer on the chain USD. With them, the
+arm diverges within 20 ms, passive or driven, and with either gearing sign
+(`records/mimic_coupling_attempt.json`); the same chain without them is
+stable. So whether the couplings explain the driven gap is not established.
+Candidates to test next: the 0.1 g chain links under constraint, and mimic
+joints spanning the chain links between leader and follower.
 
 ## Not established
 
 - Muscle-driven motion in Omniverse, and any muscle or tendon force model.
-- Driven accuracy close to MuJoCo: the joint couplings would have to be
-  rebuilt (for example as PhysX mimic joints) and measured.
+- Driven accuracy close to MuJoCo, and the joint couplings in PhysX: as
+  mimic joints they make the arm diverge (see above).
 - Isaac Sim 6.0's importer (it wraps NVIDIA's `mujoco-usd-converter`), or
   Newton's.
 - Visual fidelity: sites, wrapping surfaces and materials were not checked.
