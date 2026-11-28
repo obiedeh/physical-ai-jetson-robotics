@@ -8,6 +8,9 @@ current public claims.
   not observed joint feedback; a recorded command does not prove object success.
 - TensorRT/PyTorch numerical parity. The Thor benchmark records no numerical
   deltas or tolerance-checked comparison.
+- Muscle-driven playback of the MyoArm conversion in Omniverse
+  (`reports/biomech_twin/`), and driven accuracy close to MuJoCo's: muscles
+  and joint couplings do not convert; joint-driven replay is 9.4 degrees RMS.
 - Sustained thermal and safety validation. The committed Thor benchmark and Orin
   day-one probes are short runs, not thermal soak or safety qualification.
 
