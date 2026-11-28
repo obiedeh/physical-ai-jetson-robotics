@@ -41,8 +41,13 @@ _noise = {"mode": "off", "saved": None, "drawn": None}
 def _randn(*args, **kwargs):
     """Record or replay the action-head noise draw; any other randn call passes through."""
     out = _real_randn(*args, **kwargs)
-    size = kwargs.get("size", args[0] if args else None)
-    is_action_noise = size is not None and len(tuple(size)) == 3
+    if "size" in kwargs:
+        size = tuple(kwargs["size"])
+    elif args and isinstance(args[0], (tuple, list, torch.Size)):
+        size = tuple(args[0])
+    else:
+        size = tuple(a for a in args if isinstance(a, int))
+    is_action_noise = len(size) == 3
     if not is_action_noise or _noise["mode"] == "off":
         return out
     if _noise["mode"] == "record":

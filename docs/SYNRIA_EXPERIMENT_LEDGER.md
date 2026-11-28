@@ -6,6 +6,7 @@ accuracy-verified TensorRT engines and 128 ms / 7.8 Hz is superseded by the
 That latency was a torch.compile baseline whose TRT stage failed on missing
 matplotlib. TensorRT recovery measured 101.6 ms median / 9.8 Hz; numerical parity
 was never recorded. Original ledger prose remains as historical evidence.
+Parity was measured on 2026-11-28 for checkpoint-40000 (not 35k), on JetPack 7.2.2: pass, lowest cosine 0.99996 over 20 observations; see [the parity results](../reports/thor_trt_parity_2026-11-28/RESULTS.md).
 GR00T Ludo eval01 is **0/20 corrected**, as its later entry and corrected sidecar state.
 
 _Protocol (2026-07-28, user-specified): evaluate latest checkpoint on the
