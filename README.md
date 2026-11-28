@@ -81,7 +81,7 @@ synria-teleop-console --demo --workspace "$HOME/synria-console-demo"
 | Thermal / input power | Orin NX | 2026-08-20 | Peak **61.781 C**; VDD_IN peak **11616.2 mW**; no throttling suspected by the probe | [day-one probe](reports/jetson/yahboom_day_one/day_one_smoke.json) |
 | Ludo, Isaac Sim, post-fix seeds 10-12 | RTX 5090 | Runs 2026-08-19; aggregate 2026-08-20 | **32/36 first tries**; **35/36 turns** after the executor's built-in single retry (3 of 36 turns succeeded on retry, 4 retries ran); successful first-try error p50 **19.2 mm**, p95 **24.6 mm** | [frozen aggregate](reports/ludo_stats_frozen/stats_2026-08-20T050701Z_reports_ludo_soak_s1%5B012%5D.json), [run provenance](reports/ludo_soak_s10/provenance.json) |
 
-Thor conditions: BF16, batch 1, 100 iterations after 10 warmups; E48 checkpoint-35000, simulated dataset inputs. These are measured end-to-end timings, not sums of component medians. Parity against PyTorch was not recorded for that run; it was measured on 2026-11-28 for checkpoint-40000 on JetPack 7.2.2 ([results](reports/thor_trt_parity_2026-11-28/RESULTS.md)), and latency on that stack is not yet re-measured.
+Thor conditions: BF16, batch 1, 100 iterations after 10 warmups; E48 checkpoint-35000, simulated dataset inputs. These are measured end-to-end timings, not sums of component medians. Parity against PyTorch was not recorded for that run; it was measured on 2026-11-28 for checkpoint-40000 on JetPack 7.2.2 ([results](reports/thor_trt_parity_2026-11-28/RESULTS.md)), with latency on that stack of 125.1 ms eager and 97.9 ms TensorRT (median, 120W).
 
 Thor GPU temperature peaked at **42.0 C**, with no throttling observed over the benchmark run.
 [Thermal record](reports/thor_trt_benchmark/thor_trt_benchmark.json).

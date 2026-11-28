@@ -21,6 +21,19 @@ The protocol set no threshold on the per-joint difference, and none is applied a
 
 Precision: the eager path ran its action head in bfloat16 (the dtype of the recorded noise), so this compares two bf16 implementations, not TensorRT against float32.
 
+## Latency on the current stack
+
+Measured 2026-11-28 after the parity run, with the owner's OK to stop the board's vLLM server for the timing (stopped 22:46:02 UTC, restarted 22:46:53 UTC; no other container running). Power mode 120W ([nvpmodel_latency.txt](nvpmodel_latency.txt)). One fixed observation (episode 0, frame 0), batch 1, 10 warm-up then 100 timed `get_action` calls per path, CUDA synchronized around each call ([latency_run.py](latency_run.py), [run_latency.sh](run_latency.sh)).
+
+| End-to-end `get_action` | Median | 95th percentile | Mean | Range |
+|---|---|---|---|---|
+| Eager PyTorch (bf16) | 125.1 ms | 127.2 ms | 125.4 ms | 123.1 to 132.2 ms |
+| TensorRT, seven engines | **97.9 ms** | 100.3 ms | 98.1 ms | 96.0 to 100.7 ms |
+
+TensorRT is 1.28 times faster at the median, about 10.2 action chunks a second against 8.0. Records: [latency_result.json](latency_result.json) (every timed call), [latency.log](latency.log).
+
+The 2026-08 figures (126.6 ms eager, 101.6 ms TensorRT) came from a different JetPack, TensorRT and checkpoint. They are history, not a before and after.
+
 ## Reference: how far two eager samples differ (added after the result; gate unchanged)
 
 Cosine similarity on absolute joint targets is a weak test on its own: the values sit near 1 rad, so the joint offsets dominate it. To show what the TensorRT differences mean, a second pass (same engines, same harness) ran eager once more per observation with different initial noise (seed 42 + i + 1) and compared it with the first eager run, using the same metrics.
@@ -60,5 +73,4 @@ The Thor had no working GR00T environment after its JetPack 7.2.2 reflash, so th
 
 ## Not shown here
 
-- **Latency.** The protocol measures eager and TensorRT latency on the current stack only with the vLLM server stopped. Not done yet. The 2026-08 figures (126.6 ms eager, 101.6 ms TensorRT) came from a different JetPack, TensorRT and checkpoint and are history only.
 - **Task success.** Matching actions on 20 recorded simulation frames is not task success, and it is not a result on the physical arm.
