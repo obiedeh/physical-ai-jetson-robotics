@@ -13,7 +13,7 @@ Robot simulation, policy inference, teleoperation and evidence collection on Jet
 - In Isaac Sim, a learned pick-and-place policy went from 0 to 16 of 50 cup placements when its demonstrations kept deliberate mistakes and their corrections (20 of 50 at 291 demonstrations, inside the noise); see Status by Layer.
 - The Orin ROS/ZMQ host and RTX keyboard recording path are [verified end to end](docs/notes/yahboom_strategy_2026-08-20.md). That record leaves human demonstration collection pending.
 
-**Not established:** autonomous real-arm pick and place; physical object-success ground truth; TensorRT/PyTorch numerical parity; sustained thermal and safety validation. See [NOT_CLAIMED](reports/NOT_CLAIMED.md).
+**Not established:** autonomous real-arm pick and place; physical object-success ground truth; sustained thermal and safety validation. See [NOT_CLAIMED](reports/NOT_CLAIMED.md).
 
 ## Status by Layer
 
@@ -44,7 +44,7 @@ What is real, in one table. Labels: **measured** (a committed artifact with devi
 | Rover sensor and odometry calibration: LiDAR mount poses, wheel odometry scale, camera intrinsics | **planned**; no calibration data in this repository | | | [`docs/rosmaster_m3pro/MILESTONE_1_DESCRIPTION.md`](docs/rosmaster_m3pro/MILESTONE_1_DESCRIPTION.md) |
 | Video-to-data layer | **scaffold**, feasibility record only | 2026-08-21 | RTX 5090 | [`docs/notes/video_to_data_layer_plan_2026-08-21.md`](docs/notes/video_to_data_layer_plan_2026-08-21.md) |
 | Autonomous real-arm pick and place | **planned** | | | [`reports/NOT_CLAIMED.md`](reports/NOT_CLAIMED.md) |
-| TensorRT versus PyTorch numerical parity | **planned**, never recorded | | | [`reports/NOT_CLAIMED.md`](reports/NOT_CLAIMED.md) |
+| TensorRT versus PyTorch numerical parity | **measured**, pass (lowest cosine 0.99996 over 20 observations; largest arm difference 0.037 rad against 1.67 rad median between two eager samples) | 2026-11-28 | Jetson AGX Thor, JetPack 7.2.2, checkpoint-40000 | [`reports/thor_trt_parity_2026-11-28/RESULTS.md`](reports/thor_trt_parity_2026-11-28/RESULTS.md) |
 | Sustained thermal and safety validation | **planned**; existing runs are 60 s and 9.9 s | | | [`reports/NOT_CLAIMED.md`](reports/NOT_CLAIMED.md) |
 | Synria D1 task-bound recording, native final stills, gates and summaries | **implemented, unmeasured**; fake sources and released upstream 0.6.1 synthetic datasets, no hardware run | 2026-10-08 | none | [D1 protocol](docs/ludo_flagship/D1_DATASET_PROTOCOL.md), [task registry](config/synria_tasks.json), [writer tests](tests/test_lerobot_dataset_writer.py) |
 | Synria Teleop Console: recording, offline review and audited curation | **measured, simulation only**; simulation-mode sessions recorded 50 takes, 21,746 frames, with the real leader arm driving the Isaac Sim follower; physical mode is built but no take has been recorded with the physical follower arm | 2026-10-17 and 2026-10-18 | RTX 5090 / Isaac Sim, real leader arm | [Console guide](docs/ludo_flagship/TELEOP_CONSOLE.md) |
@@ -81,7 +81,7 @@ synria-teleop-console --demo --workspace "$HOME/synria-console-demo"
 | Thermal / input power | Orin NX | 2026-08-20 | Peak **61.781 C**; VDD_IN peak **11616.2 mW**; no throttling suspected by the probe | [day-one probe](reports/jetson/yahboom_day_one/day_one_smoke.json) |
 | Ludo, Isaac Sim, post-fix seeds 10-12 | RTX 5090 | Runs 2026-08-19; aggregate 2026-08-20 | **32/36 first tries**; **35/36 turns** after the executor's built-in single retry (3 of 36 turns succeeded on retry, 4 retries ran); successful first-try error p50 **19.2 mm**, p95 **24.6 mm** | [frozen aggregate](reports/ludo_stats_frozen/stats_2026-08-20T050701Z_reports_ludo_soak_s1%5B012%5D.json), [run provenance](reports/ludo_soak_s10/provenance.json) |
 
-Thor conditions: BF16, batch 1, 100 iterations after 10 warmups; E48 checkpoint-35000, simulated dataset inputs. These are measured end-to-end timings, not sums of component medians. Parity against PyTorch was not recorded.
+Thor conditions: BF16, batch 1, 100 iterations after 10 warmups; E48 checkpoint-35000, simulated dataset inputs. These are measured end-to-end timings, not sums of component medians. Parity against PyTorch was not recorded for that run; it was measured on 2026-11-28 for checkpoint-40000 on JetPack 7.2.2 ([results](reports/thor_trt_parity_2026-11-28/RESULTS.md)), and latency on that stack is not yet re-measured.
 
 Thor GPU temperature peaked at **42.0 C**, with no throttling observed over the benchmark run.
 [Thermal record](reports/thor_trt_benchmark/thor_trt_benchmark.json).

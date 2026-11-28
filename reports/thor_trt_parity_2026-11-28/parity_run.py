@@ -30,6 +30,8 @@ class Cfg:
     engine_dir: str
     out: str
     n_obs: int = 20
+    reference: bool = False
+    """Also run eager once more per observation with different noise (seed 42 + i), and save raw actions."""
     embodiment_tag: str = "new_embodiment"
     """EmbodimentTag value, for example new_embodiment."""
 
@@ -76,9 +78,9 @@ def compare(a, b):
     }
 
 
-def run(policy, obs, mode):
+def run(policy, obs, mode, seed=42):
     _noise["mode"] = mode
-    torch.manual_seed(42)
+    torch.manual_seed(seed)
     with torch.inference_mode():
         r = policy.get_action(obs)
     _noise["mode"] = "off"
@@ -91,22 +93,25 @@ def main(cfg: Cfg):
     n = min(cfg.n_obs, len(dataset))
     obs_list = [prepare_observation(policy, dataset, traj_idx=i) for i in range(n)]
 
-    eager, floor, noises = [], [], []
-    for obs in obs_list:
+    eager, floor, noises, alt = [], [], [], []
+    for i, obs in enumerate(obs_list):
         eager.append(run(policy, obs, "record"))
         noises.append(_noise["saved"])
         floor.append(run(policy, obs, "replay"))
+        if cfg.reference:
+            alt.append(run(policy, obs, "off", seed=42 + i + 1))
 
     from trt_model_forward import setup_tensorrt_engines
     setup_tensorrt_engines(policy, cfg.engine_dir, mode="n17_full_pipeline")
     head = policy.model.action_head
 
-    rows = []
+    rows, trt_all = [], []
     for i, obs in enumerate(obs_list):
         head.init_actions = noises[i].clone()
         _noise["saved"] = noises[i]
         _noise["drawn"] = None
         trt = run(policy, obs, "replay")  # replay also catches a randn draw if init_actions is ignored
+        trt_all.append(trt)
         noise_source = "randn replayed" if _noise["drawn"] is not None else "init_actions"
         rows.append({
             "traj_idx": i,
@@ -115,6 +120,7 @@ def main(cfg: Cfg):
             "trt_noise_source": noise_source,
             "trt_vs_eager": compare(eager[i], trt),
             "eager_floor": compare(eager[i], floor[i]),
+            **({"eager_other_noise": compare(eager[i], alt[i])} if cfg.reference else {}),
         })
         print(json.dumps({"traj_idx": i, "cosine": rows[-1]["trt_vs_eager"]["cosine"],
                           "linf": rows[-1]["trt_vs_eager"]["linf"],
@@ -144,6 +150,16 @@ def main(cfg: Cfg):
         },
         "rows": rows,
     }
+    if cfg.reference:
+        record["summary"]["eager_other_noise_max_linf_per_key"] = {k: max(r["eager_other_noise"]["linf_per_key"][k] for r in rows) for k in keys}
+        record["summary"]["eager_other_noise_min_cosine"] = min(r["eager_other_noise"]["cosine"] for r in rows)
+        arrays = {}
+        for i in range(n):
+            for k in eager[i]:
+                arrays[f"eager_{i}_{k}"] = eager[i][k]
+                arrays[f"trt_{i}_{k}"] = trt_all[i][k]
+                arrays[f"eager_other_noise_{i}_{k}"] = alt[i][k]
+        np.savez_compressed(cfg.out.replace(".json", "_actions.npz"), **arrays)
     json.dump(record, open(cfg.out, "w"), indent=1)
     print("VERDICT", record["summary"]["verdict"], "min_cosine", min(cos))
 

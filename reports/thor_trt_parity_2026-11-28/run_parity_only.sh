@@ -10,6 +10,6 @@ docker run --rm --name gr00t-parity --runtime nvidia --gpus all --ipc host \
   gr00t-thor:9c7e746 bash -lc "
     set -e; cd /workspace/scripts/deployment && cp /out/parity_run.py .
     python parity_run.py --model-path /models/$CK --dataset-path /data/synria_e46_lerobot_v21 \
-      --engine-dir /out/trt/engines --out /out/parity_result.json
+      --engine-dir /out/trt/engines --out /out/${OUT:-parity_result.json} ${EXTRA:-}
   " > $D/parity.log 2>&1
 echo "exit $?" > $D/STATUS

@@ -6,8 +6,11 @@ current public claims.
 - Autonomous real-arm pick and place.
 - Physical object-success ground truth. Yahboom arm state is command-derived,
   not observed joint feedback; a recorded command does not prove object success.
-- TensorRT/PyTorch numerical parity. The Thor benchmark records no numerical
-  deltas or tolerance-checked comparison.
+- TensorRT/PyTorch numerical parity for the 2026-08 checkpoint-35000 engines.
+  The Thor benchmark records no numerical deltas. Parity was measured on
+  2026-11-28 for checkpoint-40000 on 20 recorded simulation observations only
+  ([results](thor_trt_parity_2026-11-28/RESULTS.md)); it is not a task-success
+  or physical-arm result.
 - Sustained thermal and safety validation. The committed Thor benchmark and Orin
   day-one probes are short runs, not thermal soak or safety qualification.
 

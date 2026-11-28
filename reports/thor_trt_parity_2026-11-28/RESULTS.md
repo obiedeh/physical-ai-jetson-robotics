@@ -19,6 +19,27 @@ Units: the policy's actions for this embodiment are absolute (`rep: ABSOLUTE` in
 
 The protocol set no threshold on the per-joint difference, and none is applied after the fact. Whether a difference of up to 2.1 degrees on one joint target matters is a question for the physical arm, where this policy has not run.
 
+Precision: the eager path ran its action head in bfloat16 (the dtype of the recorded noise), so this compares two bf16 implementations, not TensorRT against float32.
+
+## Reference: how far two eager samples differ (added after the result; gate unchanged)
+
+Cosine similarity on absolute joint targets is a weak test on its own: the values sit near 1 rad, so the joint offsets dominate it. To show what the TensorRT differences mean, a second pass (same engines, same harness) ran eager once more per observation with different initial noise (seed 42 + i + 1) and compared it with the first eager run, using the same metrics.
+
+| Over 20 observations | TensorRT against eager (same noise) | Eager against eager (different noise) |
+|---|---|---|
+| Cosine similarity, lowest | 0.99996 | 0.083 |
+| Cosine similarity, median | 0.99999 | 0.917 |
+| Largest arm difference: lowest, median, highest | 0.011, 0.022, 0.037 rad | 0.55, 1.67, 4.07 rad |
+| Largest gripper difference | 0.38 mm | 9.5 mm |
+
+TensorRT moved the arm targets by at most 0.037 rad; two eager samples of the same observation differ by a median of 1.67 rad. The 0.999 gate does separate TensorRT drift from sampling spread here. The TensorRT results of this second pass were identical to the first pass on every observation. Records: [parity_result_reference.json](parity_result_reference.json), raw action arrays [parity_result_reference_actions.npz](parity_result_reference_actions.npz), [parity_reference.log](parity_reference.log).
+
+## Deviations from the protocol
+
+- **Intermediate outputs (metric 4) were not computed.** The harness compares final actions only; the ViT and backbone comparisons in NVIDIA's script were not ported. Diagnostic only; the verdict does not depend on them.
+- **Noise was injected, not compared.** The protocol says each path's noise is captured and compared bitwise. Instead, the eager noise was handed to the TensorRT path as `init_actions`, which guarantees the same tensor, and the source was recorded for all 20 runs.
+- **The 20 observations most likely share one noise draw.** The harness sets `torch.manual_seed(42)` before every eager run, so each observation probably started from the same initial noise (the noise tensors were not saved, so this is not checked). The comparison is still like for like per observation.
+
 ## What ran
 
 - **Weights:** `gr00t_synria_thor_v6_merged40k`, checkpoint-40000. The 2026-08 engines came from checkpoint-35000, whose weight shards no longer exist; this record replaces that run and does not confirm it.
