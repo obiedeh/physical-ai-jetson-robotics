@@ -30,7 +30,8 @@ class Cfg:
     engine_dir: str
     out: str
     n_obs: int = 20
-    embodiment_tag: EmbodimentTag = EmbodimentTag.NEW_EMBODIMENT
+    embodiment_tag: str = "new_embodiment"
+    """EmbodimentTag value, for example new_embodiment."""
 
 
 _real_randn = torch.randn
@@ -80,7 +81,7 @@ def run(policy, obs, mode):
 
 
 def main(cfg: Cfg):
-    policy = Gr00tPolicy(embodiment_tag=cfg.embodiment_tag, model_path=cfg.model_path, device="cuda")
+    policy = Gr00tPolicy(embodiment_tag=EmbodimentTag(cfg.embodiment_tag), model_path=cfg.model_path, device="cuda")
     dataset = LeRobotEpisodeLoader(dataset_path=cfg.dataset_path, modality_configs=policy.get_modality_config())
     n = min(cfg.n_obs, len(dataset))
     obs_list = [prepare_observation(policy, dataset, traj_idx=i) for i in range(n)]
