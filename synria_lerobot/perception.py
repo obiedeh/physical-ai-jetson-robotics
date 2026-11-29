@@ -23,6 +23,11 @@ def file_hash(path: Path) -> str:
 def locate_board(image: Any, config: dict[str, Any]) -> tuple[Any, Any] | None:
     import cv2
 
+    if not hasattr(cv2.aruco, "ArucoDetector"):
+        raise RuntimeError(
+            f"OpenCV {cv2.__version__} has no cv2.aruco.ArucoDetector; "
+            "install opencv-python>=4.9 as pyproject.toml requires"
+        )
     dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
     corners, ids, _ = cv2.aruco.ArucoDetector(dictionary).detectMarkers(image)
     if ids is None:
