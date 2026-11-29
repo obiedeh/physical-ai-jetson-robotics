@@ -116,6 +116,8 @@ def test_package_versions_are_not_addresses():
         "Downloading nvidia_curand_cu12-" + version + "-py3-none-manylinux.whl",
         "Requirement already satisfied: x (from torch==2.9.0) (" + version + ")",
         "Collecting tensorrt-cu12>=" + version,
+        '  "tensorrt": "' + version + '",',
+        '{"cuda":"' + version + '"}',
     ):
         assert private_addresses(line) == [], line
 
@@ -125,6 +127,11 @@ def test_addresses_in_prose_are_still_flagged():
     from scripts.check_repo_hygiene import private_addresses
 
     address = _quad("10", "2", "3", "4")
-    lines = ("ssh jetson@" + address, "the board (" + address + ") answered", "--host " + address)
+    lines = (
+        "ssh jetson@" + address,
+        "the board (" + address + ") answered",
+        "--host " + address,
+        '  "host": "' + address + '",',
+    )
     for line in lines:
         assert private_addresses(line) == [address], line
