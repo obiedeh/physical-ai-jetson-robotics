@@ -1,0 +1,57 @@
+{
+ "clavicle_r": {
+  "hinges": 2,
+  "max_unrepresented_rotation_deg": 1.1668200711602266,
+  "max_axis_cos": 1.9627784993195846e-05
+ },
+ "clavphant_r": {
+  "hinges": 2,
+  "max_unrepresented_rotation_deg": 1.1672454028441386,
+  "max_axis_cos": 1.9627784993195846e-05
+ },
+ "scapula_r": {
+  "hinges": 3,
+  "max_unrepresented_rotation_deg": 2.2489917831974725e-14,
+  "max_axis_cos": 8.250487984916845e-05
+ },
+ "scapphant_r": {
+  "hinges": 3,
+  "max_unrepresented_rotation_deg": 2.2990372817181076e-14,
+  "max_axis_cos": 8.250487984916845e-05
+ },
+ "humphant1_r": {
+  "hinges": 2,
+  "max_unrepresented_rotation_deg": 57.92417248165274,
+  "max_axis_cos": 3.4449281883801044e-06
+ },
+ "lunate_r": {
+  "hinges": 2,
+  "max_unrepresented_rotation_deg": 10.795552990842873,
+  "max_axis_cos": 0.0
+ },
+ "firstmc_r": {
+  "hinges": 2,
+  "max_unrepresented_rotation_deg": 19.648597281609266,
+  "max_axis_cos": 0.159015655945718
+ },
+ "2proxph_r": {
+  "hinges": 2,
+  "max_unrepresented_rotation_deg": 12.431825836682584,
+  "max_axis_cos": 0.04615625649432623
+ },
+ "3proxph_r": {
+  "hinges": 2,
+  "max_unrepresented_rotation_deg": 12.340466881464883,
+  "max_axis_cos": 1.1102230246251565e-16
+ },
+ "4proxph_r": {
+  "hinges": 2,
+  "max_unrepresented_rotation_deg": 12.492043759078657,
+  "max_axis_cos": 3.3306690738754696e-16
+ },
+ "5proxph_r": {
+  "hinges": 2,
+  "max_unrepresented_rotation_deg": 2.9778654745460784,
+  "max_axis_cos": 1.7460237112169205e-17
+ }
+}

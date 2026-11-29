@@ -1,0 +1,25 @@
+{
+ "mimic_gearing_minus_c1_passive": {
+  "diverged": true,
+  "first_bad_frame": 2,
+  "frame_interval_s": 0.01,
+  "source": "isaac_chain_mimic_passive.npz",
+  "sha256": "8b2a28110e83cbc138351d67ac509ddcdea9375af88e0d9b63d97dbe3707b624"
+ },
+ "mimic_gearing_plus_c1_passive": {
+  "diverged": true,
+  "first_bad_frame": 2,
+  "frame_interval_s": 0.01,
+  "source": "isaac_chain_mimicflip_passive.npz",
+  "sha256": "4192fbfe07709518405ea963d41b2688d04d555e6bdbc162ac402737f4ada1a6"
+ },
+ "mimic_gearing_minus_c1_pd": {
+  "diverged": true,
+  "first_bad_frame": 1,
+  "frame_interval_s": 0.01,
+  "source": "isaac_chain_mimic_pd.npz",
+  "sha256": "d4f706083e27858bb6b52dd5769a8f574ace0d3ca0467ee9fb1979084c7e47e8"
+ },
+ "usd_chain/myoarm_r_mimic.usda": "2529751dea9b04634ddb1c195315b6368ae342cfa9e3d5cd3b8da6e391c6755f",
+ "usd_chain/myoarm_r_mimic_flipped.usda": "378e7cd7d98b0daceb4e648ad8870753deffb6b46b748597d03f8c0402fa6d4e"
+}

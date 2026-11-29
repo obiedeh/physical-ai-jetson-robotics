@@ -1,0 +1,91 @@
+{
+ "machine": "rtx-5090-workstation",
+ "date": "2026-11-28",
+ "model": {
+  "source": "MyoHub/myo_sim",
+  "commit": "5cd36ee4d823bced6cbd7c02424458ed0fefb2b2",
+  "licence": "Apache-2.0 (LICENSE at the repository root, read 2026-11-28)",
+  "registry_name": "myoarm_r"
+ },
+ "mujoco": "3.17.0",
+ "isaac_sim": "5.1.0-rc.19 release build, isaacsim.asset.importer.mjcf 2.5.13, PhysX",
+ "work_dir": "/mnt/backup/biomech/run5",
+ "runner": "isaac/biomech_twin/run_all.sh",
+ "files": [
+  {
+   "file": "myoarm_r.xml",
+   "sha256": "547b4899e297ff9407e06c8a2eb75a5af365bec1e9dc8817c1ca8b6ff66c8bbc",
+   "bytes": 238677
+  },
+  {
+   "file": "myoarm_r_skeletal.xml",
+   "sha256": "b9d87f300fc729fd7c5560d12ebd9c87c1b5ca962d28f335324f6cf752e6a854",
+   "bytes": 199624
+  },
+  {
+   "file": "myoarm_r_chain.xml",
+   "sha256": "89d18d21572047cdd48c787a29df44bf268e8b1f0f57a586d18e96cf176dd96c",
+   "bytes": 201333
+  },
+  {
+   "file": "motion_seed0.npz",
+   "sha256": "bddec601a6ab022cefda726fb598667dfcf4dc191df1d705b38c56585abacaef",
+   "bytes": 1981752
+  },
+  {
+   "file": "motion_mapped.npz",
+   "sha256": "120700248de5218f8b115216a215fbfbc5bedfe7b04b990eddb197b68ec7c551",
+   "bytes": 1981752
+  },
+  {
+   "file": "motion_clipped.npz",
+   "sha256": "3d53380aebca3332704e361ec61cc50314bbf80b4e3114c958a0a4e808bd42b5",
+   "bytes": 1981752
+  },
+  {
+   "file": "mujoco_pd.npz",
+   "sha256": "6a4bf42f7a5265dd4ef3d331981def66b47b679af4fed83832afce4b59728044",
+   "bytes": 191602
+  },
+  {
+   "file": "isaac_playback.npz",
+   "sha256": "b11b09767f318fa1ee85869219c8483ffe7d18374177d4f40c639a4bc18fb6ab",
+   "bytes": 1982170
+  },
+  {
+   "file": "isaac_passive.npz",
+   "sha256": "367c67c5e74823f7933dcc27d0f37ffa56a32d09665b6855cd2c538d22f2f4de",
+   "bytes": 1980058
+  },
+  {
+   "file": "isaac_mapped.npz",
+   "sha256": "177a03e43bc07824fc99ab72cdfd2b9592aa8d855c992b3285d21c31d766cd52",
+   "bytes": 1980058
+  },
+  {
+   "file": "isaac_chain_clipped.npz",
+   "sha256": "be8c68fe4582dbddb2ef993d344a9a90a35bc3dec320bbc461885b589e3df4da",
+   "bytes": 2446858
+  },
+  {
+   "file": "isaac_chain_pd.npz",
+   "sha256": "3be092ed83eb3a5788a7215f4ffc93c74c54c560a2cc4b7c170ba11988b17122",
+   "bytes": 2448974
+  },
+  {
+   "file": "usd/myoarm_r.usd",
+   "sha256": "78d3fac0dd0f1b6f53f522d4f265f46bcecf3ed90202fda378876e9c91a4f5a1",
+   "bytes": 1304
+  },
+  {
+   "file": "usd_skeletal/myoarm_r.usd",
+   "sha256": "78d3fac0dd0f1b6f53f522d4f265f46bcecf3ed90202fda378876e9c91a4f5a1",
+   "bytes": 1304
+  },
+  {
+   "file": "usd_chain/myoarm_r.usd",
+   "sha256": "78d3fac0dd0f1b6f53f522d4f265f46bcecf3ed90202fda378876e9c91a4f5a1",
+   "bytes": 1304
+  }
+ ]
+}

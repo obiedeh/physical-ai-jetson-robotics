@@ -1,0 +1,101 @@
+[
+ {
+  "follower": "sternoclavicular_r2_r",
+  "leader": "shoulder_elv_r",
+  "c0": 0.0,
+  "c1": -0.242,
+  "gearing": 0.242,
+  "offset": -0.0,
+  "follower_axis": "rotX"
+ },
+ {
+  "follower": "sternoclavicular_r3_r",
+  "leader": "shoulder_elv_r",
+  "c0": 0.0,
+  "c1": 0.1025,
+  "gearing": -0.1025,
+  "offset": -0.0,
+  "follower_axis": "rotX"
+ },
+ {
+  "follower": "unrotscap_r2_r",
+  "leader": "shoulder_elv_r",
+  "c0": 0.0,
+  "c1": 0.242,
+  "gearing": -0.242,
+  "offset": -0.0,
+  "follower_axis": "rotX"
+ },
+ {
+  "follower": "unrotscap_r3_r",
+  "leader": "shoulder_elv_r",
+  "c0": 0.0,
+  "c1": -0.1025,
+  "gearing": 0.1025,
+  "offset": -0.0,
+  "follower_axis": "rotX"
+ },
+ {
+  "follower": "acromioclavicular_r1_r",
+  "leader": "shoulder_elv_r",
+  "c0": 0.0,
+  "c1": 0.178,
+  "gearing": -0.178,
+  "offset": -0.0,
+  "follower_axis": "rotX"
+ },
+ {
+  "follower": "acromioclavicular_r2_r",
+  "leader": "shoulder_elv_r",
+  "c0": 0.0,
+  "c1": -0.049,
+  "gearing": 0.049,
+  "offset": -0.0,
+  "follower_axis": "rotX"
+ },
+ {
+  "follower": "acromioclavicular_r3_r",
+  "leader": "shoulder_elv_r",
+  "c0": 0.0,
+  "c1": 0.396,
+  "gearing": -0.396,
+  "offset": -0.0,
+  "follower_axis": "rotX"
+ },
+ {
+  "follower": "unrothum_r1_r",
+  "leader": "shoulder_elv_r",
+  "c0": 0.0,
+  "c1": -0.178,
+  "gearing": 0.178,
+  "offset": -0.0,
+  "follower_axis": "rotX"
+ },
+ {
+  "follower": "unrothum_r2_r",
+  "leader": "shoulder_elv_r",
+  "c0": 0.0,
+  "c1": 0.049,
+  "gearing": -0.049,
+  "offset": -0.0,
+  "follower_axis": "rotX"
+ },
+ {
+  "follower": "unrothum_r3_r",
+  "leader": "shoulder_elv_r",
+  "c0": 0.0,
+  "c1": -0.396,
+  "gearing": 0.396,
+  "offset": -0.0,
+  "follower_axis": "rotX"
+ },
+ {
+  "follower": "shoulder1_r2_r",
+  "leader": "elv_angle_r",
+  "c0": 0.0,
+  "c1": -1.0,
+  "gearing": 1.0,
+  "offset": -0.0,
+  "follower_axis": "rotX"
+ }
+]

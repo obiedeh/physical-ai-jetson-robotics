@@ -1,0 +1,1427 @@
+{
+ "bodies": [
+  {
+   "body": "Full Body",
+   "mujoco_mass": 0.0,
+   "usd_mass": 0.0,
+   "mujoco_inertia": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "usd_inertia": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "sacrum",
+   "mujoco_mass": 7.486,
+   "usd_mass": 7.486000061035156,
+   "mujoco_inertia": [
+    0.03,
+    0.075,
+    0.08
+   ],
+   "usd_inertia": [
+    0.029999999329447746,
+    0.07500000298023224,
+    0.07999999821186066
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "lumbar5",
+   "mujoco_mass": 1.824,
+   "usd_mass": 1.8240000009536743,
+   "mujoco_inertia": [
+    0.00546,
+    0.01219,
+    0.01765
+   ],
+   "usd_inertia": [
+    0.00546000013127923,
+    0.012190000154078007,
+    0.017650000751018524
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "Abdomen",
+   "mujoco_mass": 0.01,
+   "usd_mass": 0.009999999776482582,
+   "mujoco_inertia": [
+    0.001,
+    0.001,
+    0.001
+   ],
+   "usd_inertia": [
+    0.0010000000474974513,
+    0.0010000000474974513,
+    0.0010000000474974513
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "lumbar4",
+   "mujoco_mass": 1.799,
+   "usd_mass": 1.7990000247955322,
+   "mujoco_inertia": [
+    0.0052,
+    0.01123,
+    0.01643
+   ],
+   "usd_inertia": [
+    0.005200000014156103,
+    0.011230000294744968,
+    0.016429999843239784
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "lumbar3",
+   "mujoco_mass": 1.67,
+   "usd_mass": 1.6699999570846558,
+   "mujoco_inertia": [
+    0.00551,
+    0.01066,
+    0.01608
+   ],
+   "usd_inertia": [
+    0.005510000046342611,
+    0.010660000145435333,
+    0.01607999950647354
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "lumbar2",
+   "mujoco_mass": 1.689,
+   "usd_mass": 1.6890000104904175,
+   "mujoco_inertia": [
+    0.00591,
+    0.01091,
+    0.01682
+   ],
+   "usd_inertia": [
+    0.005909999832510948,
+    0.01090999972075224,
+    0.016820000484585762
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "lumbar1",
+   "mujoco_mass": 1.677,
+   "usd_mass": 1.6770000457763672,
+   "mujoco_inertia": [
+    0.0064,
+    0.01113,
+    0.01753
+   ],
+   "usd_inertia": [
+    0.006399999838322401,
+    0.011130000464618206,
+    0.01752999983727932
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "torso",
+   "mujoco_mass": 18.619,
+   "usd_mass": 18.618999481201172,
+   "mujoco_inertia": [
+    0.125,
+    0.15,
+    0.165
+   ],
+   "usd_inertia": [
+    0.125,
+    0.15000000596046448,
+    0.16500000655651093
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "head_attach",
+   "mujoco_mass": 0.0,
+   "usd_mass": 0.0,
+   "mujoco_inertia": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "usd_inertia": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "neck",
+   "mujoco_mass": 0.2511480493099503,
+   "usd_mass": 0.2511480450630188,
+   "mujoco_inertia": [
+    5.386694727535159e-05,
+    0.00019995665951136102,
+    0.00020153695224608192
+   ],
+   "usd_inertia": [
+    5.3866948292125016e-05,
+    0.00019995665934402496,
+    0.0002015369536820799
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "head",
+   "mujoco_mass": 2.1263204297319636,
+   "usd_mass": 2.1263203620910645,
+   "mujoco_inertia": [
+    0.004493552185530784,
+    0.005991836154602059,
+    0.006383031428885253
+   ],
+   "usd_inertia": [
+    0.0044935522601008415,
+    0.005991836078464985,
+    0.006383031606674194
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "Arm_attachment",
+   "mujoco_mass": 0.0,
+   "usd_mass": 0.0,
+   "mujoco_inertia": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "usd_inertia": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "chest_r",
+   "mujoco_mass": 0.001,
+   "usd_mass": 0.0010000000474974513,
+   "mujoco_inertia": [
+    1e-06,
+    1e-06,
+    1e-06
+   ],
+   "usd_inertia": [
+    9.999999974752427e-07,
+    9.999999974752427e-07,
+    9.999999974752427e-07
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "cervical_spine",
+   "mujoco_mass": 0.0,
+   "usd_mass": 0.0,
+   "mujoco_inertia": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "usd_inertia": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "myoarm_r_root",
+   "mujoco_mass": 0.0,
+   "usd_mass": 0.0,
+   "mujoco_inertia": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "usd_inertia": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "clavicle_r",
+   "mujoco_mass": 0.156,
+   "usd_mass": 0.15600000321865082,
+   "mujoco_inertia": [
+    0.001,
+    0.001,
+    0.001
+   ],
+   "usd_inertia": [
+    0.0010000000474974513,
+    0.0010000000474974513,
+    0.0010000000474974513
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "clavphant_r",
+   "mujoco_mass": 0.001,
+   "usd_mass": 0.0010000000474974513,
+   "mujoco_inertia": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "usd_inertia": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "scapula_r",
+   "mujoco_mass": 0.70396,
+   "usd_mass": 0.7039600014686584,
+   "mujoco_inertia": [
+    0.001,
+    0.00103993,
+    0.00199576
+   ],
+   "usd_inertia": [
+    0.0010000000474974513,
+    0.0010399300372228026,
+    0.001995760016143322
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "scapphant_r",
+   "mujoco_mass": 0.001,
+   "usd_mass": 0.0010000000474974513,
+   "mujoco_inertia": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "usd_inertia": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "humphant_r",
+   "mujoco_mass": 0.001,
+   "usd_mass": 0.0010000000474974513,
+   "mujoco_inertia": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "usd_inertia": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "humphant1_r",
+   "mujoco_mass": 0.001,
+   "usd_mass": 0.0010000000474974513,
+   "mujoco_inertia": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "usd_inertia": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "humerus_r",
+   "mujoco_mass": 1.99757,
+   "usd_mass": 1.9975700378417969,
+   "mujoco_inertia": [
+    0.00239265,
+    0.0121576,
+    0.0128576
+   ],
+   "usd_inertia": [
+    0.0023926501162350178,
+    0.012157600373029709,
+    0.01285760011523962
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "ulna_r",
+   "mujoco_mass": 1.1053,
+   "usd_mass": 1.105299949645996,
+   "mujoco_inertia": [
+    0.001,
+    0.00523521,
+    0.00543663
+   ],
+   "usd_inertia": [
+    0.0010000000474974513,
+    0.005235210061073303,
+    0.005436629988253117
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "radius_r",
+   "mujoco_mass": 0.23359,
+   "usd_mass": 0.2335900068283081,
+   "mujoco_inertia": [
+    0.001,
+    0.001,
+    0.001
+   ],
+   "usd_inertia": [
+    0.0010000000474974513,
+    0.0010000000474974513,
+    0.0010000000474974513
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "lunate_r",
+   "mujoco_mass": 0.16375768535013988,
+   "usd_mass": 0.16375768184661865,
+   "mujoco_inertia": [
+    3.2198945924280906e-05,
+    4.97744861369916e-05,
+    5.609329885412032e-05
+   ],
+   "usd_inertia": [
+    3.2198946428252384e-05,
+    4.977448770659976e-05,
+    5.609330037259497e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "scaphoid_r",
+   "mujoco_mass": 0.02,
+   "usd_mass": 0.019999999552965164,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "pisiform_r",
+   "mujoco_mass": 0.02,
+   "usd_mass": 0.019999999552965164,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "triquetrum_r",
+   "mujoco_mass": 0.02,
+   "usd_mass": 0.019999999552965164,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "capitate_r",
+   "mujoco_mass": 0.0018385362111697702,
+   "usd_mass": 0.0018385362345725298,
+   "mujoco_inertia": [
+    3.207982399266707e-08,
+    6.683009642003066e-08,
+    7.546465318481424e-08
+   ],
+   "usd_inertia": [
+    3.207982501862716e-08,
+    6.683009701191622e-08,
+    7.54646549694371e-08
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "trapezium_r",
+   "mujoco_mass": 0.02,
+   "usd_mass": 0.019999999552965164,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "firstmc_r",
+   "mujoco_mass": 0.016,
+   "usd_mass": 0.01600000075995922,
+   "mujoco_inertia": [
+    2.1286105512256692e-07,
+    1.4849819089779603e-06,
+    1.5121570358994772e-06
+   ],
+   "usd_inertia": [
+    2.1286105322815274e-07,
+    1.4849819081064197e-06,
+    1.5121570413612062e-06
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "proximal_thumb_r",
+   "mujoco_mass": 0.0079,
+   "usd_mass": 0.007899999618530273,
+   "mujoco_inertia": [
+    4.2000000000000006e-07,
+    4.2000000000000006e-07,
+    4.2000000000000006e-07
+   ],
+   "usd_inertia": [
+    4.199999921183917e-07,
+    4.199999921183917e-07,
+    4.199999921183917e-07
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "distal_thumb_r",
+   "mujoco_mass": 0.003,
+   "usd_mass": 0.003000000026077032,
+   "mujoco_inertia": [
+    2.0000000000000014e-08,
+    5.000000000000004e-08,
+    6.000000000000003e-08
+   ],
+   "usd_inertia": [
+    1.999999987845058e-08,
+    5.000000058430487e-08,
+    5.99999978589949e-08
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "trapezoid_r",
+   "mujoco_mass": 0.02,
+   "usd_mass": 0.019999999552965164,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "hamate_r",
+   "mujoco_mass": 0.02,
+   "usd_mass": 0.019999999552965164,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "secondmc_r",
+   "mujoco_mass": 0.02,
+   "usd_mass": 0.019999999552965164,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "2proxph_r",
+   "mujoco_mass": 0.01,
+   "usd_mass": 0.009999999776482582,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "midph2_r",
+   "mujoco_mass": 0.003,
+   "usd_mass": 0.003000000026077032,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "distph2_r",
+   "mujoco_mass": 0.002,
+   "usd_mass": 0.0020000000949949026,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "thirdmc_r",
+   "mujoco_mass": 0.02,
+   "usd_mass": 0.019999999552965164,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "3proxph_r",
+   "mujoco_mass": 0.01,
+   "usd_mass": 0.009999999776482582,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "midph3_r",
+   "mujoco_mass": 0.002,
+   "usd_mass": 0.0020000000949949026,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "distph3_r",
+   "mujoco_mass": 0.002,
+   "usd_mass": 0.0020000000949949026,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "fourthmc_r",
+   "mujoco_mass": 0.02,
+   "usd_mass": 0.019999999552965164,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "4proxph_r",
+   "mujoco_mass": 0.01,
+   "usd_mass": 0.009999999776482582,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "midph4_r",
+   "mujoco_mass": 0.003,
+   "usd_mass": 0.003000000026077032,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "distph4_r",
+   "mujoco_mass": 0.002,
+   "usd_mass": 0.0020000000949949026,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "fifthmc_r",
+   "mujoco_mass": 0.02,
+   "usd_mass": 0.019999999552965164,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "5proxph_r",
+   "mujoco_mass": 0.005,
+   "usd_mass": 0.004999999888241291,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "midph5_r",
+   "mujoco_mass": 0.002,
+   "usd_mass": 0.0020000000949949026,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  },
+  {
+   "body": "distph5_r",
+   "mujoco_mass": 0.001,
+   "usd_mass": 0.0010000000474974513,
+   "mujoco_inertia": [
+    0.0001,
+    0.0001,
+    0.0001
+   ],
+   "usd_inertia": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05
+   ],
+   "mass_matches": true,
+   "inertia_matches": true
+  }
+ ],
+ "joints": [
+  {
+   "joint": "clavicle_r",
+   "type": "PhysicsJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "isaac:physics:AccelerationLimit": null,
+    "isaac:physics:JerkLimit": null,
+    "limit:rotX:physics:high": -0.0,
+    "limit:rotX:physics:low": -42.971832275390625,
+    "limit:rotY:physics:high": 18.220056533813477,
+    "limit:rotY:physics:low": 0.0,
+    "limit:rotZ:physics:high": -1.0,
+    "limit:rotZ:physics:low": 1.0,
+    "limit:transX:physics:high": -1.0,
+    "limit:transX:physics:low": 1.0,
+    "limit:transY:physics:high": -1.0,
+    "limit:transY:physics:low": 1.0,
+    "limit:transZ:physics:high": -1.0,
+    "limit:transZ:physics:low": 1.0,
+    "physxLimit:rotX:damping": 1.0499999523162842,
+    "physxLimit:rotX:stiffness": 0.0,
+    "physxLimit:rotY:damping": 1.0499999523162842,
+    "physxLimit:rotY:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "clavphant_r",
+   "type": "PhysicsJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "isaac:physics:AccelerationLimit": null,
+    "isaac:physics:JerkLimit": null,
+    "limit:rotX:physics:high": -0.0,
+    "limit:rotX:physics:low": -18.220056533813477,
+    "limit:rotY:physics:high": 42.971832275390625,
+    "limit:rotY:physics:low": 0.0,
+    "limit:rotZ:physics:high": -1.0,
+    "limit:rotZ:physics:low": 1.0,
+    "limit:transX:physics:high": -1.0,
+    "limit:transX:physics:low": 1.0,
+    "limit:transY:physics:high": -1.0,
+    "limit:transY:physics:low": 1.0,
+    "limit:transZ:physics:high": -1.0,
+    "limit:transZ:physics:low": 1.0,
+    "physxLimit:rotX:damping": 1.0499999523162842,
+    "physxLimit:rotX:stiffness": 0.0,
+    "physxLimit:rotY:damping": 1.0499999523162842,
+    "physxLimit:rotY:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "scapula_r",
+   "type": "PhysicsJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "isaac:physics:AccelerationLimit": null,
+    "isaac:physics:JerkLimit": null,
+    "limit:rotX:physics:high": -0.0,
+    "limit:rotX:physics:low": -8.70895767211914,
+    "limit:rotY:physics:high": 70.35921478271484,
+    "limit:rotY:physics:low": 0.0,
+    "limit:rotZ:physics:high": 31.627269744873047,
+    "limit:rotZ:physics:low": 0.0,
+    "limit:transX:physics:high": -1.0,
+    "limit:transX:physics:low": 1.0,
+    "limit:transY:physics:high": -1.0,
+    "limit:transY:physics:low": 1.0,
+    "limit:transZ:physics:high": -1.0,
+    "limit:transZ:physics:low": 1.0,
+    "physxLimit:rotX:damping": 1.0499999523162842,
+    "physxLimit:rotX:stiffness": 0.0,
+    "physxLimit:rotY:damping": 1.0499999523162842,
+    "physxLimit:rotY:stiffness": 0.0,
+    "physxLimit:rotZ:damping": 1.0499999523162842,
+    "physxLimit:rotZ:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "scapphant_r",
+   "type": "PhysicsJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "isaac:physics:AccelerationLimit": null,
+    "isaac:physics:JerkLimit": null,
+    "limit:rotX:physics:high": -0.0,
+    "limit:rotX:physics:low": -31.627269744873047,
+    "limit:rotY:physics:high": 8.70895767211914,
+    "limit:rotY:physics:low": 0.0,
+    "limit:rotZ:physics:high": -0.0,
+    "limit:rotZ:physics:low": -70.35921478271484,
+    "limit:transX:physics:high": -1.0,
+    "limit:transX:physics:low": 1.0,
+    "limit:transY:physics:high": -1.0,
+    "limit:transY:physics:low": 1.0,
+    "limit:transZ:physics:high": -1.0,
+    "limit:transZ:physics:low": 1.0,
+    "physxLimit:rotX:damping": 1.0499999523162842,
+    "physxLimit:rotX:stiffness": 0.0,
+    "physxLimit:rotY:damping": 1.0499999523162842,
+    "physxLimit:rotY:stiffness": 0.0,
+    "physxLimit:rotZ:damping": 1.0499999523162842,
+    "physxLimit:rotZ:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "humphant1_r",
+   "type": "PhysicsJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "isaac:physics:AccelerationLimit": null,
+    "isaac:physics:JerkLimit": null,
+    "limit:rotX:physics:high": 179.9946746826172,
+    "limit:rotX:physics:low": 0.0,
+    "limit:rotY:physics:high": 94.99639892578125,
+    "limit:rotY:physics:low": -128.45713806152344,
+    "limit:rotZ:physics:high": -1.0,
+    "limit:rotZ:physics:low": 1.0,
+    "limit:transX:physics:high": -1.0,
+    "limit:transX:physics:low": 1.0,
+    "limit:transY:physics:high": -1.0,
+    "limit:transY:physics:low": 1.0,
+    "limit:transZ:physics:high": -1.0,
+    "limit:transZ:physics:low": 1.0,
+    "physxLimit:rotX:damping": 1.0499999523162842,
+    "physxLimit:rotX:stiffness": 0.0,
+    "physxLimit:rotY:damping": 1.0499999523162842,
+    "physxLimit:rotY:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "lunate_r",
+   "type": "PhysicsJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "isaac:physics:AccelerationLimit": null,
+    "isaac:physics:JerkLimit": null,
+    "limit:rotX:physics:high": 24.999980926513672,
+    "limit:rotX:physics:low": -10.000003814697266,
+    "limit:rotY:physics:high": -1.0,
+    "limit:rotY:physics:low": 1.0,
+    "limit:rotZ:physics:high": 44.9999885559082,
+    "limit:rotZ:physics:low": -44.9999885559082,
+    "limit:transX:physics:high": -1.0,
+    "limit:transX:physics:low": 1.0,
+    "limit:transY:physics:high": -1.0,
+    "limit:transY:physics:low": 1.0,
+    "limit:transZ:physics:high": -1.0,
+    "limit:transZ:physics:low": 1.0,
+    "physxLimit:rotX:damping": 0.25,
+    "physxLimit:rotX:stiffness": 0.0,
+    "physxLimit:rotZ:damping": 0.25,
+    "physxLimit:rotZ:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "firstmc_r",
+   "type": "PhysicsJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "isaac:physics:AccelerationLimit": null,
+    "isaac:physics:JerkLimit": null,
+    "limit:rotX:physics:high": 40.1070442199707,
+    "limit:rotX:physics:low": -44.690704345703125,
+    "limit:rotY:physics:high": 44.690704345703125,
+    "limit:rotY:physics:low": -28.64788818359375,
+    "limit:rotZ:physics:high": -1.0,
+    "limit:rotZ:physics:low": 1.0,
+    "limit:transX:physics:high": -1.0,
+    "limit:transX:physics:low": 1.0,
+    "limit:transY:physics:high": -1.0,
+    "limit:transY:physics:low": 1.0,
+    "limit:transZ:physics:high": -1.0,
+    "limit:transZ:physics:low": 1.0,
+    "physxLimit:rotX:damping": 0.05000000074505806,
+    "physxLimit:rotX:stiffness": 0.0,
+    "physxLimit:rotY:damping": 0.05000000074505806,
+    "physxLimit:rotY:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "_2proxph_r",
+   "type": "PhysicsJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "isaac:physics:AccelerationLimit": null,
+    "isaac:physics:JerkLimit": null,
+    "limit:rotX:physics:high": 90.00020599365234,
+    "limit:rotX:physics:low": 0.0,
+    "limit:rotY:physics:high": -1.0,
+    "limit:rotY:physics:low": 1.0,
+    "limit:rotZ:physics:high": 14.999978065490723,
+    "limit:rotZ:physics:low": -14.999978065490723,
+    "limit:transX:physics:high": -1.0,
+    "limit:transX:physics:low": 1.0,
+    "limit:transY:physics:high": -1.0,
+    "limit:transY:physics:low": 1.0,
+    "limit:transZ:physics:high": -1.0,
+    "limit:transZ:physics:low": 1.0,
+    "physxLimit:rotX:damping": 0.05000000074505806,
+    "physxLimit:rotX:stiffness": 0.0,
+    "physxLimit:rotZ:damping": 0.05000000074505806,
+    "physxLimit:rotZ:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "_3proxph_r",
+   "type": "PhysicsJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "isaac:physics:AccelerationLimit": null,
+    "isaac:physics:JerkLimit": null,
+    "limit:rotX:physics:high": 90.00020599365234,
+    "limit:rotX:physics:low": 0.0,
+    "limit:rotY:physics:high": -1.0,
+    "limit:rotY:physics:low": 1.0,
+    "limit:rotZ:physics:high": 14.999978065490723,
+    "limit:rotZ:physics:low": -14.999978065490723,
+    "limit:transX:physics:high": -1.0,
+    "limit:transX:physics:low": 1.0,
+    "limit:transY:physics:high": -1.0,
+    "limit:transY:physics:low": 1.0,
+    "limit:transZ:physics:high": -1.0,
+    "limit:transZ:physics:low": 1.0,
+    "physxLimit:rotX:damping": 0.05000000074505806,
+    "physxLimit:rotX:stiffness": 0.0,
+    "physxLimit:rotZ:damping": 0.05000000074505806,
+    "physxLimit:rotZ:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "_4proxph_r",
+   "type": "PhysicsJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "isaac:physics:AccelerationLimit": null,
+    "isaac:physics:JerkLimit": null,
+    "limit:rotX:physics:high": 90.00020599365234,
+    "limit:rotX:physics:low": 0.0,
+    "limit:rotY:physics:high": -1.0,
+    "limit:rotY:physics:low": 1.0,
+    "limit:rotZ:physics:high": 14.999978065490723,
+    "limit:rotZ:physics:low": -14.999978065490723,
+    "limit:transX:physics:high": -1.0,
+    "limit:transX:physics:low": 1.0,
+    "limit:transY:physics:high": -1.0,
+    "limit:transY:physics:low": 1.0,
+    "limit:transZ:physics:high": -1.0,
+    "limit:transZ:physics:low": 1.0,
+    "physxLimit:rotX:damping": 0.05000000074505806,
+    "physxLimit:rotX:stiffness": 0.0,
+    "physxLimit:rotZ:damping": 0.05000000074505806,
+    "physxLimit:rotZ:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "_5proxph_r",
+   "type": "PhysicsJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "isaac:physics:AccelerationLimit": null,
+    "isaac:physics:JerkLimit": null,
+    "limit:rotX:physics:high": 90.00020599365234,
+    "limit:rotX:physics:low": 0.0,
+    "limit:rotY:physics:high": -1.0,
+    "limit:rotY:physics:low": 1.0,
+    "limit:rotZ:physics:high": 14.999978065490723,
+    "limit:rotZ:physics:low": -14.999978065490723,
+    "limit:transX:physics:high": -1.0,
+    "limit:transX:physics:low": 1.0,
+    "limit:transY:physics:high": -1.0,
+    "limit:transY:physics:low": 1.0,
+    "limit:transZ:physics:high": -1.0,
+    "limit:transZ:physics:low": 1.0,
+    "physxLimit:rotX:damping": 0.05000000074505806,
+    "physxLimit:rotX:stiffness": 0.0,
+    "physxLimit:rotZ:damping": 0.05000000074505806,
+    "physxLimit:rotZ:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "elv_angle_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": -94.99639892578125,
+    "physics:upperLimit": 130.00411987304688,
+    "physxLimit:X:damping": 1.0499999523162842,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "shoulder_rot_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": -90.01166534423828,
+    "physics:upperLimit": 119.97736358642578,
+    "physxLimit:X:damping": 1.0499999523162842,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "elbow_flexion_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": 0.0,
+    "physics:upperLimit": 130.00411987304688,
+    "physxLimit:X:damping": 0.75,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "pro_sup_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": -90.00020599365234,
+    "physics:upperLimit": 90.00020599365234,
+    "physxLimit:X:damping": 0.5,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "mp_flexion_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": -44.9999885559082,
+    "physics:upperLimit": 40.00001525878906,
+    "physxLimit:X:damping": 0.05000000074505806,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "ip_flexion_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": -75.00017547607422,
+    "physics:upperLimit": 24.999980926513672,
+    "physxLimit:X:damping": 0.05000000074505806,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "pm2_flexion_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": 0.0,
+    "physics:upperLimit": 90.00020599365234,
+    "physxLimit:X:damping": 0.05000000074505806,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "md2_flexion_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": 0.0,
+    "physics:upperLimit": 90.00020599365234,
+    "physxLimit:X:damping": 0.05000000074505806,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "pm3_flexion_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": 0.0,
+    "physics:upperLimit": 90.00020599365234,
+    "physxLimit:X:damping": 0.05000000074505806,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "md3_flexion",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": 0.0,
+    "physics:upperLimit": 90.00020599365234,
+    "physxLimit:X:damping": 0.05000000074505806,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "pm4_flexion",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": 0.0,
+    "physics:upperLimit": 90.00020599365234,
+    "physxLimit:X:damping": 0.05000000074505806,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "md4_flexion_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": 0.0,
+    "physics:upperLimit": 90.00020599365234,
+    "physxLimit:X:damping": 0.05000000074505806,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "pm5_flexion_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": 0.0,
+    "physics:upperLimit": 90.00020599365234,
+    "physxLimit:X:damping": 0.05000000074505806,
+    "physxLimit:X:stiffness": 0.0
+   }
+  },
+  {
+   "joint": "md5_flexion_r",
+   "type": "PhysicsRevoluteJoint",
+   "armature": 9.999999747378752e-05,
+   "drive_max_force": [
+    0.0
+   ],
+   "limits_deg": {
+    "physics:lowerLimit": 0.0,
+    "physics:upperLimit": 90.00020599365234,
+    "physxLimit:X:damping": 0.05000000074505806,
+    "physxLimit:X:stiffness": 0.0
+   }
+  }
+ ],
+ "bodies_mass_mismatch": [],
+ "bodies_inertia_mismatch": [],
+ "joints_zero_max_force": [
+  "clavicle_r",
+  "clavphant_r",
+  "scapula_r",
+  "scapphant_r",
+  "humphant1_r",
+  "lunate_r",
+  "firstmc_r",
+  "_2proxph_r",
+  "_3proxph_r",
+  "_4proxph_r",
+  "_5proxph_r",
+  "elv_angle_r",
+  "shoulder_rot_r",
+  "elbow_flexion_r",
+  "pro_sup_r",
+  "mp_flexion_r",
+  "ip_flexion_r",
+  "pm2_flexion_r",
+  "md2_flexion_r",
+  "pm3_flexion_r",
+  "md3_flexion",
+  "pm4_flexion",
+  "md4_flexion_r",
+  "pm5_flexion_r",
+  "md5_flexion_r"
+ ]
+}
