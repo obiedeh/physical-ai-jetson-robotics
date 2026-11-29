@@ -171,15 +171,17 @@ rendered observation. It is not a fair goal-conditioned placement comparison.
 
 The earlier **128 ms / 7.8 Hz TensorRT attribution is also retracted**. It was
 a torch.compile baseline; the TRT stage failed on missing `matplotlib`.
-The recovered benchmark is the Thor result above. Numeric parity remains
-unrecorded.
+The recovered benchmark is the Thor result above. Numeric parity was not
+recorded for it; it was measured on 2026-11-28 for checkpoint-40000 on
+JetPack 7.2.2: pass, lowest cosine 0.99996 over 20 observations
+([results](../../reports/thor_trt_parity_2026-11-28/RESULTS.md)).
 [Correction record](../notes/instrumentation_pass_2026-08-19.md),
 [benchmark](../../reports/thor_trt_benchmark/thor_trt_benchmark.json).
 
 ## What Is Not Established
 
-Autonomous real-arm pick/place, physical object-success ground truth,
-TensorRT/PyTorch numerical parity, and sustained thermal/safety validation.
+Autonomous real-arm pick/place, physical object-success ground truth, and
+sustained thermal/safety validation.
 These exclusions are stated in [NOT_CLAIMED](../../reports/NOT_CLAIMED.md).
 
 ## Media: What the Camera and Geometry Show

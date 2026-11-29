@@ -1,0 +1,614 @@
+2026-11-28 21:40:26,216 - INFO - ================================================================================
+2026-11-28 21:40:26,216 - INFO - GR00T N1.7 ONNX Export Script
+2026-11-28 21:40:26,216 - INFO - ================================================================================
+2026-11-28 21:40:26,216 - INFO - Model path: /models/gr00t_synria/gr00t_synria_thor_v6_merged40k/gr00t_synria_thor_v6_merged40k/checkpoint-40000
+2026-11-28 21:40:26,216 - INFO - Dataset path: /data/synria_e46_lerobot_v21
+2026-11-28 21:40:26,216 - INFO - Embodiment: EmbodimentTag.NEW_EMBODIMENT
+2026-11-28 21:40:26,216 - INFO - Export mode: full_pipeline
+2026-11-28 21:40:26,216 - INFO - Batch size: 1
+2026-11-28 21:40:26,216 - INFO - Output directory: /out/trt/onnx
+2026-11-28 21:40:26,216 - INFO - ================================================================================
+2026-11-28 21:40:26,216 - INFO - 
+[Step 1] Loading policy...
+/workspace/gr00t/model/modules/dit.py:255: FutureWarning: Accessing config attribute `compute_dtype` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'compute_dtype' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.compute_dtype'.
+  embedding_dim=self.inner_dim, compute_dtype=self.compute_dtype
+/workspace/gr00t/model/modules/dit.py:286: FutureWarning: Accessing config attribute `output_dim` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'output_dim' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.output_dim'.
+  self.proj_out_2 = nn.Linear(self.inner_dim, self.output_dim)
+Total number of DiT parameters:  1091722240
+2026-11-28 21:40:28,292 - INFO - Using AlternateVLDiT for diffusion model
+Total number of SelfAttentionTransformer parameters:  201433088
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  5.68it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  4.74it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  6.37it/s]
+2026-11-28 21:40:45,466 - INFO -   Policy loaded
+2026-11-28 21:40:45,467 - INFO - 
+[Step 2] Loading dataset...
+2026-11-28 21:40:45,471 - INFO -   Dataset loaded (1395 trajectories)
+2026-11-28 21:40:45,471 - INFO - 
+[Step 3] Capturing model inputs from actual inference...
+2026-11-28 21:40:45,471 - INFO - 
+Preparing observation from trajectory 0...
+2026-11-28 21:40:45,707 - INFO -   Observation prepared
+2026-11-28 21:40:45,708 - INFO -   Running inference to capture shapes...
+2026-11-28 21:40:46,761 - INFO -   Captured ViT inputs:
+2026-11-28 21:40:46,761 - INFO -     pixel_values: torch.Size([512, 1536])
+2026-11-28 21:40:46,761 - INFO -     grid_thw: [[1, 16, 16], [1, 16, 16]]
+2026-11-28 21:40:46,761 - INFO -     output: torch.Size([128, 2048])
+2026-11-28 21:40:46,761 - INFO -     deepstack: 3 features
+2026-11-28 21:40:46,809 - INFO -   Captured LLM inputs:
+2026-11-28 21:40:46,809 - INFO -     inputs_embeds: torch.Size([1, 151, 2048])
+2026-11-28 21:40:46,809 - INFO -     position_ids: torch.Size([3, 1, 151])
+2026-11-28 21:40:46,809 - INFO -     attention_mask: torch.Size([1, 151])
+2026-11-28 21:40:46,809 - INFO -     visual_pos_masks: torch.Size([1, 151])
+2026-11-28 21:40:46,810 - INFO -     deepstack: 3 tensors, shapes: [torch.Size([128, 2048]), torch.Size([128, 2048]), torch.Size([128, 2048])]
+2026-11-28 21:40:47,059 - INFO -   Captured DiT inputs:
+2026-11-28 21:40:47,059 - INFO -     sa_embs: torch.Size([1, 41, 1536])
+2026-11-28 21:40:47,059 - INFO -     vl_embs: torch.Size([1, 151, 2048])
+2026-11-28 21:40:47,059 - INFO -     timestep: torch.Size([1])
+2026-11-28 21:40:47,059 - INFO -     image_mask: torch.Size([1, 151])
+2026-11-28 21:40:47,059 - INFO -     backbone_attention_mask: torch.Size([1, 151])
+2026-11-28 21:40:47,159 - INFO -   Saved export metadata to /out/trt/onnx/export_metadata.json
+2026-11-28 21:40:47,159 - INFO - 
+[Step 4] Exporting full pipeline to ONNX...
+2026-11-28 21:40:47,159 - INFO -   (ViT TRT + LLM TRT + Action Head TRT)
+2026-11-28 21:40:47,159 - INFO - 
+--- [4a] ViT (Qwen3-VL Vision, FP32 for TRT accuracy) ---
+2026-11-28 21:40:47,159 - INFO - 
+================================================================================
+2026-11-28 21:40:47,159 - INFO - Exporting ViT (Qwen3-VL Vision) to ONNX
+2026-11-28 21:40:47,159 - INFO - ================================================================================
+2026-11-28 21:40:47,191 - INFO -   grid_thw: [[1, 16, 16], [1, 16, 16]], chunk_sizes: [256, 256]
+2026-11-28 21:40:47,191 - INFO -   Patched 24 vision attention blocks for ONNX export (chunk_sizes=[256, 256])
+2026-11-28 21:40:47,199 - INFO -   pixel_values: torch.Size([512, 1536]) (torch.float32)
+2026-11-28 21:40:47,199 - INFO -   Exporting to /out/trt/onnx/vit_fp32.onnx...
+2026-11-28 21:40:55,809 - INFO -   ViT exported successfully!
+2026-11-28 21:40:55,811 - INFO -   Verifying /out/trt/onnx/vit_fp32.onnx ...
+2026-11-28 21:41:07,976 - INFO -   ONNX model verified successfully.
+2026-11-28 21:41:07,977 - WARNING -   onnxruntime not installed — skipping ORT verification
+2026-11-28 21:41:07,977 - INFO - 
+--- [4b] LLM (Qwen3-VL Text Model) ---
+2026-11-28 21:41:07,977 - INFO - 
+================================================================================
+2026-11-28 21:41:07,977 - INFO - Exporting LLM (Qwen3-VL Text Model) to ONNX
+2026-11-28 21:41:07,977 - INFO - ================================================================================
+2026-11-28 21:41:07,978 - INFO -   LLM config: hidden_size=2048, num_layers=16, attn_implementation=eager
+2026-11-28 21:41:07,978 - INFO -   Deepstack layers: 3
+2026-11-28 21:41:10,928 - INFO -   Loaded 176 weight tensors, skipped 0
+2026-11-28 21:41:11,093 - INFO -   Export input shapes:
+2026-11-28 21:41:11,093 - INFO -     inputs_embeds: torch.Size([1, 151, 2048]) (torch.bfloat16)
+2026-11-28 21:41:11,093 - INFO -     attention_mask: torch.Size([1, 151]) (torch.int64)
+2026-11-28 21:41:11,093 - INFO -     position_ids: torch.Size([3, 1, 151]) (torch.int64)
+2026-11-28 21:41:11,093 - INFO -     visual_pos_masks: torch.Size([1, 151]) (torch.bool)
+2026-11-28 21:41:11,093 - INFO -     deepstack_0: torch.Size([128, 2048]) (torch.bfloat16)
+2026-11-28 21:41:11,093 - INFO -     deepstack_1: torch.Size([128, 2048]) (torch.bfloat16)
+2026-11-28 21:41:11,093 - INFO -     deepstack_2: torch.Size([128, 2048]) (torch.bfloat16)
+2026-11-28 21:41:11,094 - INFO -   Exporting to /out/trt/onnx/llm_bf16.onnx...
+2026-11-28 21:41:18,126 - INFO -   LLM exported successfully!
+2026-11-28 21:41:18,127 - INFO -   Verifying /out/trt/onnx/llm_bf16.onnx ...
+2026-11-28 21:41:29,942 - INFO -   ONNX model verified successfully.
+2026-11-28 21:41:29,943 - INFO - 
+--- [4c] VL Self-Attention ---
+2026-11-28 21:41:29,944 - INFO - 
+================================================================================
+2026-11-28 21:41:29,944 - INFO - Exporting VL Self-Attention to ONNX
+2026-11-28 21:41:29,944 - INFO - ================================================================================
+2026-11-28 21:41:30,286 - INFO -   hidden_states: torch.Size([1, 151, 2048]) (torch.bfloat16)
+2026-11-28 21:41:30,286 - INFO -   Exporting to /out/trt/onnx/vl_self_attention.onnx...
+/workspace/gr00t/model/modules/dit.py:480: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if return_all_hidden_states:
+2026-11-28 21:41:31,648 - INFO -   VL Self-Attention exported successfully!
+2026-11-28 21:41:31,648 - INFO -   Verifying /out/trt/onnx/vl_self_attention.onnx ...
+2026-11-28 21:41:34,600 - INFO -   ONNX model verified successfully.
+2026-11-28 21:41:34,600 - INFO - 
+--- [4d] State Encoder ---
+2026-11-28 21:41:34,600 - INFO - 
+================================================================================
+2026-11-28 21:41:34,600 - INFO - Exporting State Encoder to ONNX
+2026-11-28 21:41:34,600 - INFO - ================================================================================
+2026-11-28 21:41:34,601 - INFO -   state: torch.Size([1, 1, 132]) (torch.bfloat16)
+2026-11-28 21:41:34,601 - INFO -   embodiment_id: torch.Size([1]) (torch.int64)
+2026-11-28 21:41:34,601 - INFO -   (max_state_dim=132, state_history_length=1)
+2026-11-28 21:41:34,601 - INFO -   Exporting to /out/trt/onnx/state_encoder.onnx...
+2026-11-28 21:41:35,053 - INFO -   State Encoder exported successfully!
+2026-11-28 21:41:35,053 - INFO -   Verifying /out/trt/onnx/state_encoder.onnx ...
+2026-11-28 21:41:35,843 - INFO -   ONNX model verified successfully.
+2026-11-28 21:41:35,843 - INFO - 
+--- [4e] Action Encoder ---
+2026-11-28 21:41:35,843 - INFO - 
+================================================================================
+2026-11-28 21:41:35,843 - INFO - Exporting Action Encoder to ONNX
+2026-11-28 21:41:35,843 - INFO - ================================================================================
+2026-11-28 21:41:35,844 - INFO -   actions: torch.Size([1, 40, 132]) (torch.bfloat16)
+2026-11-28 21:41:35,844 - INFO -   timesteps: torch.Size([1]) (torch.int64)
+2026-11-28 21:41:35,844 - INFO -   embodiment_id: torch.Size([1]) (torch.int64)
+2026-11-28 21:41:35,844 - INFO -   Exporting to /out/trt/onnx/action_encoder.onnx...
+/workspace/gr00t/model/modules/embodiment_conditioned_mlp.py:205: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if timesteps.dim() == 1 and timesteps.shape[0] == B:
+/workspace/gr00t/model/modules/embodiment_conditioned_mlp.py:47: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  torch.log(torch.tensor(10000.0)) / half_dim
+2026-11-28 21:41:37,028 - INFO -   Action Encoder exported successfully!
+2026-11-28 21:41:37,029 - INFO -   Verifying /out/trt/onnx/action_encoder.onnx ...
+2026-11-28 21:41:40,323 - INFO -   ONNX model verified successfully.
+2026-11-28 21:41:40,323 - INFO - 
+--- [4f] DiT ---
+2026-11-28 21:41:40,323 - INFO - 
+================================================================================
+2026-11-28 21:41:40,323 - INFO - Exporting DiT to ONNX
+2026-11-28 21:41:40,323 - INFO - ================================================================================
+2026-11-28 21:41:40,333 - INFO -   Export input shapes:
+2026-11-28 21:41:40,333 - INFO -     sa_embs: torch.Size([1, 41, 1536]) (torch.bfloat16)
+2026-11-28 21:41:40,333 - INFO -     vl_embs: torch.Size([1, 151, 2048]) (torch.bfloat16)
+2026-11-28 21:41:40,333 - INFO -     timestep: torch.Size([1]) (torch.int64)
+2026-11-28 21:41:40,333 - INFO -     image_mask: torch.Size([1, 151]) (torch.bool)
+2026-11-28 21:41:40,333 - INFO -     backbone_attention_mask: torch.Size([1, 151]) (torch.bool)
+2026-11-28 21:41:40,333 - INFO - Exporting to /out/trt/onnx/dit_bf16.onnx with legacy ONNX exporter...
+2026-11-28 21:41:40,334 - INFO -   Exporting to /out/trt/onnx/dit_bf16.onnx...
+/opt/gr00t-venv/lib/python3.12/site-packages/diffusers/models/attention_processor.py:728: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if current_length != target_length:
+/opt/gr00t-venv/lib/python3.12/site-packages/diffusers/models/attention_processor.py:743: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if attention_mask.shape[0] < batch_size * head_size:
+2026-11-28 21:41:47,292 - INFO -   DiT exported successfully!
+2026-11-28 21:41:47,295 - INFO -   Consolidating 585 external data files into dit_bf16.onnx.data...
+2026-11-28 21:41:49,279 - INFO -   Consolidated and cleaned up 585 files.
+2026-11-28 21:41:49,297 - INFO -   Verifying /out/trt/onnx/dit_bf16.onnx ...
+2026-11-28 21:41:49,324 - INFO -   ONNX model verified successfully.
+2026-11-28 21:41:49,325 - INFO - 
+--- [4g] Action Decoder ---
+2026-11-28 21:41:49,325 - INFO - 
+================================================================================
+2026-11-28 21:41:49,325 - INFO - Exporting Action Decoder to ONNX
+2026-11-28 21:41:49,325 - INFO - ================================================================================
+2026-11-28 21:41:49,326 - INFO -   model_output: torch.Size([1, 41, 1024]) (torch.bfloat16)
+2026-11-28 21:41:49,326 - INFO -   embodiment_id: torch.Size([1]) (torch.int64)
+2026-11-28 21:41:49,326 - INFO -   Exporting to /out/trt/onnx/action_decoder.onnx...
+2026-11-28 21:41:49,647 - INFO -   Action Decoder exported successfully!
+2026-11-28 21:41:49,648 - INFO -   Verifying /out/trt/onnx/action_decoder.onnx ...
+2026-11-28 21:41:50,190 - INFO -   ONNX model verified successfully.
+2026-11-28 21:41:50,191 - INFO - 
+================================================================================
+2026-11-28 21:41:50,191 - INFO - EXPORT COMPLETE!
+2026-11-28 21:41:50,191 - INFO - ================================================================================
+2026-11-28 21:41:50,191 - INFO - 
+Exported files in: /out/trt/onnx
+2026-11-28 21:41:50,191 - INFO -   action_decoder.onnx: 72.32 MB
+2026-11-28 21:41:50,191 - INFO -   action_encoder.onnx: 444.66 MB
+2026-11-28 21:41:50,191 - INFO -   dit_bf16.onnx: 1.20 MB
+2026-11-28 21:41:50,191 - INFO -   dit_bf16.onnx.data: 2082.29 MB
+2026-11-28 21:41:50,191 - INFO -   export_metadata.json: 0.00 MB
+2026-11-28 21:41:50,191 - INFO -   llm_bf16.onnx: 1536.75 MB
+2026-11-28 21:41:50,191 - INFO -   state_encoder.onnx: 104.41 MB
+2026-11-28 21:41:50,191 - INFO -   vit_fp32.onnx: 1545.99 MB
+2026-11-28 21:41:50,191 - INFO -   vl_self_attention.onnx: 384.27 MB
+2026-11-28 21:41:50,377 - INFO - Loaded shape hints from export_metadata.json in /out/trt/onnx: {'sa_seq_len': 41, 'vl_seq_len': 151, 'sequence_length': 151, 'seq_len': 151, 'num_patches': 512, 'num_merged_patches': 128, 'num_vis_tokens': 128}
+2026-11-28 21:41:50,377 - INFO - 
+################################################################################
+2026-11-28 21:41:50,377 - INFO - # Building ViT engine
+2026-11-28 21:41:50,377 - INFO - ################################################################################
+2026-11-28 21:41:50,377 - INFO -   Using precision=fp32 for ViT (from ONNX filename); pipeline default is bf16
+2026-11-28 21:41:50,844 - INFO -   Auto-derived shape profiles for ViT:
+2026-11-28 21:41:50,844 - INFO -     pixel_values: min=(512, 1536) opt=(512, 1536) max=(512, 1536)
+2026-11-28 21:41:50,844 - INFO - ================================================================================
+2026-11-28 21:41:50,844 - INFO - TensorRT Engine Builder
+2026-11-28 21:41:50,844 - INFO - ================================================================================
+2026-11-28 21:41:50,844 - INFO - ONNX model: /out/trt/onnx/vit_fp32.onnx
+2026-11-28 21:41:50,844 - INFO - Engine output: /out/trt/engines/vit.engine
+2026-11-28 21:41:50,844 - INFO - Precision: FP32
+2026-11-28 21:41:50,844 - INFO - Workspace: 8192 MB
+2026-11-28 21:41:50,844 - INFO - ================================================================================
+2026-11-28 21:41:50,844 - INFO - 
+[Step 1/5] Creating TensorRT builder...
+2026-11-28 21:41:51,027 - INFO - Using STRONGLY_TYPED network (TRT 10.x+)
+2026-11-28 21:41:51,027 - INFO - 
+[Step 2/5] Parsing ONNX model...
+2026-11-28 21:41:51,606 - INFO - Network inputs: 1
+2026-11-28 21:41:51,607 - INFO -   Input 0: pixel_values (512, 1536)
+2026-11-28 21:41:51,607 - INFO - Network outputs: 2
+2026-11-28 21:41:51,607 - INFO -   Output 0: image_embeds (128, 2048)
+2026-11-28 21:41:51,607 - INFO -   Output 1: deepstack_features (3, 128, 2048)
+2026-11-28 21:41:51,607 - INFO - 
+[Step 3/5] Configuring builder...
+2026-11-28 21:41:51,607 - INFO - Enabled DETAILED profiling verbosity for engine inspection
+2026-11-28 21:41:51,607 - INFO - Precision 'fp32' matches ONNX tensor dtypes (STRONGLY_TYPED, network has ['FLOAT'])
+2026-11-28 21:41:51,607 - INFO - 
+[Step 4/5] Setting optimization profiles...
+2026-11-28 21:41:51,607 - INFO -   pixel_values:
+2026-11-28 21:41:51,607 - INFO -     min: (512, 1536)
+2026-11-28 21:41:51,607 - INFO -     opt: (512, 1536)
+2026-11-28 21:41:51,607 - INFO -     max: (512, 1536)
+2026-11-28 21:41:51,607 - INFO - 
+[Step 5/5] Building TensorRT engine...
+2026-11-28 21:42:09,494 - INFO - Engine built in 17.9 seconds (0.3 minutes)
+2026-11-28 21:42:09,495 - INFO - 
+Saving engine to /out/trt/engines/vit.engine...
+2026-11-28 21:42:10,530 - INFO - Engine saved! Size: 1550.54 MB
+2026-11-28 21:42:10,530 - INFO - 
+================================================================================
+2026-11-28 21:42:10,530 - INFO - ENGINE BUILD COMPLETE!
+2026-11-28 21:42:10,530 - INFO - ================================================================================
+2026-11-28 21:42:10,530 - INFO - Engine file: /out/trt/engines/vit.engine
+2026-11-28 21:42:10,530 - INFO - Size: 1550.54 MB
+2026-11-28 21:42:10,530 - INFO - Build time: 17.9s
+2026-11-28 21:42:10,530 - INFO - Precision: FP32
+2026-11-28 21:42:10,530 - INFO - ================================================================================
+2026-11-28 21:42:11,742 - INFO - 
+################################################################################
+2026-11-28 21:42:11,743 - INFO - # Building LLM engine
+2026-11-28 21:42:11,744 - INFO - ################################################################################
+2026-11-28 21:42:12,164 - INFO -   Auto-derived shape profiles for LLM:
+2026-11-28 21:42:12,164 - INFO -     inputs_embeds: min=(1, 1, 2048) opt=(1, 151, 2048) max=(1, 302, 2048)
+2026-11-28 21:42:12,164 - INFO -     attention_mask: min=(1, 1) opt=(1, 151) max=(1, 302)
+2026-11-28 21:42:12,164 - INFO -     position_ids: min=(3, 1, 1) opt=(3, 1, 151) max=(3, 1, 302)
+2026-11-28 21:42:12,164 - INFO -     visual_pos_masks: min=(1, 1) opt=(1, 151) max=(1, 302)
+2026-11-28 21:42:12,164 - INFO -     deepstack_0: min=(128, 2048) opt=(128, 2048) max=(128, 2048)
+2026-11-28 21:42:12,164 - INFO -     deepstack_1: min=(128, 2048) opt=(128, 2048) max=(128, 2048)
+2026-11-28 21:42:12,164 - INFO -     deepstack_2: min=(128, 2048) opt=(128, 2048) max=(128, 2048)
+2026-11-28 21:42:12,164 - INFO - ================================================================================
+2026-11-28 21:42:12,164 - INFO - TensorRT Engine Builder
+2026-11-28 21:42:12,164 - INFO - ================================================================================
+2026-11-28 21:42:12,164 - INFO - ONNX model: /out/trt/onnx/llm_bf16.onnx
+2026-11-28 21:42:12,164 - INFO - Engine output: /out/trt/engines/llm_bf16.engine
+2026-11-28 21:42:12,164 - INFO - Precision: BF16
+2026-11-28 21:42:12,164 - INFO - Workspace: 8192 MB
+2026-11-28 21:42:12,164 - INFO - ================================================================================
+2026-11-28 21:42:12,164 - INFO - 
+[Step 1/5] Creating TensorRT builder...
+2026-11-28 21:42:12,164 - INFO - Using STRONGLY_TYPED network (TRT 10.x+)
+2026-11-28 21:42:12,164 - INFO - 
+[Step 2/5] Parsing ONNX model...
+2026-11-28 21:42:12,795 - INFO - Network inputs: 7
+2026-11-28 21:42:12,796 - INFO -   Input 0: inputs_embeds (1, -1, 2048)
+2026-11-28 21:42:12,796 - INFO -   Input 1: attention_mask (1, -1)
+2026-11-28 21:42:12,796 - INFO -   Input 2: position_ids (3, 1, -1)
+2026-11-28 21:42:12,796 - INFO -   Input 3: visual_pos_masks (1, -1)
+2026-11-28 21:42:12,796 - INFO -   Input 4: deepstack_0 (128, 2048)
+2026-11-28 21:42:12,796 - INFO -   Input 5: deepstack_1 (128, 2048)
+2026-11-28 21:42:12,796 - INFO -   Input 6: deepstack_2 (128, 2048)
+2026-11-28 21:42:12,796 - INFO - Network outputs: 1
+2026-11-28 21:42:12,796 - INFO -   Output 0: embeddings (1, -1, 2048)
+2026-11-28 21:42:12,796 - INFO - 
+[Step 3/5] Configuring builder...
+2026-11-28 21:42:12,796 - INFO - Enabled DETAILED profiling verbosity for engine inspection
+2026-11-28 21:42:12,796 - INFO - Precision 'bf16' matches ONNX tensor dtypes (STRONGLY_TYPED, network has ['BF16', 'BOOL', 'INT64'])
+2026-11-28 21:42:12,796 - INFO - 
+[Step 4/5] Setting optimization profiles...
+2026-11-28 21:42:12,796 - INFO -   inputs_embeds:
+2026-11-28 21:42:12,796 - INFO -     min: (1, 1, 2048)
+2026-11-28 21:42:12,796 - INFO -     opt: (1, 151, 2048)
+2026-11-28 21:42:12,796 - INFO -     max: (1, 302, 2048)
+2026-11-28 21:42:12,796 - INFO -   attention_mask:
+2026-11-28 21:42:12,796 - INFO -     min: (1, 1)
+2026-11-28 21:42:12,796 - INFO -     opt: (1, 151)
+2026-11-28 21:42:12,796 - INFO -     max: (1, 302)
+2026-11-28 21:42:12,796 - INFO -   position_ids:
+2026-11-28 21:42:12,796 - INFO -     min: (3, 1, 1)
+2026-11-28 21:42:12,796 - INFO -     opt: (3, 1, 151)
+2026-11-28 21:42:12,796 - INFO -     max: (3, 1, 302)
+2026-11-28 21:42:12,796 - INFO -   visual_pos_masks:
+2026-11-28 21:42:12,796 - INFO -     min: (1, 1)
+2026-11-28 21:42:12,796 - INFO -     opt: (1, 151)
+2026-11-28 21:42:12,796 - INFO -     max: (1, 302)
+2026-11-28 21:42:12,796 - INFO -   deepstack_0:
+2026-11-28 21:42:12,796 - INFO -     min: (128, 2048)
+2026-11-28 21:42:12,796 - INFO -     opt: (128, 2048)
+2026-11-28 21:42:12,796 - INFO -     max: (128, 2048)
+2026-11-28 21:42:12,796 - INFO -   deepstack_1:
+2026-11-28 21:42:12,796 - INFO -     min: (128, 2048)
+2026-11-28 21:42:12,796 - INFO -     opt: (128, 2048)
+2026-11-28 21:42:12,796 - INFO -     max: (128, 2048)
+2026-11-28 21:42:12,796 - INFO -   deepstack_2:
+2026-11-28 21:42:12,796 - INFO -     min: (128, 2048)
+2026-11-28 21:42:12,796 - INFO -     opt: (128, 2048)
+2026-11-28 21:42:12,796 - INFO -     max: (128, 2048)
+2026-11-28 21:42:12,796 - INFO - 
+[Step 5/5] Building TensorRT engine...
+2026-11-28 21:42:37,057 - INFO - Engine built in 24.3 seconds (0.4 minutes)
+2026-11-28 21:42:37,058 - INFO - 
+Saving engine to /out/trt/engines/llm_bf16.engine...
+2026-11-28 21:42:37,697 - INFO - Engine saved! Size: 1540.57 MB
+2026-11-28 21:42:37,697 - INFO - 
+================================================================================
+2026-11-28 21:42:37,697 - INFO - ENGINE BUILD COMPLETE!
+2026-11-28 21:42:37,697 - INFO - ================================================================================
+2026-11-28 21:42:37,697 - INFO - Engine file: /out/trt/engines/llm_bf16.engine
+2026-11-28 21:42:37,697 - INFO - Size: 1540.57 MB
+2026-11-28 21:42:37,697 - INFO - Build time: 24.3s
+2026-11-28 21:42:37,697 - INFO - Precision: BF16
+2026-11-28 21:42:37,697 - INFO - ================================================================================
+2026-11-28 21:42:38,730 - INFO - 
+################################################################################
+2026-11-28 21:42:38,734 - INFO - # Building VL Self-Attention engine
+2026-11-28 21:42:38,734 - INFO - ################################################################################
+2026-11-28 21:42:38,837 - INFO -   Auto-derived shape profiles for VL Self-Attention:
+2026-11-28 21:42:38,838 - INFO -     hidden_states: min=(1, 1, 2048) opt=(1, 151, 2048) max=(1, 302, 2048)
+2026-11-28 21:42:38,838 - INFO - ================================================================================
+2026-11-28 21:42:38,838 - INFO - TensorRT Engine Builder
+2026-11-28 21:42:38,838 - INFO - ================================================================================
+2026-11-28 21:42:38,838 - INFO - ONNX model: /out/trt/onnx/vl_self_attention.onnx
+2026-11-28 21:42:38,838 - INFO - Engine output: /out/trt/engines/vl_self_attention.engine
+2026-11-28 21:42:38,838 - INFO - Precision: BF16
+2026-11-28 21:42:38,838 - INFO - Workspace: 8192 MB
+2026-11-28 21:42:38,838 - INFO - ================================================================================
+2026-11-28 21:42:38,838 - INFO - 
+[Step 1/5] Creating TensorRT builder...
+2026-11-28 21:42:38,838 - INFO - Using STRONGLY_TYPED network (TRT 10.x+)
+2026-11-28 21:42:38,838 - INFO - 
+[Step 2/5] Parsing ONNX model...
+2026-11-28 21:42:38,953 - INFO - Network inputs: 1
+2026-11-28 21:42:38,953 - INFO -   Input 0: hidden_states (1, -1, 2048)
+2026-11-28 21:42:38,953 - INFO - Network outputs: 1
+2026-11-28 21:42:38,953 - INFO -   Output 0: output (1, -1, 2048)
+2026-11-28 21:42:38,953 - INFO - 
+[Step 3/5] Configuring builder...
+2026-11-28 21:42:38,953 - INFO - Enabled DETAILED profiling verbosity for engine inspection
+2026-11-28 21:42:38,953 - INFO - Precision 'bf16' matches ONNX tensor dtypes (STRONGLY_TYPED, network has ['BF16'])
+2026-11-28 21:42:38,953 - INFO - 
+[Step 4/5] Setting optimization profiles...
+2026-11-28 21:42:38,953 - INFO -   hidden_states:
+2026-11-28 21:42:38,953 - INFO -     min: (1, 1, 2048)
+2026-11-28 21:42:38,953 - INFO -     opt: (1, 151, 2048)
+2026-11-28 21:42:38,953 - INFO -     max: (1, 302, 2048)
+2026-11-28 21:42:38,953 - INFO - 
+[Step 5/5] Building TensorRT engine...
+2026-11-28 21:42:54,833 - INFO - Engine built in 15.9 seconds (0.3 minutes)
+2026-11-28 21:42:54,833 - INFO - 
+Saving engine to /out/trt/engines/vl_self_attention.engine...
+2026-11-28 21:42:55,204 - INFO - Engine saved! Size: 384.90 MB
+2026-11-28 21:42:55,204 - INFO - 
+================================================================================
+2026-11-28 21:42:55,204 - INFO - ENGINE BUILD COMPLETE!
+2026-11-28 21:42:55,204 - INFO - ================================================================================
+2026-11-28 21:42:55,204 - INFO - Engine file: /out/trt/engines/vl_self_attention.engine
+2026-11-28 21:42:55,204 - INFO - Size: 384.90 MB
+2026-11-28 21:42:55,204 - INFO - Build time: 15.9s
+2026-11-28 21:42:55,204 - INFO - Precision: BF16
+2026-11-28 21:42:55,204 - INFO - ================================================================================
+2026-11-28 21:42:56,523 - INFO - 
+################################################################################
+2026-11-28 21:42:56,525 - INFO - # Building State Encoder engine
+2026-11-28 21:42:56,525 - INFO - ################################################################################
+2026-11-28 21:42:56,552 - INFO -   Auto-derived shape profiles for State Encoder:
+2026-11-28 21:42:56,552 - INFO -     state: min=(1, 1, 132) opt=(1, 1, 132) max=(1, 1, 132)
+2026-11-28 21:42:56,552 - INFO -     embodiment_id: min=(1,) opt=(1,) max=(1,)
+2026-11-28 21:42:56,552 - INFO - ================================================================================
+2026-11-28 21:42:56,552 - INFO - TensorRT Engine Builder
+2026-11-28 21:42:56,552 - INFO - ================================================================================
+2026-11-28 21:42:56,552 - INFO - ONNX model: /out/trt/onnx/state_encoder.onnx
+2026-11-28 21:42:56,552 - INFO - Engine output: /out/trt/engines/state_encoder.engine
+2026-11-28 21:42:56,552 - INFO - Precision: BF16
+2026-11-28 21:42:56,552 - INFO - Workspace: 8192 MB
+2026-11-28 21:42:56,552 - INFO - ================================================================================
+2026-11-28 21:42:56,552 - INFO - 
+[Step 1/5] Creating TensorRT builder...
+2026-11-28 21:42:56,552 - INFO - Using STRONGLY_TYPED network (TRT 10.x+)
+2026-11-28 21:42:56,553 - INFO - 
+[Step 2/5] Parsing ONNX model...
+2026-11-28 21:42:56,576 - INFO - Network inputs: 2
+2026-11-28 21:42:56,577 - INFO -   Input 0: state (1, 1, 132)
+2026-11-28 21:42:56,577 - INFO -   Input 1: embodiment_id (1,)
+2026-11-28 21:42:56,577 - INFO - Network outputs: 1
+2026-11-28 21:42:56,577 - INFO -   Output 0: output (1, 1, 1536)
+2026-11-28 21:42:56,577 - INFO - 
+[Step 3/5] Configuring builder...
+2026-11-28 21:42:56,577 - INFO - Enabled DETAILED profiling verbosity for engine inspection
+2026-11-28 21:42:56,577 - INFO - Precision 'bf16' matches ONNX tensor dtypes (STRONGLY_TYPED, network has ['BF16', 'INT64'])
+2026-11-28 21:42:56,577 - INFO - 
+[Step 4/5] Setting optimization profiles...
+2026-11-28 21:42:56,577 - INFO -   state:
+2026-11-28 21:42:56,577 - INFO -     min: (1, 1, 132)
+2026-11-28 21:42:56,577 - INFO -     opt: (1, 1, 132)
+2026-11-28 21:42:56,577 - INFO -     max: (1, 1, 132)
+2026-11-28 21:42:56,577 - INFO -   embodiment_id:
+2026-11-28 21:42:56,577 - INFO -     min: (1,)
+2026-11-28 21:42:56,577 - INFO -     opt: (1,)
+2026-11-28 21:42:56,577 - INFO -     max: (1,)
+2026-11-28 21:42:56,577 - INFO - 
+[Step 5/5] Building TensorRT engine...
+2026-11-28 21:43:02,284 - INFO - Engine built in 5.7 seconds (0.1 minutes)
+2026-11-28 21:43:02,284 - INFO - 
+Saving engine to /out/trt/engines/state_encoder.engine...
+2026-11-28 21:43:02,338 - INFO - Engine saved! Size: 104.51 MB
+2026-11-28 21:43:02,338 - INFO - 
+================================================================================
+2026-11-28 21:43:02,338 - INFO - ENGINE BUILD COMPLETE!
+2026-11-28 21:43:02,338 - INFO - ================================================================================
+2026-11-28 21:43:02,338 - INFO - Engine file: /out/trt/engines/state_encoder.engine
+2026-11-28 21:43:02,338 - INFO - Size: 104.51 MB
+2026-11-28 21:43:02,338 - INFO - Build time: 5.7s
+2026-11-28 21:43:02,338 - INFO - Precision: BF16
+2026-11-28 21:43:02,338 - INFO - ================================================================================
+2026-11-28 21:43:03,627 - INFO - 
+################################################################################
+2026-11-28 21:43:03,628 - INFO - # Building Action Encoder engine
+2026-11-28 21:43:03,628 - INFO - ################################################################################
+2026-11-28 21:43:03,741 - INFO -   Auto-derived shape profiles for Action Encoder:
+2026-11-28 21:43:03,741 - INFO -     actions: min=(1, 40, 132) opt=(1, 40, 132) max=(1, 40, 132)
+2026-11-28 21:43:03,741 - INFO -     timesteps: min=(1,) opt=(1,) max=(1,)
+2026-11-28 21:43:03,741 - INFO -     embodiment_id: min=(1,) opt=(1,) max=(1,)
+2026-11-28 21:43:03,741 - INFO - ================================================================================
+2026-11-28 21:43:03,741 - INFO - TensorRT Engine Builder
+2026-11-28 21:43:03,741 - INFO - ================================================================================
+2026-11-28 21:43:03,741 - INFO - ONNX model: /out/trt/onnx/action_encoder.onnx
+2026-11-28 21:43:03,741 - INFO - Engine output: /out/trt/engines/action_encoder.engine
+2026-11-28 21:43:03,741 - INFO - Precision: BF16
+2026-11-28 21:43:03,741 - INFO - Workspace: 8192 MB
+2026-11-28 21:43:03,741 - INFO - ================================================================================
+2026-11-28 21:43:03,741 - INFO - 
+[Step 1/5] Creating TensorRT builder...
+2026-11-28 21:43:03,741 - INFO - Using STRONGLY_TYPED network (TRT 10.x+)
+2026-11-28 21:43:03,741 - INFO - 
+[Step 2/5] Parsing ONNX model...
+2026-11-28 21:43:03,834 - INFO - Network inputs: 3
+2026-11-28 21:43:03,834 - INFO -   Input 0: actions (1, 40, 132)
+2026-11-28 21:43:03,834 - INFO -   Input 1: timesteps (1,)
+2026-11-28 21:43:03,834 - INFO -   Input 2: embodiment_id (1,)
+2026-11-28 21:43:03,834 - INFO - Network outputs: 1
+2026-11-28 21:43:03,834 - INFO -   Output 0: output (1, 40, 1536)
+2026-11-28 21:43:03,834 - INFO - 
+[Step 3/5] Configuring builder...
+2026-11-28 21:43:03,834 - INFO - Enabled DETAILED profiling verbosity for engine inspection
+2026-11-28 21:43:03,834 - INFO - Precision 'bf16' matches ONNX tensor dtypes (STRONGLY_TYPED, network has ['BF16', 'INT64'])
+2026-11-28 21:43:03,834 - INFO - 
+[Step 4/5] Setting optimization profiles...
+2026-11-28 21:43:03,835 - INFO -   actions:
+2026-11-28 21:43:03,835 - INFO -     min: (1, 40, 132)
+2026-11-28 21:43:03,835 - INFO -     opt: (1, 40, 132)
+2026-11-28 21:43:03,835 - INFO -     max: (1, 40, 132)
+2026-11-28 21:43:03,835 - INFO -   timesteps:
+2026-11-28 21:43:03,835 - INFO -     min: (1,)
+2026-11-28 21:43:03,835 - INFO -     opt: (1,)
+2026-11-28 21:43:03,835 - INFO -     max: (1,)
+2026-11-28 21:43:03,835 - INFO -   embodiment_id:
+2026-11-28 21:43:03,835 - INFO -     min: (1,)
+2026-11-28 21:43:03,835 - INFO -     opt: (1,)
+2026-11-28 21:43:03,835 - INFO -     max: (1,)
+2026-11-28 21:43:03,835 - INFO - 
+[Step 5/5] Building TensorRT engine...
+2026-11-28 21:43:11,006 - INFO - Engine built in 7.2 seconds (0.1 minutes)
+2026-11-28 21:43:11,006 - INFO - 
+Saving engine to /out/trt/engines/action_encoder.engine...
+2026-11-28 21:43:11,236 - INFO - Engine saved! Size: 444.85 MB
+2026-11-28 21:43:11,236 - INFO - 
+================================================================================
+2026-11-28 21:43:11,236 - INFO - ENGINE BUILD COMPLETE!
+2026-11-28 21:43:11,236 - INFO - ================================================================================
+2026-11-28 21:43:11,236 - INFO - Engine file: /out/trt/engines/action_encoder.engine
+2026-11-28 21:43:11,236 - INFO - Size: 444.85 MB
+2026-11-28 21:43:11,236 - INFO - Build time: 7.2s
+2026-11-28 21:43:11,236 - INFO - Precision: BF16
+2026-11-28 21:43:11,236 - INFO - ================================================================================
+2026-11-28 21:43:12,517 - INFO - 
+################################################################################
+2026-11-28 21:43:12,518 - INFO - # Building DiT engine
+2026-11-28 21:43:12,518 - INFO - ################################################################################
+2026-11-28 21:43:12,521 - INFO -   Auto-derived shape profiles for DiT:
+2026-11-28 21:43:12,522 - INFO -     sa_embs: min=(1, 41, 1536) opt=(1, 41, 1536) max=(1, 41, 1536)
+2026-11-28 21:43:12,522 - INFO -     vl_embs: min=(1, 1, 2048) opt=(1, 151, 2048) max=(1, 302, 2048)
+2026-11-28 21:43:12,522 - INFO -     timestep: min=(1,) opt=(1,) max=(1,)
+2026-11-28 21:43:12,522 - INFO -     image_mask: min=(1, 1) opt=(1, 151) max=(1, 302)
+2026-11-28 21:43:12,522 - INFO -     backbone_attention_mask: min=(1, 1) opt=(1, 151) max=(1, 302)
+2026-11-28 21:43:12,522 - INFO - ================================================================================
+2026-11-28 21:43:12,522 - INFO - TensorRT Engine Builder
+2026-11-28 21:43:12,522 - INFO - ================================================================================
+2026-11-28 21:43:12,522 - INFO - ONNX model: /out/trt/onnx/dit_bf16.onnx
+2026-11-28 21:43:12,522 - INFO - Engine output: /out/trt/engines/dit_bf16.engine
+2026-11-28 21:43:12,522 - INFO - Precision: BF16
+2026-11-28 21:43:12,522 - INFO - Workspace: 8192 MB
+2026-11-28 21:43:12,522 - INFO - ================================================================================
+2026-11-28 21:43:12,522 - INFO - 
+[Step 1/5] Creating TensorRT builder...
+2026-11-28 21:43:12,522 - INFO - Using STRONGLY_TYPED network (TRT 10.x+)
+2026-11-28 21:43:12,522 - INFO - 
+[Step 2/5] Parsing ONNX model...
+2026-11-28 21:43:12,795 - INFO - Network inputs: 5
+2026-11-28 21:43:12,795 - INFO -   Input 0: sa_embs (1, 41, 1536)
+2026-11-28 21:43:12,795 - INFO -   Input 1: vl_embs (1, -1, 2048)
+2026-11-28 21:43:12,795 - INFO -   Input 2: timestep (1,)
+2026-11-28 21:43:12,795 - INFO -   Input 3: image_mask (1, -1)
+2026-11-28 21:43:12,795 - INFO -   Input 4: backbone_attention_mask (1, -1)
+2026-11-28 21:43:12,795 - INFO - Network outputs: 1
+2026-11-28 21:43:12,795 - INFO -   Output 0: output (1, 41, 1024)
+2026-11-28 21:43:12,795 - INFO - 
+[Step 3/5] Configuring builder...
+2026-11-28 21:43:12,795 - INFO - Enabled DETAILED profiling verbosity for engine inspection
+2026-11-28 21:43:12,795 - INFO - Precision 'bf16' matches ONNX tensor dtypes (STRONGLY_TYPED, network has ['BF16', 'BOOL', 'INT64'])
+2026-11-28 21:43:12,795 - INFO - 
+[Step 4/5] Setting optimization profiles...
+2026-11-28 21:43:12,795 - INFO -   sa_embs:
+2026-11-28 21:43:12,795 - INFO -     min: (1, 41, 1536)
+2026-11-28 21:43:12,795 - INFO -     opt: (1, 41, 1536)
+2026-11-28 21:43:12,795 - INFO -     max: (1, 41, 1536)
+2026-11-28 21:43:12,795 - INFO -   vl_embs:
+2026-11-28 21:43:12,795 - INFO -     min: (1, 1, 2048)
+2026-11-28 21:43:12,795 - INFO -     opt: (1, 151, 2048)
+2026-11-28 21:43:12,795 - INFO -     max: (1, 302, 2048)
+2026-11-28 21:43:12,795 - INFO -   timestep:
+2026-11-28 21:43:12,795 - INFO -     min: (1,)
+2026-11-28 21:43:12,795 - INFO -     opt: (1,)
+2026-11-28 21:43:12,795 - INFO -     max: (1,)
+2026-11-28 21:43:12,795 - INFO -   image_mask:
+2026-11-28 21:43:12,795 - INFO -     min: (1, 1)
+2026-11-28 21:43:12,795 - INFO -     opt: (1, 151)
+2026-11-28 21:43:12,795 - INFO -     max: (1, 302)
+2026-11-28 21:43:12,796 - INFO -   backbone_attention_mask:
+2026-11-28 21:43:12,796 - INFO -     min: (1, 1)
+2026-11-28 21:43:12,796 - INFO -     opt: (1, 151)
+2026-11-28 21:43:12,796 - INFO -     max: (1, 302)
+2026-11-28 21:43:12,796 - INFO - 
+[Step 5/5] Building TensorRT engine...
+2026-11-28 21:43:56,404 - INFO - Engine built in 43.6 seconds (0.7 minutes)
+2026-11-28 21:43:56,405 - INFO - 
+Saving engine to /out/trt/engines/dit_bf16.engine...
+2026-11-28 21:43:57,287 - INFO - Engine saved! Size: 2084.54 MB
+2026-11-28 21:43:57,288 - INFO - 
+================================================================================
+2026-11-28 21:43:57,288 - INFO - ENGINE BUILD COMPLETE!
+2026-11-28 21:43:57,288 - INFO - ================================================================================
+2026-11-28 21:43:57,288 - INFO - Engine file: /out/trt/engines/dit_bf16.engine
+2026-11-28 21:43:57,288 - INFO - Size: 2084.54 MB
+2026-11-28 21:43:57,288 - INFO - Build time: 43.6s
+2026-11-28 21:43:57,288 - INFO - Precision: BF16
+2026-11-28 21:43:57,288 - INFO - ================================================================================
+2026-11-28 21:43:58,469 - INFO - 
+################################################################################
+2026-11-28 21:43:58,472 - INFO - # Building Action Decoder engine
+2026-11-28 21:43:58,473 - INFO - ################################################################################
+2026-11-28 21:43:58,490 - INFO -   Auto-derived shape profiles for Action Decoder:
+2026-11-28 21:43:58,490 - INFO -     model_output: min=(1, 41, 1024) opt=(1, 41, 1024) max=(1, 41, 1024)
+2026-11-28 21:43:58,490 - INFO -     embodiment_id: min=(1,) opt=(1,) max=(1,)
+2026-11-28 21:43:58,490 - INFO - ================================================================================
+2026-11-28 21:43:58,490 - INFO - TensorRT Engine Builder
+2026-11-28 21:43:58,490 - INFO - ================================================================================
+2026-11-28 21:43:58,490 - INFO - ONNX model: /out/trt/onnx/action_decoder.onnx
+2026-11-28 21:43:58,490 - INFO - Engine output: /out/trt/engines/action_decoder.engine
+2026-11-28 21:43:58,490 - INFO - Precision: BF16
+2026-11-28 21:43:58,490 - INFO - Workspace: 8192 MB
+2026-11-28 21:43:58,490 - INFO - ================================================================================
+2026-11-28 21:43:58,490 - INFO - 
+[Step 1/5] Creating TensorRT builder...
+2026-11-28 21:43:58,490 - INFO - Using STRONGLY_TYPED network (TRT 10.x+)
+2026-11-28 21:43:58,491 - INFO - 
+[Step 2/5] Parsing ONNX model...
+2026-11-28 21:43:58,507 - INFO - Network inputs: 2
+2026-11-28 21:43:58,507 - INFO -   Input 0: model_output (1, 41, 1024)
+2026-11-28 21:43:58,507 - INFO -   Input 1: embodiment_id (1,)
+2026-11-28 21:43:58,507 - INFO - Network outputs: 1
+2026-11-28 21:43:58,507 - INFO -   Output 0: output (1, 41, 132)
+2026-11-28 21:43:58,507 - INFO - 
+[Step 3/5] Configuring builder...
+2026-11-28 21:43:58,507 - INFO - Enabled DETAILED profiling verbosity for engine inspection
+2026-11-28 21:43:58,507 - INFO - Precision 'bf16' matches ONNX tensor dtypes (STRONGLY_TYPED, network has ['BF16', 'INT64'])
+2026-11-28 21:43:58,507 - INFO - 
+[Step 4/5] Setting optimization profiles...
+2026-11-28 21:43:58,507 - INFO -   model_output:
+2026-11-28 21:43:58,507 - INFO -     min: (1, 41, 1024)
+2026-11-28 21:43:58,507 - INFO -     opt: (1, 41, 1024)
+2026-11-28 21:43:58,507 - INFO -     max: (1, 41, 1024)
+2026-11-28 21:43:58,508 - INFO -   embodiment_id:
+2026-11-28 21:43:58,508 - INFO -     min: (1,)
+2026-11-28 21:43:58,508 - INFO -     opt: (1,)
+2026-11-28 21:43:58,508 - INFO -     max: (1,)
+2026-11-28 21:43:58,508 - INFO - 
+[Step 5/5] Building TensorRT engine...
+2026-11-28 21:44:04,038 - INFO - Engine built in 5.5 seconds (0.1 minutes)
+2026-11-28 21:44:04,038 - INFO - 
+Saving engine to /out/trt/engines/action_decoder.engine...
+2026-11-28 21:44:04,105 - INFO - Engine saved! Size: 72.43 MB
+2026-11-28 21:44:04,105 - INFO - 
+================================================================================
+2026-11-28 21:44:04,105 - INFO - ENGINE BUILD COMPLETE!
+2026-11-28 21:44:04,105 - INFO - ================================================================================
+2026-11-28 21:44:04,106 - INFO - Engine file: /out/trt/engines/action_decoder.engine
+2026-11-28 21:44:04,106 - INFO - Size: 72.43 MB
+2026-11-28 21:44:04,106 - INFO - Build time: 5.5s
+2026-11-28 21:44:04,106 - INFO - Precision: BF16
+2026-11-28 21:44:04,106 - INFO - ================================================================================
+2026-11-28 21:44:05,372 - INFO - 
+================================================================================
+2026-11-28 21:44:05,372 - INFO - FULL PIPELINE BUILD SUMMARY
+2026-11-28 21:44:05,372 - INFO - ================================================================================
+2026-11-28 21:44:05,373 - INFO -   ViT                  -> SUCCESS
+2026-11-28 21:44:05,373 - INFO -   LLM                  -> SUCCESS
+2026-11-28 21:44:05,373 - INFO -   VL Self-Attention    -> SUCCESS
+2026-11-28 21:44:05,373 - INFO -   State Encoder        -> SUCCESS
+2026-11-28 21:44:05,373 - INFO -   Action Encoder       -> SUCCESS
+2026-11-28 21:44:05,373 - INFO -   DiT                  -> SUCCESS
+2026-11-28 21:44:05,373 - INFO -   Action Decoder       -> SUCCESS
+2026-11-28 21:44:05,373 - INFO - ================================================================================

@@ -1,0 +1,107 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.0.0
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+/opt/gr00t-venv/lib/python3.12/site-packages/albumentations/__init__.py:13: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.18). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
+  check_for_updates()
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLForConditionalGeneration is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLVisionModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLTextModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+/workspace/gr00t/model/modules/dit.py:255: FutureWarning: Accessing config attribute `compute_dtype` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'compute_dtype' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.compute_dtype'.
+  embedding_dim=self.inner_dim, compute_dtype=self.compute_dtype
+/workspace/gr00t/model/modules/dit.py:286: FutureWarning: Accessing config attribute `output_dim` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'output_dim' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.output_dim'.
+  self.proj_out_2 = nn.Linear(self.inner_dim, self.output_dim)
+2026-11-28 22:46:17,118 - INFO - Using AlternateVLDiT for diffusion model
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Total number of DiT parameters:  1091722240
+Total number of SelfAttentionTransformer parameters:  201433088
+Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 51.19it/s]
+2026-11-28 22:46:24,249 - INFO - 
+Preparing observation from trajectory 0...
+2026-11-28 22:46:24,473 - INFO -   Observation prepared
+eager 125.05567801417783 127.24608665448613
+Loading ViT engine: /out/trt/engines/vit.engine
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/vit.engine
+Inputs: 1
+   0. pixel_values: 512x1536 [torch.float32]
+Outputs: 2
+   0. image_embeds: 128x2048 [torch.float32]
+   1. deepstack_features: 3x128x2048 [torch.float32]
+=============================================
+  Deleted PyTorch ViT (replaced by TRT engine)
+Loading LLM engine: /out/trt/engines/llm_bf16.engine
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/llm_bf16.engine
+Inputs: 7
+   0. inputs_embeds: 1x-1x2048 [torch.bfloat16]
+   1. attention_mask: 1x-1 [torch.int64]
+   2. position_ids: 3x1x-1 [torch.int64]
+   3. visual_pos_masks: 1x-1 [torch.bool]
+   4. deepstack_0: 128x2048 [torch.bfloat16]
+   5. deepstack_1: 128x2048 [torch.bfloat16]
+   6. deepstack_2: 128x2048 [torch.bfloat16]
+Outputs: 1
+   0. embeddings: 1x-1x2048 [torch.bfloat16]
+=============================================
+  Deleted PyTorch LLM layers (replaced by TRT engine)
+Loading VL Self-Attention engine: /out/trt/engines/vl_self_attention.engine
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/vl_self_attention.engine
+Inputs: 1
+   0. hidden_states: 1x-1x2048 [torch.bfloat16]
+Outputs: 1
+   0. output: 1x-1x2048 [torch.bfloat16]
+=============================================
+  Deleted PyTorch vl_self_attention (replaced by TRT engine)
+Loading action head engines from: /out/trt/engines
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/state_encoder.engine
+Inputs: 2
+   0. state: 1x1x132 [torch.bfloat16]
+   1. embodiment_id: 1 [torch.int64]
+Outputs: 1
+   0. output: 1x1x1536 [torch.bfloat16]
+=============================================
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/action_encoder.engine
+Inputs: 3
+   0. actions: 1x40x132 [torch.bfloat16]
+   1. timesteps: 1 [torch.int64]
+   2. embodiment_id: 1 [torch.int64]
+Outputs: 1
+   0. output: 1x40x1536 [torch.bfloat16]
+=============================================
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/dit_bf16.engine
+Inputs: 5
+   0. sa_embs: 1x41x1536 [torch.bfloat16]
+   1. vl_embs: 1x-1x2048 [torch.bfloat16]
+   2. timestep: 1 [torch.int64]
+   3. image_mask: 1x-1 [torch.bool]
+   4. backbone_attention_mask: 1x-1 [torch.bool]
+Outputs: 1
+   0. output: 1x41x1024 [torch.bfloat16]
+=============================================
+============= TRT Engine Detail =============
+Engine file: /out/trt/engines/action_decoder.engine
+Inputs: 2
+   0. model_output: 1x41x1024 [torch.bfloat16]
+   1. embodiment_id: 1 [torch.int64]
+Outputs: 1
+   0. output: 1x41x132 [torch.bfloat16]
+=============================================
+N1.7 full-pipeline TRT engines loaded.
+  ViT: TRT | LLM: TRT | Action Head: TRT
+tensorrt 97.8786465129815 100.27704614331014
