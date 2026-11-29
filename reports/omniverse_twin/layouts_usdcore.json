@@ -1,0 +1,3826 @@
+{
+ "generated_utc": "2026-11-29T04:10:15Z",
+ "board": "rtx-5090-workstation",
+ "runtime": {
+  "python": "3.13.13",
+  "usd": "0.26.11"
+ },
+ "cell": "isaac/usd/scenes/synria_cell_twin/cell.usda",
+ "base_seed": 2026,
+ "count": 50,
+ "passed": 50,
+ "passed_per_check": {
+  "required_prims": 50,
+  "layout_applied": 50,
+  "meters_per_unit": 50,
+  "robot_link_colliders": 50,
+  "props_in_reach": 50,
+  "no_interpenetration_t0": 50
+ },
+ "failures": {},
+ "stage_open_s": 0.0084,
+ "validate_all_s": 0.3738,
+ "deepest_overlap_mm_max": -0.0,
+ "layouts": [
+  {
+   "layout": "layout_000",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_000",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0846,
+       0.0357
+      ],
+      "Cup": [
+       0.0283,
+       0.1748
+      ],
+      "Die": [
+       -0.0049,
+       -0.1587
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2026,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": 0.084584,
+     "y": 0.035746,
+     "z": 0.79,
+     "yaw_deg": 41.497
+    },
+    "Cup": {
+     "x": 0.028276,
+     "y": 0.174774,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.004874,
+     "y": -0.158658,
+     "z": 0.799,
+     "yaw_deg": 20.557
+    }
+   }
+  },
+  {
+   "layout": "layout_001",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_001",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0732,
+       -0.247
+      ],
+      "Cup": [
+       -0.0462,
+       -0.1187
+      ],
+      "Die": [
+       -0.0747,
+       0.2628
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2027,
+   "sampling_attempts": 3,
+   "poses": {
+    "Tray": {
+     "x": -0.073176,
+     "y": -0.247014,
+     "z": 0.79,
+     "yaw_deg": 28.84
+    },
+    "Cup": {
+     "x": -0.046247,
+     "y": -0.118709,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.074716,
+     "y": 0.262771,
+     "z": 0.799,
+     "yaw_deg": 64.338
+    }
+   }
+  },
+  {
+   "layout": "layout_002",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_002",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.1441,
+       -0.2077
+      ],
+      "Cup": [
+       0.0502,
+       0.0353
+      ],
+      "Die": [
+       -0.0867,
+       0.2842
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2028,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": -0.144091,
+     "y": -0.207682,
+     "z": 0.79,
+     "yaw_deg": 73.537
+    },
+    "Cup": {
+     "x": 0.050167,
+     "y": 0.035275,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.086697,
+     "y": 0.284224,
+     "z": 0.799,
+     "yaw_deg": -87.5
+    }
+   }
+  },
+  {
+   "layout": "layout_003",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_003",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.117,
+       0.1803
+      ],
+      "Cup": [
+       0.0243,
+       0.2295
+      ],
+      "Die": [
+       0.0096,
+       -0.001
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2029,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": -0.116987,
+     "y": 0.180275,
+     "z": 0.79,
+     "yaw_deg": 5.537
+    },
+    "Cup": {
+     "x": 0.024262,
+     "y": 0.229535,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.009568,
+     "y": -0.001031,
+     "z": 0.799,
+     "yaw_deg": -49.452
+    }
+   }
+  },
+  {
+   "layout": "layout_004",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_004",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0555,
+       0.1711
+      ],
+      "Cup": [
+       -0.1061,
+       -0.1759
+      ],
+      "Die": [
+       -0.0612,
+       -0.2993
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2030,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": -0.05549,
+     "y": 0.17109,
+     "z": 0.79,
+     "yaw_deg": 40.884
+    },
+    "Cup": {
+     "x": -0.106098,
+     "y": -0.175903,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.061161,
+     "y": -0.299337,
+     "z": 0.799,
+     "yaw_deg": 2.87
+    }
+   }
+  },
+  {
+   "layout": "layout_005",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_005",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0871,
+       -0.2516
+      ],
+      "Cup": [
+       -0.0005,
+       -0.0443
+      ],
+      "Die": [
+       -0.151,
+       0.1838
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2031,
+   "sampling_attempts": 3,
+   "poses": {
+    "Tray": {
+     "x": -0.087105,
+     "y": -0.251601,
+     "z": 0.79,
+     "yaw_deg": -54.383
+    },
+    "Cup": {
+     "x": -0.000465,
+     "y": -0.044269,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.151007,
+     "y": 0.183762,
+     "z": 0.799,
+     "yaw_deg": 40.91
+    }
+   }
+  },
+  {
+   "layout": "layout_006",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_006",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0221,
+       -0.1899
+      ],
+      "Cup": [
+       -0.0423,
+       0.0386
+      ],
+      "Die": [
+       -0.0983,
+       -0.2529
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2032,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": 0.02208,
+     "y": -0.189893,
+     "z": 0.79,
+     "yaw_deg": 88.51
+    },
+    "Cup": {
+     "x": -0.042272,
+     "y": 0.038607,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.098255,
+     "y": -0.252949,
+     "z": 0.799,
+     "yaw_deg": 42.477
+    }
+   }
+  },
+  {
+   "layout": "layout_007",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_007",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.1161,
+       0.2076
+      ],
+      "Cup": [
+       -0.0305,
+       -0.181
+      ],
+      "Die": [
+       0.0001,
+       -0.0754
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2033,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": -0.116146,
+     "y": 0.207581,
+     "z": 0.79,
+     "yaw_deg": -19.401
+    },
+    "Cup": {
+     "x": -0.030518,
+     "y": -0.181035,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 8.5e-05,
+     "y": -0.075358,
+     "z": 0.799,
+     "yaw_deg": 55.415
+    }
+   }
+  },
+  {
+   "layout": "layout_008",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_008",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0864,
+       -0.2815
+      ],
+      "Cup": [
+       -0.0213,
+       0.2495
+      ],
+      "Die": [
+       0.0097,
+       -0.208
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2034,
+   "sampling_attempts": 3,
+   "poses": {
+    "Tray": {
+     "x": -0.086387,
+     "y": -0.281507,
+     "z": 0.79,
+     "yaw_deg": -1.345
+    },
+    "Cup": {
+     "x": -0.021273,
+     "y": 0.249489,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.009746,
+     "y": -0.208029,
+     "z": 0.799,
+     "yaw_deg": -87.47
+    }
+   }
+  },
+  {
+   "layout": "layout_009",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_009",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0152,
+       0.2062
+      ],
+      "Cup": [
+       -0.0821,
+       0.0746
+      ],
+      "Die": [
+       0.0625,
+       0.0848
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2035,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.015184,
+     "y": 0.206178,
+     "z": 0.79,
+     "yaw_deg": 79.667
+    },
+    "Cup": {
+     "x": -0.082127,
+     "y": 0.074572,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.062468,
+     "y": 0.084762,
+     "z": 0.799,
+     "yaw_deg": -23.006
+    }
+   }
+  },
+  {
+   "layout": "layout_010",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_010",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0315,
+       -0.066
+      ],
+      "Cup": [
+       -0.0926,
+       0.2351
+      ],
+      "Die": [
+       -0.006,
+       0.0993
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2036,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": 0.031463,
+     "y": -0.065972,
+     "z": 0.79,
+     "yaw_deg": 77.508
+    },
+    "Cup": {
+     "x": -0.092581,
+     "y": 0.23509,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.005966,
+     "y": 0.099262,
+     "z": 0.799,
+     "yaw_deg": -1.992
+    }
+   }
+  },
+  {
+   "layout": "layout_011",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_011",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0832,
+       -0.0548
+      ],
+      "Cup": [
+       -0.0785,
+       -0.1454
+      ],
+      "Die": [
+       -0.0148,
+       -0.045
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2037,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": 0.083233,
+     "y": -0.054804,
+     "z": 0.79,
+     "yaw_deg": 49.297
+    },
+    "Cup": {
+     "x": -0.07847,
+     "y": -0.145391,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.014765,
+     "y": -0.045,
+     "z": 0.799,
+     "yaw_deg": 13.69
+    }
+   }
+  },
+  {
+   "layout": "layout_012",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_012",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0524,
+       -0.01
+      ],
+      "Cup": [
+       0.1166,
+       0.0456
+      ],
+      "Die": [
+       -0.1014,
+       -0.0963
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2038,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": -0.052367,
+     "y": -0.009992,
+     "z": 0.79,
+     "yaw_deg": -70.356
+    },
+    "Cup": {
+     "x": 0.116611,
+     "y": 0.045594,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.101422,
+     "y": -0.096317,
+     "z": 0.799,
+     "yaw_deg": -28.06
+    }
+   }
+  },
+  {
+   "layout": "layout_013",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_013",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0034,
+       0.1557
+      ],
+      "Cup": [
+       -0.0105,
+       0.264
+      ],
+      "Die": [
+       -0.012,
+       0.0405
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2039,
+   "sampling_attempts": 3,
+   "poses": {
+    "Tray": {
+     "x": -0.003351,
+     "y": 0.155704,
+     "z": 0.79,
+     "yaw_deg": 79.168
+    },
+    "Cup": {
+     "x": -0.010483,
+     "y": 0.264005,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.011951,
+     "y": 0.04049,
+     "z": 0.799,
+     "yaw_deg": -36.47
+    }
+   }
+  },
+  {
+   "layout": "layout_014",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_014",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.1393,
+       -0.1648
+      ],
+      "Cup": [
+       -0.055,
+       -0.2531
+      ],
+      "Die": [
+       -0.1081,
+       0.3031
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2040,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": -0.139299,
+     "y": -0.164757,
+     "z": 0.79,
+     "yaw_deg": 87.893
+    },
+    "Cup": {
+     "x": -0.054967,
+     "y": -0.253061,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.108075,
+     "y": 0.30314,
+     "z": 0.799,
+     "yaw_deg": -26.452
+    }
+   }
+  },
+  {
+   "layout": "layout_015",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_015",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.129,
+       0.1298
+      ],
+      "Cup": [
+       0.0918,
+       -0.0325
+      ],
+      "Die": [
+       -0.056,
+       0.0235
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2041,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": -0.129019,
+     "y": 0.129805,
+     "z": 0.79,
+     "yaw_deg": 14.742
+    },
+    "Cup": {
+     "x": 0.091804,
+     "y": -0.032537,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.056007,
+     "y": 0.023544,
+     "z": 0.799,
+     "yaw_deg": -44.927
+    }
+   }
+  },
+  {
+   "layout": "layout_016",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_016",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0764,
+       0.0759
+      ],
+      "Cup": [
+       -0.1188,
+       -0.149
+      ],
+      "Die": [
+       0.1106,
+       -0.0644
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2042,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.076431,
+     "y": 0.075888,
+     "z": 0.79,
+     "yaw_deg": -47.915
+    },
+    "Cup": {
+     "x": -0.118775,
+     "y": -0.14903,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.110575,
+     "y": -0.064358,
+     "z": 0.799,
+     "yaw_deg": 72.376
+    }
+   }
+  },
+  {
+   "layout": "layout_017",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_017",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0163,
+       0.07
+      ],
+      "Cup": [
+       -0.1003,
+       0.3195
+      ],
+      "Die": [
+       -0.0309,
+       0.2216
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2043,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.016342,
+     "y": 0.070011,
+     "z": 0.79,
+     "yaw_deg": 29.943
+    },
+    "Cup": {
+     "x": -0.100327,
+     "y": 0.319484,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.03094,
+     "y": 0.221607,
+     "z": 0.799,
+     "yaw_deg": -14.411
+    }
+   }
+  },
+  {
+   "layout": "layout_018",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_018",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0611,
+       0.1825
+      ],
+      "Cup": [
+       0.027,
+       -0.1636
+      ],
+      "Die": [
+       -0.0675,
+       -0.2045
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2044,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.061114,
+     "y": 0.182452,
+     "z": 0.79,
+     "yaw_deg": -70.534
+    },
+    "Cup": {
+     "x": 0.027,
+     "y": -0.163601,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.06746,
+     "y": -0.204522,
+     "z": 0.799,
+     "yaw_deg": 82.473
+    }
+   }
+  },
+  {
+   "layout": "layout_019",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_019",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.1035,
+       -0.0647
+      ],
+      "Cup": [
+       -0.0655,
+       -0.2323
+      ],
+      "Die": [
+       -0.0145,
+       0.102
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2045,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.103514,
+     "y": -0.064742,
+     "z": 0.79,
+     "yaw_deg": 66.407
+    },
+    "Cup": {
+     "x": -0.065531,
+     "y": -0.232303,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.014526,
+     "y": 0.101972,
+     "z": 0.799,
+     "yaw_deg": 29.624
+    }
+   }
+  },
+  {
+   "layout": "layout_020",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_020",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0264,
+       0.0868
+      ],
+      "Cup": [
+       -0.1055,
+       -0.1511
+      ],
+      "Die": [
+       -0.0989,
+       0.1393
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2046,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.02643,
+     "y": 0.086808,
+     "z": 0.79,
+     "yaw_deg": -16.75
+    },
+    "Cup": {
+     "x": -0.105489,
+     "y": -0.151107,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.098872,
+     "y": 0.139272,
+     "z": 0.799,
+     "yaw_deg": -5.686
+    }
+   }
+  },
+  {
+   "layout": "layout_021",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_021",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0561,
+       -0.0185
+      ],
+      "Cup": [
+       -0.0549,
+       0.1617
+      ],
+      "Die": [
+       -0.0403,
+       -0.2527
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2047,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.056136,
+     "y": -0.018519,
+     "z": 0.79,
+     "yaw_deg": -15.026
+    },
+    "Cup": {
+     "x": -0.054946,
+     "y": 0.161654,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.040277,
+     "y": -0.2527,
+     "z": 0.799,
+     "yaw_deg": 68.829
+    }
+   }
+  },
+  {
+   "layout": "layout_022",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_022",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0125,
+       0.0097
+      ],
+      "Cup": [
+       -0.0277,
+       0.2131
+      ],
+      "Die": [
+       0.0532,
+       -0.1213
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2048,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": -0.012462,
+     "y": 0.009719,
+     "z": 0.79,
+     "yaw_deg": 42.418
+    },
+    "Cup": {
+     "x": -0.027691,
+     "y": 0.213145,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.053204,
+     "y": -0.121286,
+     "z": 0.799,
+     "yaw_deg": 74.69
+    }
+   }
+  },
+  {
+   "layout": "layout_023",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_023",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0067,
+       -0.1067
+      ],
+      "Cup": [
+       -0.0218,
+       0.0058
+      ],
+      "Die": [
+       -0.0403,
+       0.1019
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2049,
+   "sampling_attempts": 3,
+   "poses": {
+    "Tray": {
+     "x": -0.006652,
+     "y": -0.106711,
+     "z": 0.79,
+     "yaw_deg": 79.496
+    },
+    "Cup": {
+     "x": -0.021772,
+     "y": 0.00576,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.040265,
+     "y": 0.10192,
+     "z": 0.799,
+     "yaw_deg": 27.078
+    }
+   }
+  },
+  {
+   "layout": "layout_024",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_024",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0132,
+       -0.1955
+      ],
+      "Cup": [
+       0.0879,
+       0.0747
+      ],
+      "Die": [
+       -0.0542,
+       0.1208
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2050,
+   "sampling_attempts": 9,
+   "poses": {
+    "Tray": {
+     "x": 0.013165,
+     "y": -0.195546,
+     "z": 0.79,
+     "yaw_deg": 16.583
+    },
+    "Cup": {
+     "x": 0.087884,
+     "y": 0.074733,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.054213,
+     "y": 0.12083,
+     "z": 0.799,
+     "yaw_deg": -87.862
+    }
+   }
+  },
+  {
+   "layout": "layout_025",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_025",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0897,
+       0.1241
+      ],
+      "Cup": [
+       -0.0456,
+       0.0131
+      ],
+      "Die": [
+       0.0615,
+       0.1641
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2051,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": -0.089655,
+     "y": 0.124076,
+     "z": 0.79,
+     "yaw_deg": 78.306
+    },
+    "Cup": {
+     "x": -0.045588,
+     "y": 0.013123,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.061513,
+     "y": 0.164102,
+     "z": 0.799,
+     "yaw_deg": 83.529
+    }
+   }
+  },
+  {
+   "layout": "layout_026",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_026",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0908,
+       -0.1365
+      ],
+      "Cup": [
+       -0.1205,
+       -0.2371
+      ],
+      "Die": [
+       -0.0591,
+       0.0266
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2052,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.090773,
+     "y": -0.136455,
+     "z": 0.79,
+     "yaw_deg": -17.59
+    },
+    "Cup": {
+     "x": -0.120514,
+     "y": -0.23713,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.059085,
+     "y": 0.026588,
+     "z": 0.799,
+     "yaw_deg": -72.589
+    }
+   }
+  },
+  {
+   "layout": "layout_027",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_027",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0087,
+       0.226
+      ],
+      "Cup": [
+       -0.0506,
+       -0.2298
+      ],
+      "Die": [
+       0.0117,
+       0.0786
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2053,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": 0.00868,
+     "y": 0.225962,
+     "z": 0.79,
+     "yaw_deg": 61.836
+    },
+    "Cup": {
+     "x": -0.050636,
+     "y": -0.229807,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.011712,
+     "y": 0.078642,
+     "z": 0.799,
+     "yaw_deg": 88.762
+    }
+   }
+  },
+  {
+   "layout": "layout_028",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_028",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0193,
+       -0.1165
+      ],
+      "Cup": [
+       -0.0818,
+       0.2708
+      ],
+      "Die": [
+       -0.1279,
+       0.1615
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2054,
+   "sampling_attempts": 6,
+   "poses": {
+    "Tray": {
+     "x": -0.01926,
+     "y": -0.116539,
+     "z": 0.79,
+     "yaw_deg": 13.294
+    },
+    "Cup": {
+     "x": -0.081779,
+     "y": 0.270814,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.127909,
+     "y": 0.161543,
+     "z": 0.799,
+     "yaw_deg": -30.294
+    }
+   }
+  },
+  {
+   "layout": "layout_029",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_029",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.1328,
+       0.1621
+      ],
+      "Cup": [
+       -0.0523,
+       0.0348
+      ],
+      "Die": [
+       -0.1067,
+       -0.1439
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2055,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": -0.132821,
+     "y": 0.162148,
+     "z": 0.79,
+     "yaw_deg": -57.284
+    },
+    "Cup": {
+     "x": -0.052329,
+     "y": 0.034816,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.106681,
+     "y": -0.143874,
+     "z": 0.799,
+     "yaw_deg": -30.806
+    }
+   }
+  },
+  {
+   "layout": "layout_030",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_030",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0762,
+       -0.2826
+      ],
+      "Cup": [
+       -0.1397,
+       0.198
+      ],
+      "Die": [
+       -0.0184,
+       -0.0154
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2056,
+   "sampling_attempts": 3,
+   "poses": {
+    "Tray": {
+     "x": -0.076238,
+     "y": -0.282599,
+     "z": 0.79,
+     "yaw_deg": 37.755
+    },
+    "Cup": {
+     "x": -0.139667,
+     "y": 0.198006,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.018413,
+     "y": -0.015368,
+     "z": 0.799,
+     "yaw_deg": -58.638
+    }
+   }
+  },
+  {
+   "layout": "layout_031",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_031",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.1184,
+       -0.0345
+      ],
+      "Cup": [
+       0.0759,
+       0.0936
+      ],
+      "Die": [
+       0.0325,
+       0.0471
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2057,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.118375,
+     "y": -0.034459,
+     "z": 0.79,
+     "yaw_deg": 45.199
+    },
+    "Cup": {
+     "x": 0.075939,
+     "y": 0.093605,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.032513,
+     "y": 0.047073,
+     "z": 0.799,
+     "yaw_deg": 51.219
+    }
+   }
+  },
+  {
+   "layout": "layout_032",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_032",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.1553,
+       0.1686
+      ],
+      "Cup": [
+       0.0928,
+       -0.0718
+      ],
+      "Die": [
+       -0.0457,
+       -0.0833
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2058,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": -0.15534,
+     "y": 0.168561,
+     "z": 0.79,
+     "yaw_deg": -69.79
+    },
+    "Cup": {
+     "x": 0.092846,
+     "y": -0.071762,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.045666,
+     "y": -0.083287,
+     "z": 0.799,
+     "yaw_deg": -50.922
+    }
+   }
+  },
+  {
+   "layout": "layout_033",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_033",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0144,
+       -0.0299
+      ],
+      "Cup": [
+       -0.0317,
+       0.1976
+      ],
+      "Die": [
+       0.1233,
+       0.0295
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2059,
+   "sampling_attempts": 4,
+   "poses": {
+    "Tray": {
+     "x": 0.014379,
+     "y": -0.029944,
+     "z": 0.79,
+     "yaw_deg": 79.043
+    },
+    "Cup": {
+     "x": -0.031673,
+     "y": 0.197606,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.123299,
+     "y": 0.029484,
+     "z": 0.799,
+     "yaw_deg": 46.839
+    }
+   }
+  },
+  {
+   "layout": "layout_034",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_034",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.038,
+       0.1927
+      ],
+      "Cup": [
+       -0.1328,
+       -0.2288
+      ],
+      "Die": [
+       -0.0789,
+       0.0649
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2060,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": -0.038047,
+     "y": 0.192688,
+     "z": 0.79,
+     "yaw_deg": -22.84
+    },
+    "Cup": {
+     "x": -0.132752,
+     "y": -0.228806,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.078882,
+     "y": 0.064932,
+     "z": 0.799,
+     "yaw_deg": 9.629
+    }
+   }
+  },
+  {
+   "layout": "layout_035",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_035",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0268,
+       -0.1101
+      ],
+      "Cup": [
+       -0.1451,
+       0.1466
+      ],
+      "Die": [
+       0.0713,
+       -0.0671
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2061,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": -0.026752,
+     "y": -0.110086,
+     "z": 0.79,
+     "yaw_deg": -69.669
+    },
+    "Cup": {
+     "x": -0.14513,
+     "y": 0.146568,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.07135,
+     "y": -0.067106,
+     "z": 0.799,
+     "yaw_deg": 56.901
+    }
+   }
+  },
+  {
+   "layout": "layout_036",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_036",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0923,
+       0.0952
+      ],
+      "Cup": [
+       -0.0209,
+       -0.2176
+      ],
+      "Die": [
+       0.086,
+       -0.0388
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2062,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.092278,
+     "y": 0.095248,
+     "z": 0.79,
+     "yaw_deg": 4.394
+    },
+    "Cup": {
+     "x": -0.020933,
+     "y": -0.217625,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.085977,
+     "y": -0.038755,
+     "z": 0.799,
+     "yaw_deg": 7.462
+    }
+   }
+  },
+  {
+   "layout": "layout_037",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_037",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.1157,
+       0.2656
+      ],
+      "Cup": [
+       0.0702,
+       -0.0369
+      ],
+      "Die": [
+       -0.0762,
+       -0.2448
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2063,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": -0.115709,
+     "y": 0.265585,
+     "z": 0.79,
+     "yaw_deg": -64.306
+    },
+    "Cup": {
+     "x": 0.070248,
+     "y": -0.036944,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.076152,
+     "y": -0.244816,
+     "z": 0.799,
+     "yaw_deg": -78.101
+    }
+   }
+  },
+  {
+   "layout": "layout_038",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_038",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.1448,
+       0.1436
+      ],
+      "Cup": [
+       0.0376,
+       0.0187
+      ],
+      "Die": [
+       -0.1373,
+       -0.1961
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2064,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": -0.144838,
+     "y": 0.143631,
+     "z": 0.79,
+     "yaw_deg": -36.71
+    },
+    "Cup": {
+     "x": 0.037607,
+     "y": 0.018692,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.137294,
+     "y": -0.196111,
+     "z": 0.799,
+     "yaw_deg": -76.381
+    }
+   }
+  },
+  {
+   "layout": "layout_039",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_039",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.007,
+       -0.2424
+      ],
+      "Cup": [
+       0.0517,
+       0.0645
+      ],
+      "Die": [
+       -0.0253,
+       0.0121
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2065,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": 0.006974,
+     "y": -0.242383,
+     "z": 0.79,
+     "yaw_deg": -38.737
+    },
+    "Cup": {
+     "x": 0.051734,
+     "y": 0.064498,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.02525,
+     "y": 0.012094,
+     "z": 0.799,
+     "yaw_deg": -82.691
+    }
+   }
+  },
+  {
+   "layout": "layout_040",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_040",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0558,
+       0.2056
+      ],
+      "Cup": [
+       -0.0966,
+       -0.2051
+      ],
+      "Die": [
+       0.0666,
+       0.0101
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2066,
+   "sampling_attempts": 6,
+   "poses": {
+    "Tray": {
+     "x": -0.055801,
+     "y": 0.205632,
+     "z": 0.79,
+     "yaw_deg": 64.608
+    },
+    "Cup": {
+     "x": -0.096578,
+     "y": -0.205139,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.066591,
+     "y": 0.010114,
+     "z": 0.799,
+     "yaw_deg": -33.039
+    }
+   }
+  },
+  {
+   "layout": "layout_041",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_041",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0942,
+       -0.1118
+      ],
+      "Cup": [
+       -0.0891,
+       0.2272
+      ],
+      "Die": [
+       -0.0219,
+       -0.0179
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2067,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": -0.094177,
+     "y": -0.111788,
+     "z": 0.79,
+     "yaw_deg": 81.801
+    },
+    "Cup": {
+     "x": -0.089064,
+     "y": 0.227243,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.02189,
+     "y": -0.017932,
+     "z": 0.799,
+     "yaw_deg": 84.374
+    }
+   }
+  },
+  {
+   "layout": "layout_042",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_042",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0965,
+       0.1191
+      ],
+      "Cup": [
+       -0.0109,
+       -0.1755
+      ],
+      "Die": [
+       -0.0487,
+       0.0163
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2068,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": -0.096531,
+     "y": 0.119054,
+     "z": 0.79,
+     "yaw_deg": 20.807
+    },
+    "Cup": {
+     "x": -0.010902,
+     "y": -0.175481,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.048683,
+     "y": 0.01631,
+     "z": 0.799,
+     "yaw_deg": -73.058
+    }
+   }
+  },
+  {
+   "layout": "layout_043",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_043",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.078,
+       0.1712
+      ],
+      "Cup": [
+       0.0666,
+       -0.1788
+      ],
+      "Die": [
+       0.0757,
+       0.0659
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2069,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": -0.078033,
+     "y": 0.171242,
+     "z": 0.79,
+     "yaw_deg": 7.7
+    },
+    "Cup": {
+     "x": 0.0666,
+     "y": -0.178755,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.0757,
+     "y": 0.065939,
+     "z": 0.799,
+     "yaw_deg": -29.143
+    }
+   }
+  },
+  {
+   "layout": "layout_044",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_044",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.0813,
+       0.1811
+      ],
+      "Cup": [
+       -0.0185,
+       0.07
+      ],
+      "Die": [
+       -0.049,
+       -0.1827
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2070,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": -0.081345,
+     "y": 0.181141,
+     "z": 0.79,
+     "yaw_deg": -75.215
+    },
+    "Cup": {
+     "x": -0.018502,
+     "y": 0.06997,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.048969,
+     "y": -0.18273,
+     "z": 0.799,
+     "yaw_deg": -78.429
+    }
+   }
+  },
+  {
+   "layout": "layout_045",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_045",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0079,
+       0.1034
+      ],
+      "Cup": [
+       0.0064,
+       0.2527
+      ],
+      "Die": [
+       -0.0912,
+       0.2033
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2071,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": 0.00792,
+     "y": 0.103395,
+     "z": 0.79,
+     "yaw_deg": 24.815
+    },
+    "Cup": {
+     "x": 0.006351,
+     "y": 0.252735,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.091205,
+     "y": 0.20332,
+     "z": 0.799,
+     "yaw_deg": -8.473
+    }
+   }
+  },
+  {
+   "layout": "layout_046",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_046",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0288,
+       0.092
+      ],
+      "Cup": [
+       0.0652,
+       -0.0229
+      ],
+      "Die": [
+       0.0153,
+       -0.0062
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2072,
+   "sampling_attempts": 2,
+   "poses": {
+    "Tray": {
+     "x": 0.028806,
+     "y": 0.092037,
+     "z": 0.79,
+     "yaw_deg": 51.051
+    },
+    "Cup": {
+     "x": 0.065174,
+     "y": -0.022924,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.015259,
+     "y": -0.00621,
+     "z": 0.799,
+     "yaw_deg": -52.357
+    }
+   }
+  },
+  {
+   "layout": "layout_047",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_047",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0987,
+       0.0707
+      ],
+      "Cup": [
+       -0.0971,
+       -0.282
+      ],
+      "Die": [
+       -0.115,
+       -0.1576
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2073,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.098667,
+     "y": 0.070749,
+     "z": 0.79,
+     "yaw_deg": 0.905
+    },
+    "Cup": {
+     "x": -0.09711,
+     "y": -0.282038,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.11505,
+     "y": -0.157602,
+     "z": 0.799,
+     "yaw_deg": -40.48
+    }
+   }
+  },
+  {
+   "layout": "layout_048",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_048",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       -0.024,
+       0.0617
+      ],
+      "Cup": [
+       -0.0504,
+       -0.0636
+      ],
+      "Die": [
+       0.108,
+       -0.0662
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2074,
+   "sampling_attempts": 3,
+   "poses": {
+    "Tray": {
+     "x": -0.024016,
+     "y": 0.061662,
+     "z": 0.79,
+     "yaw_deg": -51.127
+    },
+    "Cup": {
+     "x": -0.050435,
+     "y": -0.063592,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": 0.107959,
+     "y": -0.06618,
+     "z": 0.799,
+     "yaw_deg": -35.508
+    }
+   }
+  },
+  {
+   "layout": "layout_049",
+   "passed": true,
+   "checks": {
+    "required_prims": {
+     "passed": true,
+     "detail": "all present",
+     "checked": 14,
+     "lights": 2
+    },
+    "layout_applied": {
+     "passed": true,
+     "detail": "prop poses come from variant layout_049",
+     "overridden": []
+    },
+    "meters_per_unit": {
+     "passed": true,
+     "detail": "stage metersPerUnit=1.0, upAxis=Z",
+     "meters_per_unit": 1.0,
+     "up_axis": "Z"
+    },
+    "robot_link_colliders": {
+     "passed": true,
+     "detail": "9 rigid links, 9 with a collider",
+     "links": 9,
+     "links_with_collider": 9
+    },
+    "props_in_reach": {
+     "passed": true,
+     "detail": "all in reach",
+     "prop_xy": {
+      "Tray": [
+       0.0863,
+       -0.1373
+      ],
+      "Cup": [
+       -0.1221,
+       0.2535
+      ],
+      "Die": [
+       -0.0985,
+       -0.2048
+      ]
+     }
+    },
+    "no_interpenetration_t0": {
+     "passed": true,
+     "detail": "170 collider pairs, deepest overlap -0.000 mm",
+     "pairs": 170,
+     "deepest_overlap_mm": -0.0,
+     "overlaps": []
+    }
+   },
+   "seed": 2075,
+   "sampling_attempts": 1,
+   "poses": {
+    "Tray": {
+     "x": 0.086306,
+     "y": -0.13733,
+     "z": 0.79,
+     "yaw_deg": -2.52
+    },
+    "Cup": {
+     "x": -0.122064,
+     "y": 0.253511,
+     "z": 0.79,
+     "yaw_deg": 0.0
+    },
+    "Die": {
+     "x": -0.098546,
+     "y": -0.204806,
+     "z": 0.799,
+     "yaw_deg": 10.776
+    }
+   }
+  }
+ ]
+}

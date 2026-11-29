@@ -1,0 +1,99 @@
+[
+ {
+  "tag": "open",
+  "value": [
+   0.028276,
+   0.174774,
+   0.79
+  ],
+  "stack": [
+   "layouts.usda /World/Props{layout=layout_000}Cup.xformOp:translate"
+  ],
+  "edit_target": "cell.usda"
+ },
+ {
+  "tag": "sel1",
+  "value": [
+   -0.046247,
+   -0.118709,
+   0.79
+  ],
+  "stack": [
+   "layouts.usda /World/Props{layout=layout_001}Cup.xformOp:translate"
+  ],
+  "edit_target": "cell.usda"
+ },
+ {
+  "tag": "after_rp",
+  "value": [
+   -0.046247,
+   -0.118709,
+   0.79
+  ],
+  "stack": [
+   "layouts.usda /World/Props{layout=layout_001}Cup.xformOp:translate"
+  ],
+  "edit_target": "cell.usda"
+ },
+ {
+  "tag": "after_step",
+  "value": [
+   -0.046247,
+   -0.118709,
+   0.79
+  ],
+  "stack": [
+   "layouts.usda /World/Props{layout=layout_001}Cup.xformOp:translate"
+  ],
+  "edit_target": "cell.usda"
+ },
+ {
+  "tag": "sel2",
+  "value": [
+   0.050167,
+   0.035275,
+   0.79
+  ],
+  "stack": [
+   "layouts.usda /World/Props{layout=layout_002}Cup.xformOp:translate"
+  ],
+  "edit_target": "cell.usda"
+ },
+ {
+  "tag": "after_step2",
+  "value": [
+   0.05016700178384781,
+   0.03527498617768288,
+   0.7899999618530273
+  ],
+  "stack": [
+   "cell.usda /World/Props/Cup.xformOp:translate",
+   "layouts.usda /World/Props{layout=layout_002}Cup.xformOp:translate"
+  ],
+  "edit_target": "cell.usda"
+ },
+ {
+  "tag": "sel3",
+  "value": [
+   0.024262,
+   0.229535,
+   0.79
+  ],
+  "stack": [
+   "layouts.usda /World/Props{layout=layout_003}Cup.xformOp:translate"
+  ],
+  "edit_target": "cell.usda"
+ },
+ {
+  "tag": "pre_play",
+  "value": [
+   0.024262,
+   0.229535,
+   0.79
+  ],
+  "stack": [
+   "layouts.usda /World/Props{layout=layout_003}Cup.xformOp:translate"
+  ],
+  "edit_target": "cell.usda"
+ }
+]

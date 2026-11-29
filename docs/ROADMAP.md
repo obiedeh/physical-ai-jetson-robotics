@@ -61,6 +61,8 @@ physical manipulation. Current evidence and exclusions: [README](../README.md).
 - simulated cameras and markers ✅ (USD scene structure, C10 camera xacro)
 - synthetic dataset generation ✅ (`synria_lerobot/dataset.py`, GR00T dataset adapter)
 - validation scenes for navigation and manipulation ✅ (Isaac USD scene builders)
+- Synria arm cell twin ✅ (layered OpenUSD stage, 50 seeded layouts validated, Kit extension;
+  `reports/omniverse_twin/README.md`)
 - Yahboom mobile base and 6DOF arm digital twin (RTX-gated: USD re-import from vendor
   URDF needs Isaac Sim)
 
