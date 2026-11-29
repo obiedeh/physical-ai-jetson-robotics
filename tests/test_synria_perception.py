@@ -10,7 +10,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-cv2 = pytest.importorskip("cv2")
+# The ArUco API used here (ArucoDetector, generateImageMarker) needs the pyproject minimum.
+cv2 = pytest.importorskip("cv2", minversion="4.9")
 
 from synria_lerobot.perception import (  # noqa: E402
     GatedPerception,
@@ -125,7 +126,8 @@ def test_synthetic_accuracy_and_missing_markers(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("colour", ["red", "blue", "green", "yellow"])
 def test_token_masks_keep_uint8_and_colour_classification(
-    colour: str, monkeypatch: pytest.MonkeyPatch,
+    colour: str,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """The OpenCV mask boundary remains unsigned-byte without altering synthetic labels."""
     config = json.loads(CONFIG.read_text())
