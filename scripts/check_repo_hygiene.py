@@ -39,10 +39,11 @@ PRIVATE_ADDRESS_PATTERN = re.compile(
 # Four-part package versions (TensorRT 10.x.y.z, nvidia-curand-cu12==10.x.y.z) share the
 # shape of a 10.x address. A match is a version when the text before it is a version
 # operator, a package name joined by a hyphen, "+", a library or "version" word, or ") ("
-# as in pip's "(from torch==2.9.0) (10.x.y.z)"; or when a hyphen or plus follows it.
+# as in pip's "(from torch==2.9.0) (10.x.y.z)", or such a word as a JSON key
+# ("tensorrt": "10.x.y.z"); or when a hyphen or plus follows it.
 VERSION_BEFORE = re.compile(
     r"(?:[=<>~!]=|[A-Za-z0-9_]-|\+|\) \("
-    r"|\b(?:tensorrt|trt|cuda|cudnn|curand|cublas|version|libnvinfer) )$",
+    r"|\b(?:tensorrt|trt|cuda|cudnn|curand|cublas|version|libnvinfer)(?: |\"?: ?\"))$",
     re.IGNORECASE,
 )
 VERSION_AFTER = re.compile(r"^[-+][A-Za-z0-9]")
