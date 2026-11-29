@@ -1,0 +1,331 @@
+{
+ "generated_utc": "2026-11-29T04:10:15Z",
+ "board": "rtx-5090-workstation",
+ "launch": {
+  "headless": true,
+  "extra_args": [
+   "--ext-folder",
+   "exts"
+  ]
+ },
+ "app_start_s": 12.052,
+ "kit_version": "110.3.0+feature.371399.00c488ae.gl",
+ "isaacsim_version": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "warp_pip_version": "1.19.0",
+ "warp_loaded_version": "1.16.0",
+ "ext_found_before_enable": true,
+ "ext_enabled_before": false,
+ "enable_returned": true,
+ "enable_s": 0.017,
+ "ext_enabled_after": true,
+ "instance_running": true,
+ "ui_window_built": true,
+ "ui_error": null,
+ "open_cell_returned": true,
+ "open_cell_s": 0.221,
+ "layout_variants": 50,
+ "validate_all_s": 0.365,
+ "passed": 50,
+ "results": [
+  {
+   "layout": "layout_000",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_001",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_002",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_003",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_004",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_005",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_006",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_007",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_008",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_009",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_010",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_011",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_012",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_013",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_014",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_015",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_016",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_017",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_018",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_019",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_020",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_021",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_022",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_023",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_024",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_025",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_026",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_027",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_028",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_029",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_030",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_031",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_032",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_033",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_034",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_035",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_036",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_037",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_038",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_039",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_040",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_041",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_042",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_043",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_044",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_045",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_046",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_047",
+   "lighting": "overhead_rect",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_048",
+   "lighting": "studio",
+   "passed": true,
+   "failed_checks": []
+  },
+  {
+   "layout": "layout_049",
+   "lighting": "dim",
+   "passed": true,
+   "failed_checks": []
+  }
+ ]
+}

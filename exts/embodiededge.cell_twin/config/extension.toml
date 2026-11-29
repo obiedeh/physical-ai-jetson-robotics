@@ -1,0 +1,15 @@
+[package]
+version = "0.1.0"
+title = "Synria Cell Twin"
+description = "Pick a layout variant of the layered Synria cell stage, run the cell validator and show pass or fail per check."
+category = "Simulation"
+keywords = ["usd", "validation", "digital twin", "synria"]
+authors = ["obiedeh"]
+repository = "https://github.com/obiedeh/physical-ai-jetson-robotics"
+
+[dependencies]
+"omni.ui" = {}
+"omni.usd" = {}
+
+[[python.module]]
+name = "embodiededge.cell_twin"

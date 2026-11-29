@@ -11,6 +11,10 @@ current public claims.
   2026-11-28 for checkpoint-40000 on 20 recorded simulation observations only
   ([results](thor_trt_parity_2026-11-28/RESULTS.md)); it is not a task-success
   or physical-arm result.
+- That the OpenUSD cell twin matches the physical cell. Its table, prop and
+  camera poses were not measured against the bench, the arm is the primitive
+  URDF approximation, "in reach" is a radius band rather than an IK solve, and
+  the overlap check uses bounding boxes ([report](omniverse_twin/README.md)).
 - Sustained thermal and safety validation. The committed Thor benchmark and Orin
   day-one probes are short runs, not thermal soak or safety qualification.
 
