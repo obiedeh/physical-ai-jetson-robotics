@@ -812,3 +812,17 @@ Simulation lane; never physical evidence.
    `pick_cup` policy. The generated moves still stay within 19.2 degrees of
    bearing and 1.9 cm of radius of their source takes.
 
+## 2026-12-01: Second set of generated cup takes
+
+1. `scripts/record_mimic_demonstrations.py` with placement seed 7026, 200
+   takes, the same source dataset and held-out episodes as `mimic_cup_01`,
+   every other option at its default; scene in policy mode with no arm
+   driver. A 2-take pilot (`mimic_cup_pilot02`, kept outside the repository)
+   lifted both.
+2. 156 of 200 lifted and are kept; 27 could not be solved for their
+   placement; 17 slipped, 13 from source episode 47 and 4 from episode 45.
+   The kept moves reach 34.1 degrees of bearing and 2.7 cm of radius.
+3. Not yet merged with the 50-take dataset or trained. Next, on the owner's
+   word: merge, train three times at 8 loader workers, score at seeds 2026
+   and 2027 against 238 of 300.
+   Report: `reports/sim_policy/mimic_cup_02/demonstrations_mimic_pick_cup_20261201T060653Z.json`.
