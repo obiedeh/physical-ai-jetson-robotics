@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-01: README status row for demonstration generation brought up to date: both generated sets (167 and 156 of 200 kept), the 238 against 130 of 300 lift result over three training runs each, and `mimic_cup_02` not yet trained.
 - 2026-12-01: Generated a second set of 200 cup takes in the Isaac scene from the teleoperated takes (`mimic_cup_02`, placement seed 7026, same settings as `mimic_cup_01` otherwise; held-out episodes 12, 24, 36 and 44 never used as sources): 156 lifted the cup and are kept for training; 27 could not be solved for their placement and 17 slipped. As in the first set, every slip came from two source takes (episode 47: 13 of 16 slipped; episode 45: 4 of 15); every other source held on all its moves. The kept moves reach 34.1 degrees of bearing and 2.7 cm of radius from their source takes, against 19.2 degrees and 1.9 cm in `mimic_cup_01`. Not yet merged or trained. Records: `reports/sim_policy/mimic_cup_02/`. Simulation lane only.
 - 2026-11-28: Tried MyoArm's 11 joint couplings as PhysX mimic joints (`isaac/biomech_twin/add_couplings.py`, an override layer on the chain USD): the arm diverges within 20 ms with them, passive or driven, with either gearing sign, while the chain without them is stable. Recorded in `reports/biomech_twin/` as not established.
 
