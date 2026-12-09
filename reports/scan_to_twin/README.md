@@ -1,4 +1,11 @@
-# Scan to twin: a depth scan from the rover becomes an OpenUSD twin, checked in Isaac Sim
+# Scan to twin and CAD/BIM to twin, checked in Isaac Sim
+
+Two ways into a simulation-ready OpenUSD twin, each checked against an independent source inside Isaac Sim 6.2:
+
+- **Scan path:** a depth scan from the rover becomes a twin; checked against the real depth image and by dropping objects on it.
+- **CAD/BIM path:** an IFC building model is converted with the HOOPS converter in Isaac Sim, made simulation-ready in an overlay layer, and checked against a second geometry kernel (IfcOpenShell) element by element, beam by beam with a simulated LiDAR, and by dropping objects on its floors. [Jump to it](#cadbim-path-an-ifc-building-model-to-a-simulation-ready-twin).
+
+## Scan path: a depth scan from the rover becomes an OpenUSD twin
 
 **Status: measured, single static view, simulation checks only.** One RGB-D capture from the ROSMASTER M3 Pro's depth camera on the jetson-orin-nx became a gravity-aligned OpenUSD twin in metres with a collider and a matched camera. Inside Isaac Sim 6.2 on the rtx-5090-workstation the twin re-renders the real depth image to a 0.69 mm mean absolute error (95th percentile 4.1 mm, 95.3 percent of pixels within 5 mm), and 10 of 10 cubes dropped on the scanned floor and desk top come to rest on the scanned surface. The twin also measures the desk at 0.778 m above the floor and level with it to 2.4 degrees; no tape measurement exists yet to check that number.
 
@@ -87,3 +94,64 @@ The plan was to drive a simulated LiDAR through the twin and compare it with the
 - A capture of a chosen, empty space, with tape measurements of a few distances (desk height, a wall to wall span) as independent ground truth.
 - A capture where the camera sees the LiDAR plane, for the sensor cross-check.
 - Multi-view capture for coverage and a Gaussian-splat twin (Isaac Sim 6.2 ships `omni.kit.converter.gsplat`).
+
+## CAD/BIM path: an IFC building model to a simulation-ready twin
+
+**Status: measured on two open sample models, simulation checks only.** buildingSMART's `Building-Architecture.ifc` (IFC4, lengths in millimetres, 142 KB; CC BY 4.0, buildingSMART International, [Sample-Test-Files](https://github.com/buildingSMART/Sample-Test-Files)) converts in 1.9 s with the HOOPS converter in Isaac Sim 6.2. All 12 solid elements are found by their IFC GlobalId and match an IfcOpenShell reference exactly (bounding box, area and volume). A simulated LiDAR in both rooms, 1,440 PhysX ray casts on the twin's colliders, agrees with ray casts on the IfcOpenShell geometry on every beam (same hit or miss, largest range difference 0.003 mm), and 7 of 7 cubes dropped in the rooms rest on the floor slab at exactly the expected height. `Building-Hvac.ifc` (ducts and terminals) also matches 5 of 5 elements.
+
+What this does not establish: conversion of curved or B-rep geometry. Every buildingSMART Simple-Scene model checked (architecture, HVAC, plumbing) stores flat extrusions or triangulated face sets, so the two kernels had no tessellation to disagree on, and a zero difference is the expected result of a lossless chain. Materials and physical properties (mass, friction) are not assigned from the BIM data; the colliders are static.
+
+### Pipeline
+
+| Step | Script | What it does |
+|---|---|---|
+| Reference | `isaac/scan_to_twin/cad/ifc_reference.py` (IfcOpenShell 0.9.0) | tessellates every product in metres and world coordinates; per element bounding box, area, volume; spaces with centroid and floor height; lists products skipped and why |
+| Convert | `isaac/scan_to_twin/cad/convert_ifc_isaac.py` (Isaac Sim 6.2, `omni.kit.converter.hoops_core-512.2.1`) | the File > Import conversion as a script: metres per unit 1.0, Z up, IFC metadata kept on the prims |
+| Compare | `isaac/scan_to_twin/cad/compare_cad_twin.py` | matches prims to IFC elements by GlobalId; compares bounds (5 mm), area and volume (1 percent) |
+| Prepare | `isaac/scan_to_twin/cad/prepare_cad_twin.py` | writes `twin.usda` = a physics overlay layer over the converter's file, which is left untouched: PhysicsScene, static triangle-mesh colliders on physical elements, air volumes hidden, survey markers deactivated |
+| Check | `isaac/scan_to_twin/cad/check_cad_twin_isaac.py` (Isaac Sim 6.2, PhysX) | stage checks; per room a 720-beam planar LiDAR at 1 m, PhysX against trimesh on the reference; cube drops on the floor slab |
+
+```bash
+P=/mnt/backup/scan_to_twin; ISAAC="OMNI_KIT_ACCEPT_EULA=YES /mnt/backup/isaacsim-6.2/venv/bin/python"
+$P/venv_ifc/bin/python isaac/scan_to_twin/cad/ifc_reference.py --ifc $P/cad/src/Building-Architecture.ifc --out $P/cad/reference
+env $ISAAC isaac/scan_to_twin/cad/convert_ifc_isaac.py --input $P/cad/src/Building-Architecture.ifc \
+    --output $P/cad/converted/building_architecture.usd
+$P/venv_ifc/bin/python isaac/scan_to_twin/cad/compare_cad_twin.py --usd $P/cad/converted/building_architecture.usd \
+    --reference $P/cad/reference/reference.json --out reports/scan_to_twin/cad_compare_building_architecture.json
+uv run --no-project --with usd-core python isaac/scan_to_twin/cad/prepare_cad_twin.py \
+    --converted $P/cad/converted/building_architecture.usd --out $P/cad/twin --exclude-name origin --exclude-name geo-reference
+env $ISAAC isaac/scan_to_twin/cad/check_cad_twin_isaac.py --twin $P/cad/twin --reference $P/cad/reference \
+    --out reports/scan_to_twin/cad_check_building_architecture_run1.json
+```
+
+### Results
+
+| Check | Building-Architecture.ifc | Building-Hvac.ifc |
+|---|---|---|
+| Conversion time (HOOPS, Isaac Sim 6.2) | 1.89 s | 1.35 s |
+| Stage units after conversion | metres, Z up (source in millimetres) | metres, Z up |
+| Solid elements found by GlobalId, with geometry | 12 of 12 | 5 of 5 |
+| Bounding box within 5 mm, area within 1 % | 12 of 12 (all differences 0.0) | 5 of 5 |
+| Colliders authored (physical elements only) | 9: floor, 4 walls, 2 roof slabs, kitchen, sand bed | not prepared |
+| Twin stage open in Isaac Sim | 0.14 s | |
+| LiDAR, living room, 720 beams | 381 hits in both; hit or miss agrees on 720 of 720; range difference median 0.0, max 0.002 mm | |
+| LiDAR, entry hall, 720 beams | 365 hits in both; 720 of 720 agree; max 0.003 mm | |
+| Cubes resting on the floor slab | 7 of 7, rest error 0.0 mm, no drift | |
+
+About half the beams miss because the sample house is open on one side; both kernels and PhysX agree on which. The chimney and the roof container carry no geometry in the source file (both kernels agree); the converter keeps them as empty prims. Records: `cad_reference_*.json`, `cad_convert_*.json`, `cad_compare_*.json`, `cad_prepare_building_architecture.json`, `cad_check_building_architecture_run1.json`.
+
+### Issues log
+
+| What happened | Cause | Fix |
+|---|---|---|
+| Converter warned that `dMetersPerUnit`, `iUpAxis`, `bConvertMetadata`, `bConvertHidden` and later `convertHidden` are deprecated | old option names | current names `sceneOpMetersPerUnit`, `sceneOpUpAxis`, `convertMetadata`; `convertHidden` dropped (default filter) |
+| A first look showed the roof slabs 0.21 m wider than the reference | that look used authored extents: the axis-aligned box around a rotated, sloped slab is larger than the slab | compare the meshes themselves; the slabs match exactly |
+| The overlay first wrote no physics at all | three causes in turn: stage metadata set on the overlay instead of the root layer (error); a `Usd.PrimRange` used as a temporary, so its iterator yielded nothing; every element carries metadata for its IFC occurrence and its IFC type object, and the type's GlobalId was read | metadata on the root layer; the range kept alive; the occurrence preferred over `...TYPE` (test in `tests/test_cad_twin.py`) |
+| Still no colliders | every element is an instanceable prim; its mesh lives in a prototype where nothing can be authored | the overlay makes the 12 element prims ordinary prims |
+| Deactivating the rooms would have removed the kitchen | in the converted hierarchy furniture is a child of its IfcSpace | spaces and zones are hidden without collision, not deactivated; only the survey markers are deactivated |
+
+### Next
+
+- A model with curved or B-rep geometry (swept pipes, revolved fittings) to measure the tessellation difference between the HOOPS and IfcOpenShell kernels.
+- Materials and friction from the IFC material layers; mass from element volume and density.
+- The same checks on a scan of a building that has a BIM model, so scan and CAD twin can be compared with each other.

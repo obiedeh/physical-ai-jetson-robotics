@@ -1,0 +1,92 @@
+{
+  "schema": "cad-twin-prepare-v1",
+  "converted": {
+    "file": "building_architecture.usd",
+    "sha256": "c399ec0545791ed97ce01d865c7d9d22324da26a33744f2f3ca843a52d2f10be"
+  },
+  "metersPerUnit": 1.0,
+  "upAxis": "Z",
+  "colliders": [
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCSPACE/tn__livingroom_mA/IFCFURNISHINGELEMENT/kitchen/Mesh",
+      "ifc_class": "IFCFURNITURE",
+      "global_id": "2e9pghUJbBqR4jTInsONQT",
+      "name": "kitchen"
+    },
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCSLAB/floor/Mesh",
+      "ifc_class": "IFCSLAB",
+      "global_id": "3zR0BOEcLADRKln4HYporH",
+      "name": "floor"
+    },
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__houseouterwallhouserightfront_ZU6CHIOUrEJ/Mesh",
+      "ifc_class": "IFCWALL",
+      "global_id": "1AQAupaRP1txwK1AGiN61V",
+      "name": "house - outer wall - house right front"
+    },
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__houseouterwallhouserightback_YT6CHIOUeEJ/Mesh",
+      "ifc_class": "IFCWALL",
+      "global_id": "3wdauVJT5Fx9drrREiDqA$",
+      "name": "house - outer wall - house right back"
+    },
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__houseouterwallhouseleft_yN6CHIOtBJ/Mesh",
+      "ifc_class": "IFCWALL",
+      "global_id": "0OfZwWc8j9QP5uX8xPTxDH",
+      "name": "house - outer wall - house left"
+    },
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__plumbingwall_qC/Mesh",
+      "ifc_class": "IFCWALL",
+      "global_id": "0Q5LjisRjDwhFSOc_WQjlF",
+      "name": "plumbing wall"
+    },
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/IFCROOF/tn__houseroof_k96c4/tn__houseroofslableft_sH6BCHv8D/Mesh",
+      "ifc_class": "IFCSLAB",
+      "global_id": "0ZTBBPo6f6bxqV2K7Oelrq",
+      "name": "house - roof - slab left"
+    },
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/IFCROOF/tn__houseroof_k96c4/tn__houseroofslabright_tI6BCHd9D/Mesh",
+      "ifc_class": "IFCSLAB",
+      "global_id": "12UVOn4wvAJPMUExKdZLb8",
+      "name": "house - roof - slab right"
+    },
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/IFCBUILDINGELEMENTPROXY/tn__sandbedding_lB/Mesh",
+      "ifc_class": "IFCBUILDINGELEMENTPROXY",
+      "global_id": "3_4VN63S96DfWiJjgG8j1C",
+      "name": "sand bedding"
+    }
+  ],
+  "deactivated": [
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/IFCBUILDINGELEMENTPROXY/origin",
+      "ifc_class": "IFCBUILDINGELEMENTPROXY",
+      "global_id": "2F44QMqSH3TOkM$SZoqCBe",
+      "name": "origin"
+    },
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/IFCBUILDINGELEMENTPROXY/tn__georeference_zH",
+      "ifc_class": "IFCBUILDINGELEMENTPROXY",
+      "global_id": "3Fit2Fad92zf2f6aWdJtF5",
+      "name": "geo-reference"
+    }
+  ],
+  "hidden_non_physical": [
+    {
+      "path": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/IFCROOF_1/tn__housegrossvolume_rG6Cn7/Mesh",
+      "ifc_class": "IFCSPATIALZONE",
+      "global_id": "1yP7NInQz5uQzbiOpVFFJr",
+      "name": "house - gross volume"
+    }
+  ],
+  "de_instanced_prims": 12,
+  "outputs": {
+    "twin.usda": "ea343ae97837b659228ed598e5978b9b3d0790dd707cf49f42edc52b4e710a39",
+    "physics_overlay.usda": "6f92d3a54c786283bc85aab68b2ebb3863d9542e308a3f694eed73d8c32c4864"
+  }
+}
