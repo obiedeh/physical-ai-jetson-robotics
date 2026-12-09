@@ -109,12 +109,23 @@ The plan was to drive a simulated LiDAR through the twin and compare it with the
 - The tape distances were taken from the camera by hand, so the reference point on the camera housing is approximate (the twin measures from the optical centre).
 - Images of this scene are not published: the boxes carry a manufacturer's branding.
 
+## Related work: SimNet++ (TUM, December 2026)
+
+[SimNet++: From Real Captures to Physically Interactive Worlds](https://arxiv.org/abs/2612.13621) (Quan Meng, Snehal Jauhri, Angela Dai, Technical University of Munich; arXiv, submitted 8 December 2026; [project page](https://kaldir.vc.cit.tum.de/simnetpp/)) turns the ScanNet++ captures, 1,006 real indoor scenes, into physically interactive simulation scenes that keep the real clutter: objects split into parts, articulations with joint axes and limits, materials, mass, density and friction, support relations and grasps. The paper exports each scene as an executable MJCF model and validates it in MuJoCo. Its physical parameters are inferred, not measured ("unobserved structure and physical parameters are inferred, rather than manually measured ground truth"). The dataset is listed as coming soon; no data licence is stated yet.
+
+How it relates to this path:
+
+- Same direction, different scale and goal. This path builds one twin from one rover capture and checks it against the real depth (0.69 mm mean) and a tape; SimNet++ goes from many dense captures to whole scenes with movable parts and inferred physics. Its scenes would show what this twin lacks: object separation, articulation and per-object physical properties (ours is one static collider).
+- A possible test set once released and licensed: convert a few SimNet++ scenes from MJCF to OpenUSD and run them through `check_scan_twin_isaac.py`-style checks (drops, rest heights) in Isaac Sim 6.2, to see whether scenes validated in MuJoCo stay stable under PhysX. Not started; nothing here is measured.
+- Its inferred mass and friction are a reminder for this report: a twin that matches the geometry is not yet matched in physics. Any physical property this path adds should be measured (a scale, an incline test) or labelled as inferred.
+
 ## Next
 
 - Measure the carpet pile depth beside a box to confirm the height shortfall, and repeat the tape check on a hard floor.
 - The LiDAR cross-check on the box scene, where the LiDARs and the camera see the same boxes and wall.
 - A capture where the camera sees the LiDAR plane, for the sensor cross-check.
 - Multi-view capture for coverage and a Gaussian-splat twin (Isaac Sim 6.2 ships `omni.kit.converter.gsplat`).
+- When the SimNet++ data is released, read its licence; if it allows, a PhysX stability check on a few of its scenes converted from MJCF to OpenUSD (see Related work above).
 
 ## CAD/BIM path: an IFC building model to a simulation-ready twin
 
