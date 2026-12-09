@@ -1,0 +1,89 @@
+# Scan to twin: a depth scan from the rover becomes an OpenUSD twin, checked in Isaac Sim
+
+**Status: measured, single static view, simulation checks only.** One RGB-D capture from the ROSMASTER M3 Pro's depth camera on the jetson-orin-nx became a gravity-aligned OpenUSD twin in metres with a collider and a matched camera. Inside Isaac Sim 6.2 on the rtx-5090-workstation the twin re-renders the real depth image to a 0.69 mm mean absolute error (95th percentile 4.1 mm, 95.3 percent of pixels within 5 mm), and 10 of 10 cubes dropped on the scanned floor and desk top come to rest on the scanned surface. The twin also measures the desk at 0.778 m above the floor and level with it to 2.4 degrees; no tape measurement exists yet to check that number.
+
+What this does not establish: real-world accuracy of the scan (the depth check closes the chain on the same data the twin was built from), the LiDAR cross-check (the camera and LiDAR saw no common surface in this capture, below), multi-view coverage, or a Gaussian-splat twin. Raw captures and renders stay on `/mnt/backup/scan_to_twin` and are not published: the capture shows a private room and a person.
+
+## What ran, and where
+
+| Stage | Board | Software |
+|---|---|---|
+| Capture | jetson-orin-nx (ROSMASTER M3 Pro) | ROS 2 Humble; vendor `orbbec_camera` driver, `dabai_dcw2.launch.py depth_registration:=true`; micro-ROS agent for the LiDARs and IMU |
+| Build | rtx-5090-workstation | Python, `usd-core`, numpy, scipy |
+| Checks | rtx-5090-workstation, RTX 5090, driver 580.196.07 | Isaac Sim 6.2 (Kit 110.4.0), PhysX, Replicator `distance_to_image_plane` |
+
+Sensors: Orbbec DaBai DCW2 (640 x 480 colour at 29.6 Hz, depth aligned to colour at 10.0 Hz, measured on the board); two ToF LiDARs, `/scan0` and `/scan1`, 270 degrees, 500 beams, 7.1 Hz. The rover was not moved and no motion command was sent.
+
+## Pipeline
+
+1. **Capture** (`isaac/scan_to_twin/capture/run_capture.sh`, `capture_static_rgbd.py`): starts the drivers, records 60 depth frames, 30 colour frames, 40 sweeps per LiDAR, 200 IMU samples and the static TF, stops the drivers. 8.1 s of recording; 18.9 MB record (`capture.npz` sha256 `069d1161…62f9`).
+2. **Build** (`isaac/scan_to_twin/build_scan_twin.py`):
+   - per-pixel median of the 60 depth frames; a pixel is kept when valid in 80 percent of frames with spread under max(10 mm, 1 percent). Kept 263,862 of 307,200 pixels (85.9 percent); 2,359 rejected as moving (a person's arm was in view); kept-pixel noise 1.19 mm median, 6.58 mm at the 95th percentile;
+   - back-projection with the colour intrinsics (fx 479.57, fy 479.53, cx 319.01, cy 243.39; distortion under 0.02 ignored);
+   - gravity from the scene: sequential RANSAC found the floor (1.136 m below the camera) and the desk top (0.358 m below, 2.4 degrees from parallel), so the floor fixes "up" and z = 0. The IMU confirms the base was level (0.08 degrees) but the camera to IMU rotation is unmeasured, so it is not used for the pose. Camera pitch 53.7 degrees down;
+   - organized-grid mesh at a 2 pixel stride, with no triangle across a depth jump (126,287 triangles), vertex colours from the colour median;
+   - OpenUSD stage: Z up, metres, the mesh, a static triangle-mesh collider (the render mesh itself, or a separate invisible mesh at an 8 pixel stride, 6,952 triangles), and a camera at the capture pose with the real intrinsics.
+3. **Checks in Isaac Sim** (`isaac/scan_to_twin/check_scan_twin_isaac.py`): stage checks; depth re-rendered from the twin camera and compared pixel by pixel with the real median depth; 5 cm cubes (0.1 kg) dropped from 0.10 m onto flat, fully scanned patches of floor and desk top, 4 s at 60 Hz.
+
+```bash
+# on the jetson-orin-nx (user space), then copy the folder to /mnt/backup/scan_to_twin/captures/
+bash isaac/scan_to_twin/capture/run_capture.sh /tmp/s2t_cap1 --timeout 60
+
+# on the workstation
+uv run --no-project --with usd-core --with numpy --with scipy python isaac/scan_to_twin/build_scan_twin.py \
+    --capture /mnt/backup/scan_to_twin/captures/2026-12-08_static_a \
+    --out /mnt/backup/scan_to_twin/twins/2026-12-08_static_a_col8 --collider-stride 8
+OMNI_KIT_ACCEPT_EULA=YES /mnt/backup/isaacsim-6.2/venv/bin/python isaac/scan_to_twin/check_scan_twin_isaac.py \
+    --twin /mnt/backup/scan_to_twin/twins/2026-12-08_static_a_col8 \
+    --out reports/scan_to_twin/scan_check_2026-12-08_static_a_run6_col8.json \
+    --cubes-per-surface 8 --floor-flat-tol 0.02 --drop-height 0.10
+```
+
+## Results (run 6, final)
+
+| Check | Dense collider (126,287 tris) | Coarse collider (6,952 tris) |
+|---|---|---|
+| Stage open in Isaac Sim | 0.20 s | 0.22 s |
+| Metres, Z up, collider, camera | pass | pass |
+| Real pixels the twin re-renders | 95.85 % | 95.85 % |
+| Depth error, median / mean | 0.0 / -0.09 mm | 0.0 / -0.09 mm |
+| Depth error, 95th / 99th percentile | 4.1 / 8.0 mm | 4.1 / 8.0 mm |
+| Pixels within 5 mm | 95.3 % | 95.3 % |
+| Cubes resting on the scan | 10 of 10 | 10 of 10 |
+| Floor cubes, rest minus expected | +4.2 to +8.4 mm | -2.2 to +5.7 mm |
+| Desk cubes, rest minus expected | +1.8, +2.4 mm | +1.9, +2.2 mm |
+
+The real depth is in whole millimetres, so a median of 0.0 means most pixels agree exactly. Floor cubes rest above the patch's median height because the floor is carpet: a cube settles on the high points under it, and the coarse collider smooths those out. Records: `scan_check_2026-12-08_static_a_run6_{dense,col8}.json`, build records `twin_build_2026-12-08_static_a{,_col8}.json`.
+
+## Issues log (every run kept)
+
+| Run | What happened | Cause | Fix |
+|---|---|---|---|
+| capture 1 | Script exited at once | `set -u` before sourcing ROS 2 setup files, which read unset variables | `set -u` after sourcing |
+| capture 1 | Drivers kept running after the capture | teardown matched the wrong process names | teardown names the container and agent; checked on the board that none remain |
+| 1 | Depth error 6.55 mm median, 21.6 mm p95, growing with range | vertical aperture offset had the wrong sign: render sat 6.8 px (2 x (cy - H/2)) above the real image, found by a shift search | sign flipped (run 2 onward: p95 5.9 mm) |
+| 1 | 1 of 3 cubes fell out of the world; no floor patch found | see run 3; floor flatness limit 10 mm too tight for carpet at 1.4 m range | floor limit 20 mm |
+| 2 | 2 of 13 fell at 0.25 m without CCD, 3 of 13 at 0.10 m with CCD | not tunnelling: CCD made it no better | trajectories recorded (run 3) |
+| 3 | Same spots fail with dense and coarse colliders; cubes land, rest about 10 steps, then fall with about 1.1 m sideways drift | the drop-point picker checked for nearby vertices, not for surface under the whole cube: fallen cubes had 36 to 55 percent of their footprint on scanned surface and tipped into holes (masked arm, occluded areas, nothing scanned below) | picker now requires every one of 361 downward rays over a 9 cm square to hit the collider |
+| 4 | Coarse collider: no drop point found | flatness was tested on the coarse collider's sparse vertices (fewer than 30 within 4 cm) | flatness on the dense render mesh, coverage on the collider |
+| 5 | USD's own camera math put points 2 px right of the pinhole; renderer best shift was 1 to 1.5 px left and 0.5 px down | horizontal offset sign also wrong, and OpenCV puts pixel i's centre at i while USD's film puts it at i + 0.5; the vertical aperture also used fx for fy | both offsets from (c + 0.5) with corrected signs, vertical aperture from fy; unit test checks the USD frustum to 0.01 px |
+| 6 | Best shift now (0, 0); mean error 1.28 to 0.69 mm | | final |
+
+## Optimizations, measured before and after
+
+| Change | Before | After |
+|---|---|---|
+| Vertical offset sign (run 1 to 2) | 6.55 mm median, 21.6 mm p95, 40.4 % within 5 mm | 0.0 mm median, 5.9 mm p95, 93.9 % within 5 mm |
+| Half pixel, horizontal sign, fy (run 5 to 6) | 1.28 mm mean, 5.9 mm p95, 93.9 % within 5 mm | 0.69 mm mean, 4.1 mm p95, 95.3 % within 5 mm |
+| Separate coarse collider | 126,287 collider triangles | 6,952 triangles (18 times fewer), same 10 of 10 resting, floor spread 12.6 to 7.9 mm |
+| Full-coverage drop points (run 3 to 5) | 2 or 3 of 13 cubes lost | 0 of 10 |
+
+## LiDAR cross-check: not possible with this capture
+
+The plan was to drive a simulated LiDAR through the twin and compare it with the real `/scan0` and `/scan1`. Using the vendor's TF table (LiDARs 0.125 m above `base_link`, not a calibration), the LiDAR plane sits about 0.92 m above the floor in this scene. With the camera pitched 54 degrees down, the twin has no surface above 0.90 m, so the two sensors share nothing to compare. A capture with the camera raised or pitched up (the arm moved by hand, with someone present) is needed; the capture already records both LiDARs for it.
+
+## Next
+
+- A capture of a chosen, empty space, with tape measurements of a few distances (desk height, a wall to wall span) as independent ground truth.
+- A capture where the camera sees the LiDAR plane, for the sensor cross-check.
+- Multi-view capture for coverage and a Gaussian-splat twin (Isaac Sim 6.2 ships `omni.kit.converter.gsplat`).
