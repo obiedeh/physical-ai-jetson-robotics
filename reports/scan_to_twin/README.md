@@ -93,9 +93,26 @@ The real depth is in whole millimetres, so a median of 0.0 means most pixels agr
 
 The plan was to drive a simulated LiDAR through the twin and compare it with the real `/scan0` and `/scan1`. Using the vendor's TF table (LiDARs 0.125 m above `base_link`, not a calibration), the LiDAR plane sits about 0.92 m above the floor in this scene. With the camera pitched 54 degrees down, the twin has no surface above 0.90 m, so the two sensors share nothing to compare. A capture with the camera raised or pitched up (the arm moved by hand, with someone present) is needed; the capture already records both LiDARs for it.
 
+## Tape-measure check: a floor capture with three boxes
+
+**Status: measured against a tape, two captures, widths and distances agree to within 0.6 cm.** Second scene, 2026-12-08: the rover on carpet facing a wall about 1 m away, three near-cubic cardboard boxes (tape: 6.75 to 6.875 in, 17.1 to 17.5 cm on each side) on the floor in front of it, the middle box square to the camera, nobody in view. The arm was raised for this scene with one slow single-joint command (wrist joint 20 to 40 degrees, 3 s, sent once on `/arm_joint`), so the camera looks 14 degrees down. Two captures a few minutes apart (`static_e`, `static_f`) were built with `--up-hint image-up` and measured with `isaac/scan_to_twin/measure_boxes.py` (records `box_measure_2026-12-08_static_{e,f}.json`). Tape readings are by hand to about an eighth of an inch.
+
+| Quantity | Tape | Twin, static_e | Twin, static_f |
+|---|---|---|---|
+| Camera height above the floor | 14 in (35.6 cm) | 35.95 cm | 35.87 cm |
+| Camera to the front of the middle box (horizontal) | 18 in (45.7 cm) | 45.18 cm | 45.11 cm |
+| Middle box, width of the face toward the camera | 17.1 to 17.5 cm | 16.79 cm | 16.92 cm |
+| Box heights (three boxes) | 17.1 to 17.5 cm | 16.28 to 16.58 cm | 16.12 to 16.63 cm |
+
+- Height, distance and width agree with the tape to between 0.2 and 0.7 cm; the two captures agree with each other to 0.1 to 0.5 cm.
+- Box heights read 0.5 to 1.4 cm short. The twin's floor is the fitted top of the carpet pile, and the boxes press into the pile, so part of each box is below that plane. That is the likely cause; the pile depth has not been measured.
+- The tape distances were taken from the camera by hand, so the reference point on the camera housing is approximate (the twin measures from the optical centre).
+- Images of this scene are not published: the boxes carry a manufacturer's branding.
+
 ## Next
 
-- A capture of a chosen, empty space, with tape measurements of a few distances (desk height, a wall to wall span) as independent ground truth.
+- Measure the carpet pile depth beside a box to confirm the height shortfall, and repeat the tape check on a hard floor.
+- The LiDAR cross-check on the box scene, where the LiDARs and the camera see the same boxes and wall.
 - A capture where the camera sees the LiDAR plane, for the sensor cross-check.
 - Multi-view capture for coverage and a Gaussian-splat twin (Isaac Sim 6.2 ships `omni.kit.converter.gsplat`).
 
