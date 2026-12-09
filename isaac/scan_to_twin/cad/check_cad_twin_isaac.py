@@ -78,6 +78,15 @@ def main() -> None:
     ap.add_argument("--beams", type=int, default=720)
     ap.add_argument("--lidar-height", type=float, default=1.0)
     ap.add_argument("--cubes-per-space", type=int, default=4)
+    ap.add_argument(
+        "--expected-prepare",
+        type=Path,
+        default=None,
+        help=(
+            "prepare.json whose colliders define the reference elements (negative control: "
+            "point it at the full twin while --twin lacks a collider); default: the twin's own"
+        ),
+    )
     args = ap.parse_args()
 
     from isaacsim import SimulationApp
@@ -148,7 +157,11 @@ def main() -> None:
         app.update()
 
     # 2. simulated LiDAR, PhysX against the IfcOpenShell reference
-    physical_ids = {c["global_id"] for c in prep["colliders"]}
+    expected = json.loads(args.expected_prepare.read_text()) if args.expected_prepare else prep
+    physical_ids = {c["global_id"] for c in expected["colliders"]}
+    rec["reference_elements_from"] = (
+        str(args.expected_prepare.name) if args.expected_prepare else "twin prepare.json"
+    )
     sq = get_physx_scene_query_interface()
     ang = np.linspace(0, 2 * np.pi, args.beams, endpoint=False)
     dirs = np.stack([np.cos(ang), np.sin(ang), np.zeros_like(ang)], 1)

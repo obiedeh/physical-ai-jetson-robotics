@@ -9,7 +9,7 @@ Two ways into a simulation-ready OpenUSD twin, each checked against an independe
 
 **Status: measured, single static view, simulation checks only.** One RGB-D capture from the ROSMASTER M3 Pro's depth camera on the jetson-orin-nx became a gravity-aligned OpenUSD twin in metres with a collider and a matched camera. Inside Isaac Sim 6.2 on the rtx-5090-workstation the twin re-renders the real depth image to a 0.69 mm mean absolute error (95th percentile 4.1 mm, 95.3 percent of pixels within 5 mm), and 10 of 10 cubes dropped on the scanned floor and desk top come to rest on the scanned surface. The twin also measures the desk at 0.778 m above the floor and level with it to 2.4 degrees; no tape measurement exists yet to check that number.
 
-What this does not establish: real-world accuracy of the scan (the depth check closes the chain on the same data the twin was built from), the LiDAR cross-check (the camera and LiDAR saw no common surface in this capture, below), multi-view coverage, or a Gaussian-splat twin. Raw captures and renders stay on `/mnt/backup/scan_to_twin` and are not published: the capture shows a private room and a person.
+What this does not establish: real-world accuracy of the scan (the depth check closes the chain on the same data the twin was built from), the LiDAR cross-check (the camera and LiDAR saw no common surface in this capture, below), multi-view coverage, a Gaussian-splat twin, or SimReady conformance (neither twin has been through NVIDIA's asset or SimReady validators). Raw captures and renders stay on `/mnt/backup/scan_to_twin` and are not published: the capture shows a private room and a person.
 
 ## What ran, and where
 
@@ -42,47 +42,50 @@ uv run --no-project --with usd-core --with numpy --with scipy python isaac/scan_
     --out /mnt/backup/scan_to_twin/twins/2026-12-08_static_a_col8 --collider-stride 8
 OMNI_KIT_ACCEPT_EULA=YES /mnt/backup/isaacsim-6.2/venv/bin/python isaac/scan_to_twin/check_scan_twin_isaac.py \
     --twin /mnt/backup/scan_to_twin/twins/2026-12-08_static_a_col8 \
-    --out reports/scan_to_twin/scan_check_2026-12-08_static_a_run6_col8.json \
+    --out reports/scan_to_twin/scan_check_2026-12-08_static_a_run7_col8.json \
     --cubes-per-surface 8 --floor-flat-tol 0.02 --drop-height 0.10
 ```
 
-## Results (run 6, final)
+## Results (run 7, final)
 
 | Check | Dense collider (126,287 tris) | Coarse collider (6,952 tris) |
 |---|---|---|
-| Stage open in Isaac Sim | 0.20 s | 0.22 s |
+| Stage open in Isaac Sim | 0.23 s | 0.22 s |
 | Metres, Z up, collider, camera | pass | pass |
 | Real pixels the twin re-renders | 95.85 % | 95.85 % |
-| Depth error, median / mean | 0.0 / -0.09 mm | 0.0 / -0.09 mm |
+| Depth error, median / mean absolute | 0.0 / 0.69 mm | 0.0 / 0.69 mm |
+| Depth error, mean signed (bias) | -0.09 mm | -0.09 mm |
 | Depth error, 95th / 99th percentile | 4.1 / 8.0 mm | 4.1 / 8.0 mm |
 | Pixels within 5 mm | 95.3 % | 95.3 % |
+| Best render shift, searched over ±3 px in 0.5 px steps | (0, 0) | (0, 0) |
 | Cubes resting on the scan | 10 of 10 | 10 of 10 |
 | Floor cubes, rest minus expected | +4.2 to +8.4 mm | -2.2 to +5.7 mm |
 | Desk cubes, rest minus expected | +1.8, +2.4 mm | +1.9, +2.2 mm |
 
-The real depth is in whole millimetres, so a median of 0.0 means most pixels agree exactly. Floor cubes rest above the patch's median height because the floor is carpet: a cube settles on the high points under it, and the coarse collider smooths those out. Records: `scan_check_2026-12-08_static_a_run6_{dense,col8}.json`, build records `twin_build_2026-12-08_static_a{,_col8}.json`.
+The real depth is in whole millimetres, so a median of 0.0 means most pixels agree exactly. Floor cubes rest above the patch's median height because the floor is carpet: a cube settles on the high points under it, and the coarse collider smooths those out. Every value in this table is read from `scan_check_2026-12-08_static_a_run7_{dense,col8}.json` (run 7 repeats run 6 with the mean absolute error and the shift search recorded; all other values are identical). Records, build records `twin_build_2026-12-08_static_a{,_col8}.json`.
 
 ## Issues log (every run kept)
 
 | Run | What happened | Cause | Fix |
 |---|---|---|---|
 | capture 1 | Script exited at once | `set -u` before sourcing ROS 2 setup files, which read unset variables | `set -u` after sourcing |
-| capture 1 | Drivers kept running after the capture | teardown matched the wrong process names | teardown names the container and agent; checked on the board that none remain |
-| 1 | Depth error 6.55 mm median, 21.6 mm p95, growing with range | vertical aperture offset had the wrong sign: render sat 6.8 px (2 x (cy - H/2)) above the real image, found by a shift search | sign flipped (run 2 onward: p95 5.9 mm) |
+| capture 1 | Drivers kept running after the capture | teardown matched the wrong process names | teardown names the container and agent; re-tested after the change with a short capture on the board: no driver or agent process remained |
+| 1 | Depth error 6.55 mm median, 21.6 mm p95, growing with range | vertical aperture offset had the wrong sign: the offset was applied in the wrong direction, so the render sat about 2 x (cy - H/2) pixels off the real image; found by a one-off shift search | sign flipped (run 2 onward: p95 5.9 mm) |
 | 1 | 1 of 3 cubes fell out of the world; no floor patch found | see run 3; floor flatness limit 10 mm too tight for carpet at 1.4 m range | floor limit 20 mm |
 | 2 | 2 of 13 fell at 0.25 m without CCD, 3 of 13 at 0.10 m with CCD | not tunnelling: CCD made it no better | trajectories recorded (run 3) |
 | 3 | Same spots fail with dense and coarse colliders; cubes land, rest about 10 steps, then fall with about 1.1 m sideways drift | the drop-point picker checked for nearby vertices, not for surface under the whole cube: fallen cubes had 36 to 55 percent of their footprint on scanned surface and tipped into holes (masked arm, occluded areas, nothing scanned below) | picker now requires every one of 361 downward rays over a 9 cm square to hit the collider |
 | 4 | Coarse collider: no drop point found | flatness was tested on the coarse collider's sparse vertices (fewer than 30 within 4 cm) | flatness on the dense render mesh, coverage on the collider |
 | 5 | USD's own camera math put points 2 px right of the pinhole; renderer best shift was 1 to 1.5 px left and 0.5 px down | horizontal offset sign also wrong, and OpenCV puts pixel i's centre at i while USD's film puts it at i + 0.5; the vertical aperture also used fx for fy | both offsets from (c + 0.5) with corrected signs, vertical aperture from fy; unit test checks the USD frustum to 0.01 px |
-| 6 | Best shift now (0, 0); mean error 1.28 to 0.69 mm | | final |
+| 6 | p95 5.9 to 4.1 mm | | final |
+| 7 | Same as run 6, with the mean absolute error and the shift search now written to the record: best shift (0, 0) | | record only |
 
 ## Optimizations, measured before and after
 
 | Change | Before | After |
 |---|---|---|
 | Vertical offset sign (run 1 to 2) | 6.55 mm median, 21.6 mm p95, 40.4 % within 5 mm | 0.0 mm median, 5.9 mm p95, 93.9 % within 5 mm |
-| Half pixel, horizontal sign, fy (run 5 to 6) | 1.28 mm mean, 5.9 mm p95, 93.9 % within 5 mm | 0.69 mm mean, 4.1 mm p95, 95.3 % within 5 mm |
-| Separate coarse collider | 126,287 collider triangles | 6,952 triangles (18 times fewer), same 10 of 10 resting, floor spread 12.6 to 7.9 mm |
+| Half pixel, horizontal sign, fy (run 5 to 6/7) | 5.9 mm p95, 93.9 % within 5 mm | 4.1 mm p95, 95.3 % within 5 mm, 0.69 mm mean absolute, best shift (0, 0) |
+| Separate coarse collider | 126,287 collider triangles | 6,952 triangles (18 times fewer), same 10 of 10 resting; floor rest heights spread 7.9 mm against 4.2 mm on the dense collider (coarser surface, wider spread) |
 | Full-coverage drop points (run 3 to 5) | 2 or 3 of 13 cubes lost | 0 of 10 |
 
 ## LiDAR cross-check: not possible with this capture
@@ -99,7 +102,7 @@ The plan was to drive a simulated LiDAR through the twin and compare it with the
 
 **Status: measured on two open sample models, simulation checks only.** buildingSMART's `Building-Architecture.ifc` (IFC4, lengths in millimetres, 142 KB; CC BY 4.0, buildingSMART International, [Sample-Test-Files](https://github.com/buildingSMART/Sample-Test-Files)) converts in 1.9 s with the HOOPS converter in Isaac Sim 6.2. All 12 solid elements are found by their IFC GlobalId and match an IfcOpenShell reference exactly (bounding box, area and volume). A simulated LiDAR in both rooms, 1,440 PhysX ray casts on the twin's colliders, agrees with ray casts on the IfcOpenShell geometry on every beam (same hit or miss, largest range difference 0.003 mm), and 7 of 7 cubes dropped in the rooms rest on the floor slab at exactly the expected height. `Building-Hvac.ifc` (ducts and terminals) also matches 5 of 5 elements.
 
-What this does not establish: conversion of curved or B-rep geometry. Every buildingSMART Simple-Scene model checked (architecture, HVAC, plumbing) stores flat extrusions or triangulated face sets, so the two kernels had no tessellation to disagree on, and a zero difference is the expected result of a lossless chain. Materials and physical properties (mass, friction) are not assigned from the BIM data; the colliders are static.
+What this does not establish: conversion of curved or B-rep geometry. Every buildingSMART Simple-Scene model checked (architecture, HVAC, plumbing) stores flat extrusions or triangulated face sets, so the two kernels had no tessellation to disagree on, and a zero difference is the expected result of a lossless chain. Materials and physical properties (mass, friction) are not assigned from the BIM data; the colliders are static. "Simulation-ready" here means the checks below pass; the twin has not been through NVIDIA's asset or SimReady validators.
 
 ### Pipeline
 
@@ -137,6 +140,8 @@ env $ISAAC isaac/scan_to_twin/cad/check_cad_twin_isaac.py --twin $P/cad/twin --r
 | LiDAR, living room, 720 beams | 381 hits in both; hit or miss agrees on 720 of 720; range difference median 0.0, max 0.002 mm | |
 | LiDAR, entry hall, 720 beams | 365 hits in both; 720 of 720 agree; max 0.003 mm | |
 | Cubes resting on the floor slab | 7 of 7, rest error 0.0 mm, no drift | |
+
+**Can the checks fail?** Negative controls: with one outer wall's collider removed (`prepare_cad_twin.py --exclude-name "house - outer wall - house left"`, checked with `--expected-prepare` pointing at the full twin), PhysX hits 185 and 171 beams against 381 and 365 on the source, and hit or miss agrees on only 72.8 and 73.1 percent of beams (`cad_check_building_architecture_negative_control.json`). In `tests/test_cad_twin.py` the comparison flags a 1 cm shift and an inside-out mesh. Run 2 (`cad_check_building_architecture_run2.json`) repeats run 1 with the final script: same results.
 
 About half the beams miss because the sample house is open on one side; both kernels and PhysX agree on which. The chimney and the roof container carry no geometry in the source file (both kernels agree); the converter keeps them as empty prims. Records: `cad_reference_*.json`, `cad_convert_*.json`, `cad_compare_*.json`, `cad_prepare_building_architecture.json`, `cad_check_building_architecture_run1.json`.
 

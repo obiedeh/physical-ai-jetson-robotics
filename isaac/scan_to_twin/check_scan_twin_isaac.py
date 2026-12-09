@@ -53,6 +53,34 @@ def _gpu() -> str:
         return f"unknown ({exc})"
 
 
+def residual_shift(sim: np.ndarray, real: np.ndarray, mask: np.ndarray, sim_ok: np.ndarray) -> dict:
+    """Search sub-pixel shifts of the render against the real depth; a camera model error shows as
+    a best shift away from (0, 0). Returns the best shift and the mean absolute error at (0, 0)
+    and at the best shift, over pixels valid in both images after shifting."""
+    from scipy.ndimage import shift as nd_shift
+
+    s0 = np.where(sim_ok, sim, 0.0)
+    r0 = np.nan_to_num(real)
+    steps = np.arange(-3.0, 3.01, 0.5)
+    grid = []
+    for dy in steps:
+        for dx in steps:
+            s = nd_shift(s0, (dy, dx), order=1, mode="constant")
+            g = nd_shift(sim_ok.astype(float), (dy, dx), order=1, mode="constant") > 0.999
+            ok = mask & g
+            grid.append((float(np.abs(s - r0)[ok].mean()), float(dx), float(dy)))
+    best = min(grid)
+    at0 = next(e for e, dx, dy in grid if dx == 0 and dy == 0)
+    return {
+        "search_px": [-3.0, 3.0, 0.5],
+        "best_dx_px": best[1],
+        "best_dy_px": best[2],
+        "mean_abs_err_mm_at_best": round(best[0] * 1000, 3),
+        "mean_abs_err_mm_at_zero_same_mask": round(at0 * 1000, 3),
+        "note": "shift in image pixels applied to the render; x right, y down",
+    }
+
+
 def flat_patches(
     V: np.ndarray,
     Vc: np.ndarray,
@@ -201,6 +229,8 @@ def main() -> None:
         "p95_abs_err_mm": round(float(np.percentile(ae, 95) * 1000), 2),
         "p99_abs_err_mm": round(float(np.percentile(ae, 99) * 1000), 2),
         "within_5mm_fraction": round(float((ae < 0.005).mean()), 4),
+        "mean_abs_err_mm": round(float(ae.mean() * 1000), 3),
+        "residual_shift": residual_shift(sim, real, mask, sim_ok),
         "sensor_noise_std_mm_p50": build["depth_filter"]["per_pixel_std_mm_p50_kept"],
     }
     if args.render_dir:

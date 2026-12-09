@@ -1,0 +1,155 @@
+{
+  "schema": "cad-twin-isaac-check-v1",
+  "board": "rtx-5090-workstation",
+  "gpu": "NVIDIA GeForce RTX 5090, 580.196.07",
+  "isaac_sim": "110.4.0+feature.386251.187cf21b.gl",
+  "started_at_utc": "2026-12-09T00:47:49+00:00",
+  "twin_sha256": {
+    "twin.usda": "ea343ae97837b659228ed598e5978b9b3d0790dd707cf49f42edc52b4e710a39",
+    "physics_overlay.usda": "46be32523c770890fdb16ae1ed063081ad25a28168a6bd23f64a6b4b2921c875"
+  },
+  "source": {
+    "file": "Building-Architecture.ifc",
+    "sha256": "8790a1e193e82b8e7e7f337ec2633cd40f2120590317a1443503a25b079e2e80",
+    "schema": "IFC4",
+    "licence": "CC BY 4.0, buildingSMART International (Sample-Test-Files)"
+  },
+  "stage_open_s": 0.131,
+  "stage_checks": {
+    "metersPerUnit_is_1": true,
+    "upAxis_is_Z": true,
+    "active_colliders": 8,
+    "expected_colliders": 8,
+    "colliders_match": true
+  },
+  "reference_elements_from": "prepare.json",
+  "lidar_vs_source": [
+    {
+      "space": "living room",
+      "origin_m": [
+        5.675,
+        6.9,
+        1.0
+      ],
+      "beams": 720,
+      "hits_sim": 185,
+      "hits_reference": 381,
+      "hit_miss_agreement": 0.7278,
+      "range_abs_err_mm_median": 0.001,
+      "range_abs_err_mm_max": 0.002,
+      "beams_over_5mm": 0,
+      "range_min_max_m": [
+        2.475,
+        4.606
+      ],
+      "colliders_hit": [
+        "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__houseouterwallhouserightback_YT6CHIOUeEJ/Mesh",
+        "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__houseouterwallhouserightfront_ZU6CHIOUrEJ/Mesh",
+        "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__plumbingwall_qC/Mesh"
+      ]
+    },
+    {
+      "space": "entry hall",
+      "origin_m": [
+        5.1,
+        4.0,
+        1.0
+      ],
+      "beams": 720,
+      "hits_sim": 171,
+      "hits_reference": 365,
+      "hit_miss_agreement": 0.7306,
+      "range_abs_err_mm_median": 0.0,
+      "range_abs_err_mm_max": 0.002,
+      "beams_over_5mm": 0,
+      "range_min_max_m": [
+        1.9,
+        5.677
+      ],
+      "colliders_hit": [
+        "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__houseouterwallhouserightback_YT6CHIOUeEJ/Mesh",
+        "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__houseouterwallhouserightfront_ZU6CHIOUrEJ/Mesh",
+        "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__plumbingwall_qC/Mesh"
+      ]
+    }
+  ],
+  "physics_drop": {
+    "cube_size_m": 0.05,
+    "drop_height_m": 0.3,
+    "cubes": [
+      {
+        "space": "living room",
+        "drop_xy": [
+          3.7,
+          5.5
+        ],
+        "rest_minus_expected_mm": 0.0,
+        "xy_drift_mm": 0.0,
+        "fell_through": false
+      },
+      {
+        "space": "living room",
+        "drop_xy": [
+          3.7,
+          8.3
+        ],
+        "rest_minus_expected_mm": -0.0,
+        "xy_drift_mm": 0.0,
+        "fell_through": false
+      },
+      {
+        "space": "living room",
+        "drop_xy": [
+          7.65,
+          8.3
+        ],
+        "rest_minus_expected_mm": 0.0,
+        "xy_drift_mm": 0.0,
+        "fell_through": false
+      },
+      {
+        "space": "entry hall",
+        "drop_xy": [
+          3.7,
+          3.7
+        ],
+        "rest_minus_expected_mm": -0.0,
+        "xy_drift_mm": 0.0,
+        "fell_through": false
+      },
+      {
+        "space": "entry hall",
+        "drop_xy": [
+          3.7,
+          4.3
+        ],
+        "rest_minus_expected_mm": -0.0,
+        "xy_drift_mm": 0.0,
+        "fell_through": false
+      },
+      {
+        "space": "entry hall",
+        "drop_xy": [
+          6.5,
+          3.7
+        ],
+        "rest_minus_expected_mm": -0.0,
+        "xy_drift_mm": 0.0,
+        "fell_through": false
+      },
+      {
+        "space": "entry hall",
+        "drop_xy": [
+          6.5,
+          4.3
+        ],
+        "rest_minus_expected_mm": -0.0,
+        "xy_drift_mm": 0.0,
+        "fell_through": false
+      }
+    ],
+    "max_abs_rest_err_mm": 0.0,
+    "any_fell_through": false
+  },
+  "finished_at_utc": "2026-12-09T00:47:51+00:00"
+}

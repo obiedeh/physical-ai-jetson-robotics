@@ -96,3 +96,98 @@ def test_prepare_overlay(tmp_path: Path) -> None:
     assert not stage.GetPrimAtPath("/b/marker").IsActive()
     assert sorted(c["name"] for c in rec["colliders"]) == ["sofa", "wall"]
     assert not Usd.Stage.Open(str(conv)).GetPrimAtPath("/b/marker").HasAuthoredActive()
+
+
+def _compare(tmp: Path, offset_m: float) -> dict:
+    """Run compare_cad_twin.py on a one-box stage against a reference shifted by offset_m in x."""
+    pytest.importorskip("trimesh")
+    usd = tmp / "box.usda"
+    stage = Usd.Stage.CreateNew(str(usd))
+    UsdGeom.SetStageMetersPerUnit(stage, 1.0)
+    root = UsdGeom.Xform.Define(stage, "/b").GetPrim()
+    stage.SetDefaultPrim(root)
+    _element(stage, "/b/wall", "IFCWALL", "W1", "wall", "WT")
+    cube = UsdGeom.Mesh.Define(stage, "/b/wall/Mesh")
+    pts = [(x, y, z) for z in (0.0, 2.0) for y in (0.0, 0.2) for x in (0.0, 4.0)]
+    quads = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    cube.CreatePointsAttr(pts)
+    cube.CreateFaceVertexCountsAttr([4] * 6)
+    cube.CreateFaceVertexIndicesAttr([i for q in quads for i in reversed(q)])  # outward normals
+    stage.GetRootLayer().Save()
+    ref = {
+        "kernel": "test",
+        "source": {},
+        "elements": [
+            {
+                "global_id": "W1",
+                "ifc_class": "IfcWall",
+                "name": "wall",
+                "bbox_min_m": [offset_m, 0.0, 0.0],
+                "bbox_max_m": [4.0 + offset_m, 0.2, 2.0],
+                "area_m2": 2 * (4 * 0.2 + 4 * 2 + 0.2 * 2),
+                "volume_m3": 1.6,
+            }
+        ],
+    }
+    (tmp / "ref.json").write_text(json.dumps(ref))
+    script = REPO / "isaac" / "scan_to_twin" / "cad" / "compare_cad_twin.py"
+    out = tmp / "cmp.json"
+    subprocess.run(
+        [
+            sys.executable,
+            str(script),
+            "--usd",
+            str(usd),
+            "--reference",
+            str(tmp / "ref.json"),
+            "--out",
+            str(out),
+        ],
+        check=True,
+        capture_output=True,
+    )
+    return json.loads(out.read_text())
+
+
+def test_compare_passes_an_exact_match(tmp_path: Path) -> None:
+    rec = _compare(tmp_path, 0.0)
+    row = rec["elements"][0]
+    assert row["bbox_match"] and row["area_match"] and abs(row["volume_rel_diff"]) < 1e-9
+
+
+def test_compare_flags_a_one_centimetre_shift(tmp_path: Path) -> None:
+    rec = _compare(tmp_path, 0.01)
+    assert rec["summary"]["bbox_match"] == 0
+    assert rec["elements"][0]["bbox_max_corner_diff_m"] == pytest.approx(0.01)
+
+
+def test_compare_flags_inside_out_winding(tmp_path: Path) -> None:
+    """A mesh wound inside-out has negative signed volume; the comparison must not hide it."""
+    usd = tmp_path / "box.usda"
+    rec = _compare(tmp_path, 0.0)
+    assert rec["elements"][0]["volume_rel_diff"] == pytest.approx(0.0)
+    layer = Sdf.Layer.FindOrOpen(str(usd))
+    stage = Usd.Stage.Open(layer)
+    mesh = UsdGeom.Mesh(stage.GetPrimAtPath("/b/wall/Mesh"))
+    idx = list(mesh.GetFaceVertexIndicesAttr().Get())
+    mesh.GetFaceVertexIndicesAttr().Set(
+        [i for k in range(0, len(idx), 4) for i in reversed(idx[k : k + 4])]
+    )
+    layer.Save()
+    script = REPO / "isaac" / "scan_to_twin" / "cad" / "compare_cad_twin.py"
+    out = tmp_path / "cmp2.json"
+    subprocess.run(
+        [
+            sys.executable,
+            str(script),
+            "--usd",
+            str(usd),
+            "--reference",
+            str(tmp_path / "ref.json"),
+            "--out",
+            str(out),
+        ],
+        check=True,
+        capture_output=True,
+    )
+    assert json.loads(out.read_text())["elements"][0]["volume_rel_diff"] == pytest.approx(-2.0)
