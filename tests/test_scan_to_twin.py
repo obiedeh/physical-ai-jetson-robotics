@@ -71,6 +71,30 @@ def test_find_floor_picks_the_farther_of_two_parallel_planes() -> None:
     assert abs(np.asarray(res["normal"]) @ up) > 0.999
 
 
+def test_find_floor_image_up_hint_beats_a_large_wall() -> None:
+    """Level camera: wall and box fronts outvote the floor unless the image-up hint is set."""
+    rng = np.random.default_rng(3)
+    floor_n = np.array([0.0, -0.97, -0.25])  # floor seen from a camera pitched 15 degrees down
+    wall_n = np.array([0.0, 0.25, -0.97])
+
+    def plane(n: np.ndarray, dist: float, count: int) -> np.ndarray:
+        e1 = np.array([1.0, 0.0, 0.0])
+        e2 = np.cross(n, e1)
+        a, b = rng.uniform(-1, 1, (2, count))
+        return -dist * n + np.outer(a, e1) + np.outer(b, e2)
+
+    pts = np.vstack(
+        [plane(wall_n, 1.04, 6000), plane(wall_n, 0.46, 1500), plane(floor_n, 0.36, 3500)]
+    )
+    by_support = bst.find_floor(pts, seed=1, n_planes=3, tol=0.005, parallel_deg=5.0)
+    assert abs(np.asarray(by_support["normal"]) @ wall_n) > 0.999  # the failure mode
+    hinted = bst.find_floor(
+        pts, seed=1, n_planes=3, tol=0.005, parallel_deg=5.0, up_hint="image-up"
+    )
+    assert abs(np.asarray(hinted["normal"]) @ floor_n) > 0.999
+    assert np.isclose(hinted["d"], 0.36, atol=0.005)
+
+
 def test_grid_mesh_does_not_bridge_a_depth_jump() -> None:
     z = np.full((10, 10), 1.0)
     z[:, 5:] = 1.5  # an occlusion edge between columns 4 and 5

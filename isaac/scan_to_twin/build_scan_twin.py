@@ -133,8 +133,21 @@ def ransac_plane(
     return n, float(d), inl
 
 
-def find_floor(pts: np.ndarray, seed: int, n_planes: int, tol: float, parallel_deg: float) -> dict:
-    """Sequential RANSAC; the biggest parallel group gives 'up', its farthest plane is the floor."""
+def find_floor(
+    pts: np.ndarray,
+    seed: int,
+    n_planes: int,
+    tol: float,
+    parallel_deg: float,
+    up_hint: str = "support",
+) -> dict:
+    """Sequential RANSAC; one parallel group gives 'up', its farthest plane is the floor.
+
+    up_hint "support" (default) takes the group with the most inliers, preferring pairs.
+    up_hint "image-up" takes the group whose normal points most along optical -y
+    (image up); use it when the camera looks roughly level (pitch under 45 degrees),
+    where a large wall and box faces parallel to it can outvote the floor.
+    """
     rng = np.random.default_rng(seed)
     remaining = pts.copy()
     planes = []
@@ -159,7 +172,12 @@ def find_floor(pts: np.ndarray, seed: int, n_planes: int, tol: float, parallel_d
                 break
         else:
             groups.append([i])
-    groups.sort(key=lambda g: (len(g) > 1, sum(planes[i]["support"] for i in g)), reverse=True)
+    if up_hint == "image-up":
+        groups.sort(key=lambda g: abs(planes[g[0]]["normal"][1]), reverse=True)
+    elif up_hint == "support":
+        groups.sort(key=lambda g: (len(g) > 1, sum(planes[i]["support"] for i in g)), reverse=True)
+    else:
+        raise ValueError(f"unknown up_hint {up_hint!r}")
     best = groups[0]
     floor_i = max(
         best, key=lambda i: planes[i]["d"]
@@ -176,6 +194,7 @@ def find_floor(pts: np.ndarray, seed: int, n_planes: int, tol: float, parallel_d
         "up_group": best,
         "floor_index": floor_i,
         "up_from_parallel_pair": len(best) > 1,
+        "up_hint": up_hint,
         "normal": planes[floor_i]["normal"],
         "d": planes[floor_i]["d"],
     }
@@ -327,6 +346,12 @@ def main() -> None:
         default=0,
         help="pixel stride of a separate coarse collider mesh; 0 = render mesh is the collider",
     )
+    ap.add_argument(
+        "--up-hint",
+        choices=("support", "image-up"),
+        default="support",
+        help="how to choose the floor's plane group; image-up for a roughly level camera",
+    )
     args = ap.parse_args()
 
     meta = json.loads((args.capture / "capture.json").read_text())
@@ -351,6 +376,7 @@ def main() -> None:
         n_planes=5,
         tol=args.plane_tol,
         parallel_deg=8.0,
+        up_hint=args.up_hint,
     )
     T_wo = world_from_optical(np.asarray(floor["normal"]), floor["d"])
 
@@ -401,7 +427,8 @@ def main() -> None:
             "z_range_m": [args.z_min, args.z_max],
         },
         "gravity_from_scene": {
-            k: floor[k] for k in ("planes", "up_group", "floor_index", "up_from_parallel_pair")
+            k: floor[k]
+            for k in ("planes", "up_group", "floor_index", "up_from_parallel_pair", "up_hint")
         },
         "camera_height_above_floor_m": round(floor["d"], 4),
         "camera_pitch_down_deg": round(
