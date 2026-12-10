@@ -75,7 +75,7 @@ def audit_dataset(root: Path, limits: PhysicalLimits, gripper_type: str, *,
     if gripper_type not in limits.gripper_limits_m:
         raise ValueError(f"unknown gripper type {gripper_type!r}")
     margin = math.radians(press_deg)
-    tolerance = limits.recording_tolerance_rad
+    tolerances = (*limits.joint_recording_tolerances_rad, 0.0)
     names = (*limits.joint_names, "Gripper")
     bounds = (*limits.joint_limits_rad, limits.gripper_limits_m[gripper_type])
     episodes: dict[int, dict[str, Any]] = {}
@@ -100,7 +100,7 @@ def audit_dataset(root: Path, limits: PhysicalLimits, gripper_type: str, *,
             joint["action_max"] = max(joint["action_max"], commanded)
             joint["state_min"] = min(joint["state_min"], observed)
             joint["state_max"] = max(joint["state_max"], observed)
-            slack = 0.0 if name == "Gripper" else tolerance
+            slack = tolerances[index]
             press_margin = 0.0 if name == "Gripper" else margin
             sides = {_side(v, lower, upper, press_margin) for v in (commanded, observed)}
             sides.discard(None)
@@ -146,7 +146,9 @@ def audit_dataset(root: Path, limits: PhysicalLimits, gripper_type: str, *,
         "dataset_root": str(root),
         "gripper_type": gripper_type,
         "limits": {"verified_by": limits.verified_by, "verified_on": limits.verified_on,
-                   "recording_tolerance_deg": limits.recording_tolerance_deg},
+                   "recording_tolerance_deg": limits.recording_tolerance_deg,
+                   "recording_tolerance_by_joint_deg":
+                       dict(limits.recording_tolerance_by_joint_deg)},
         "press_deg": press_deg,
         "episodes": {str(index): episodes[index] for index in sorted(episodes)},
         "episode_count": len(episodes),
@@ -178,6 +180,10 @@ def _deg(value: float) -> str:
 def render_markdown(audit: dict[str, Any]) -> str:
     """A joint table, then one row per episode that pressed any bound."""
     tolerance = audit["limits"]["recording_tolerance_deg"]
+    overrides = audit["limits"].get("recording_tolerance_by_joint_deg") or {}
+    tolerance_text = f"{tolerance:g} deg recording tolerance" + (
+        " (" + ", ".join(f"{name} {value:g} deg" for name, value in sorted(overrides.items()))
+        + ")" if overrides else "")
     lines = [
         "# Dataset limits audit",
         "",
@@ -187,7 +193,7 @@ def render_markdown(audit: dict[str, Any]) -> str:
         f"A frame presses a bound when a commanded or observed joint is within "
         f"{audit['press_deg']:g} deg of it;",
         "it is outside when past the exact bound; it is beyond tolerance when past the",
-        f"bound by more than the {tolerance:g} deg recording tolerance. The policy client "
+        f"bound by more than the {tolerance_text}. The policy client "
         "clamps every",
         "command to the exact bound and holds on an observed state outside it.",
         "",

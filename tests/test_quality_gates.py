@@ -903,10 +903,10 @@ def test_recording_tolerance_is_shared_by_bounds_helper_and_absent_from_exact_li
     """Recording bounds widen only the six joints; the exact fields stay untouched."""
     limits = load_limits(LIMITS_PATH)
     bounds = limits.recording_bounds("50mm")
-    tolerance = math.radians(1.0)
-    for (lower, upper), (exact_lower, exact_upper) in zip(
-        bounds[:6], limits.joint_limits_rad, strict=True,
+    for (lower, upper), (exact_lower, exact_upper), name in zip(
+        bounds[:6], limits.joint_limits_rad, limits.joint_names, strict=True,
     ):
+        tolerance = math.radians(3.0 if name == "Joint2" else 1.0)
         assert lower == pytest.approx(exact_lower - tolerance)
         assert upper == pytest.approx(exact_upper + tolerance)
     assert bounds[6] == limits.gripper_limits_m["50mm"]
@@ -918,6 +918,7 @@ def test_recording_tolerance_loading_rules(tmp_path: Path) -> None:
     """A missing tolerance is zero; negative, non-finite or non-numeric values are refused."""
     payload = json.loads(LIMITS_PATH.read_text(encoding="utf-8"))
     del payload["recording_tolerance_deg"]
+    del payload["recording_tolerance_deg_by_joint"]
     path = tmp_path / "limits.json"
     path.write_text(json.dumps(payload), encoding="utf-8")
     loaded = load_limits(path)
@@ -934,3 +935,60 @@ def test_recording_tolerance_loading_rules(tmp_path: Path) -> None:
         replace(loaded, recording_tolerance_deg=float("nan"))
     with pytest.raises(ValueError):
         replace(loaded, recording_tolerance_deg=-0.5)
+
+
+def _episode_with_joints(joint2_deg: float, joint3_deg: float = 0.0) -> EpisodeQualityRecord:
+    """Place every frame's state and action at one Joint2 and Joint3 angle."""
+    episode = _baseline_episode()
+    vector = (0.1, math.radians(joint2_deg), math.radians(joint3_deg), 0.4, 0.5, 0.6, 0.01)
+    return replace(episode, frames=tuple(
+        replace(frame, state=vector, action=vector) for frame in episode.frames
+    ))
+
+
+def test_committed_joint2_override_covers_the_rest_pose_without_widening_commands() -> None:
+    """Joint2 gets 3 deg for recorded state only; every other joint keeps the 1 deg default."""
+    limits = load_limits(LIMITS_PATH)
+    assert limits.recording_tolerance_by_joint_deg == {"Joint2": 3.0}
+    assert limits.joint_limits_rad[1][1] == math.radians(100)
+    assert [limits.joint_recording_tolerance_deg(name) for name in limits.joint_names] == [
+        1.0, 3.0, 1.0, 1.0, 1.0, 1.0]
+    assert limits.recording_bounds("50mm")[1][1] == pytest.approx(math.radians(103))
+    assert limits.recording_bounds("50mm")[2][0] == pytest.approx(math.radians(-36))
+
+
+@pytest.mark.parametrize(
+    ("joint2_deg", "joint3_deg", "expected_ok"),
+    [
+        (102.7, 0.0, True),     # highest rest reading of the 9 Dec session
+        (103.5, 0.0, False),    # beyond the Joint2 override
+        (102.7, -36.5, False),  # Joint3 still gets only the 1 deg default
+    ],
+)
+def test_recording_gate_uses_the_per_joint_override(
+    joint2_deg: float, joint3_deg: float, expected_ok: bool,
+) -> None:
+    """state_action_limits applies each joint's own tolerance."""
+    report = evaluate_episode(
+        _episode_with_joints(joint2_deg, joint3_deg), load_limits(LIMITS_PATH), GateConfig(20, 30),
+    )
+    assert report.gates["state_action_limits"] is expected_ok
+
+
+def test_per_joint_tolerance_loading_rules(tmp_path: Path) -> None:
+    """A missing map means no overrides; unknown joints and bad values are refused."""
+    payload = json.loads(LIMITS_PATH.read_text(encoding="utf-8"))
+    path = tmp_path / "limits.json"
+    del payload["recording_tolerance_deg_by_joint"]
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    loaded = load_limits(path)
+    assert loaded.recording_tolerance_by_joint_deg == {}
+    assert loaded.joint_recording_tolerance_deg("Joint2") == 1.0
+    for bad in ({"Joint9": 2.0}, {"Joint2": -1.0}, {"Joint2": "3"}, {"Joint2": True},
+                {"Joint2": float("inf")}, ["Joint2", 3.0]):
+        path.write_text(json.dumps({**payload, "recording_tolerance_deg_by_joint": bad}),
+                        encoding="utf-8")
+        with pytest.raises(ValueError):
+            load_limits(path)
+    with pytest.raises(ValueError):
+        replace(loaded, recording_tolerance_by_joint_deg={"Joint2": float("nan")})

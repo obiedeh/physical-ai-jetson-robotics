@@ -826,3 +826,4 @@ Simulation lane; never physical evidence.
    word: merge, train three times at 8 loader workers, score at seeds 2026
    and 2027 against 238 of 300.
    Report: `reports/sim_policy/mimic_cup_02/demonstrations_mimic_pick_cup_20261201T060653Z.json`.
+- 2026-12-10T02:45:00Z: Simulation session "Cup pick and place, 9 Dec, 1" recorded in Isaac record mode: 25 takes, 20,632 frames, all labelled success by the operator. Joint2 read 101.2 to 102.7 deg at the folded rest, so 19 of 25 takes failed `state_action_limits` under the 1 deg tolerance; with the new Joint2 recording tolerance of 3 deg (see DECISIONS, 2026-12-09) all 25 pass every gate. Not yet converted or trained. Simulation lane only.

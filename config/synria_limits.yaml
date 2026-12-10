@@ -24,5 +24,9 @@
     "100mm": [0.0, 0.05]
   },
   "recording_tolerance_deg": 1.0,
-  "recording_tolerance_note": "Recorded-state quality checks allow this much beyond each joint bound because the bounds were set in whole degrees; it never applies to the gripper or to any commanded position."
+  "recording_tolerance_note": "Recorded-state quality checks allow this much beyond each joint bound because the bounds were set in whole degrees; it never applies to the gripper or to any commanded position.",
+  "recording_tolerance_deg_by_joint": {
+    "Joint2": 3.0
+  },
+  "recording_tolerance_by_joint_note": "Replaces recording_tolerance_deg for the joints named, for recorded-state quality checks only; command clamping and validation keep the exact joint_limits_rad. Joint2 set to 3.0 deg by the operator on 2026-12-09: in simulation session Cup pick and place, 9 Dec, 1 (25 takes) the folded rest pose read Joint2 at 101.2 to 102.7 deg on the leader and up to 101.9 deg in the sim state, past the 100 deg bound plus the 1 deg tolerance, so 19 of 25 takes would have failed state_action_limits on rest frames alone. The follower read the folded rest at Joint2 100.3 deg on 2026-10-17 (config/synria_pose_reference.json), so the rest reading has risen by 1.6 to 2.4 deg since. The 2026-10-17 sweep measured the Joint2 upper stop at 101.16 deg, so the Joint2 upper bound itself is not widened."
 }

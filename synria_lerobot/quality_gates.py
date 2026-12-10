@@ -178,7 +178,9 @@ class PhysicalLimits:
     are the only bounds the command path may use. ``recording_tolerance_deg`` widens
     the six joint bounds for recorded-state quality checks only, because the
     boundaries were set in whole degrees and a resting joint can read a fraction of
-    a degree beyond them. It never applies to the gripper or to a commanded position.
+    a degree beyond them. ``recording_tolerance_by_joint_deg`` replaces that tolerance
+    for the joints it names, for a joint whose rest pose reads further past its bound.
+    Neither ever applies to the gripper or to a commanded position.
     """
     verified_by: str
     verified_on: str
@@ -186,13 +188,21 @@ class PhysicalLimits:
     joint_limits_rad: tuple[tuple[float, float], ...]
     gripper_limits_m: dict[str, tuple[float, float]]
     recording_tolerance_deg: float = 0.0
+    recording_tolerance_by_joint_deg: dict[str, float] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         """Reject a tolerance that is not a finite, non-negative number of degrees."""
-        tolerance = self.recording_tolerance_deg
-        if (isinstance(tolerance, bool) or not isinstance(tolerance, (int, float))
-                or not math.isfinite(tolerance) or tolerance < 0):
+        if not _is_tolerance(self.recording_tolerance_deg):
             raise ValueError("recording_tolerance_deg must be a finite, non-negative number")
+        overrides = self.recording_tolerance_by_joint_deg
+        if not isinstance(overrides, dict):
+            raise ValueError("recording_tolerance_by_joint_deg must map joint names to degrees")
+        for name, tolerance in overrides.items():
+            if name not in self.joint_names:
+                raise ValueError(f"recording_tolerance_by_joint_deg names unknown joint {name!r}")
+            if not _is_tolerance(tolerance):
+                raise ValueError(f"recording tolerance for {name} must be a finite, "
+                                 "non-negative number")
 
     @property
     def verified(self) -> bool:
@@ -201,8 +211,18 @@ class PhysicalLimits:
 
     @property
     def recording_tolerance_rad(self) -> float:
-        """Express the recording-only joint tolerance in radians."""
+        """Express the default recording-only joint tolerance in radians."""
         return math.radians(self.recording_tolerance_deg)
+
+    def joint_recording_tolerance_deg(self, name: str) -> float:
+        """Return one joint's recording-only tolerance: its override, else the default."""
+        return float(self.recording_tolerance_by_joint_deg.get(name, self.recording_tolerance_deg))
+
+    @property
+    def joint_recording_tolerances_rad(self) -> tuple[float, ...]:
+        """Return the six joints' recording-only tolerances in radians, in joint order."""
+        return tuple(math.radians(self.joint_recording_tolerance_deg(name))
+                     for name in self.joint_names)
 
     def recording_bounds(self, gripper_type: str) -> tuple[tuple[float, float], ...]:
         """Return the seven recorded-state bounds: joints widened by the tolerance, gripper exact.
@@ -211,11 +231,17 @@ class PhysicalLimits:
         and ``gripper_limits_m`` directly; this method exists only for quality checks
         on recorded or observed state.
         """
-        tolerance = self.recording_tolerance_rad
         return (
-            *((lower - tolerance, upper + tolerance) for lower, upper in self.joint_limits_rad),
+            *((lower - tolerance, upper + tolerance) for (lower, upper), tolerance in zip(
+                self.joint_limits_rad, self.joint_recording_tolerances_rad, strict=True)),
             self.gripper_limits_m[gripper_type],
         )
+
+
+def _is_tolerance(value: Any) -> bool:
+    """A tolerance is a finite, non-negative number of degrees, never a boolean."""
+    return (not isinstance(value, bool) and isinstance(value, (int, float))
+            and math.isfinite(value) and value >= 0)
 
 
 # Isaac publishes the state and both cameras at twice the recording rate and stalls for
@@ -304,6 +330,12 @@ def load_limits(path: Path) -> PhysicalLimits:
     tolerance = payload.get("recording_tolerance_deg", 0.0)
     if isinstance(tolerance, bool) or not isinstance(tolerance, (int, float)):
         raise ValueError("recording_tolerance_deg must be a number of degrees")
+    overrides = payload.get("recording_tolerance_deg_by_joint", {})
+    if not isinstance(overrides, dict):
+        raise ValueError("recording_tolerance_deg_by_joint must map joint names to degrees")
+    for value in overrides.values():
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError("recording_tolerance_deg_by_joint values must be numbers of degrees")
     return PhysicalLimits(
         verified_by=payload.get("verified_by", ""),
         verified_on=payload.get("verified_on", ""),
@@ -316,6 +348,8 @@ def load_limits(path: Path) -> PhysicalLimits:
             for name, bounds in payload["gripper_limits_m"].items()
         },
         recording_tolerance_deg=float(tolerance),
+        recording_tolerance_by_joint_deg={str(name): float(value)
+                                          for name, value in overrides.items()},
     )
 
 
@@ -551,9 +585,9 @@ def within_recording_limits(
 ) -> bool:
     """Check seven recorded or observed values against the recording bounds.
 
-    This is the one shared place the recording tolerance is applied: six joints are
-    allowed ``recording_tolerance_deg`` beyond the operator bounds, the gripper is
-    not. Command clamping and validation must not call this helper.
+    This is the one shared place the recording tolerance is applied: each of the six
+    joints is allowed its recording tolerance (the joint's override, else
+    ``recording_tolerance_deg``) beyond the operator bounds, the gripper is not. Command clamping and validation must not call this helper.
     """
     if len(values) < 7 or gripper_type not in limits.gripper_limits_m:
         return False
@@ -911,6 +945,7 @@ def write_session_artifacts(
         **{name: provenance[name] for name in TASK_METADATA_KEYS},
         "limits_status": "verified" if limits.verified else UNVERIFIED_LIMITS_LINE,
         "limits_recording_tolerance_deg": limits.recording_tolerance_deg,
+        "limits_recording_tolerance_by_joint_deg": dict(limits.recording_tolerance_by_joint_deg),
         "object_success_limitation": OBJECT_SUCCESS_LIMITATION,
     }
     (session_dir / "session_summary.json").write_text(

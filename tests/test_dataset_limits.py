@@ -106,3 +106,17 @@ def test_refuses_bad_inputs(tmp_path: Path) -> None:
                              "observation.state": [[0.0] * 7], "action": [[0.0] * 3]}), path)
     with pytest.raises(ValueError, match="seven values"):
         audit_dataset(tmp_path, LIMITS, "50mm")
+
+
+def test_beyond_tolerance_uses_the_per_joint_override(tmp_path: Path) -> None:
+    """A Joint2 override widens only Joint2's beyond-tolerance count, and the table says so."""
+    from dataclasses import replace
+
+    limits = replace(LIMITS, recording_tolerance_by_joint_deg={"Joint2": 3.0})
+    write_dataset(tmp_path, {0: [frame(1.0 + math.radians(2.5), 1.0 + math.radians(2.5))],
+                             1: [frame(1.0 + math.radians(3.5), 0.0)]})
+    audit = audit_dataset(tmp_path, limits, "50mm")
+    assert audit["joints"]["Joint2"]["frames_outside"] == 2
+    assert audit["frames_beyond_tolerance"] == 1
+    assert audit["limits"]["recording_tolerance_by_joint_deg"] == {"Joint2": 3.0}
+    assert "(Joint2 3 deg)" in render_markdown(audit)
