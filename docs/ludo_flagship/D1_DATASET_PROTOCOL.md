@@ -97,18 +97,33 @@ rules above stay as pre-registered for the physical D1 skills.
   has a 3 degree recording tolerance (103 deg, recorded state only; commands stay
   at 100 deg), which covers the fold as read on 9 Dec (101.2 to 102.7 deg), so
   takes that start or end at rest pass the limits gate.
-- Show recoveries in about one take in four or five, no more; every other take
-  is clean, with one grasp and one place. Two kinds count: a grasp recovery
-  (start the grasp slightly off, back off and re-grasp) and, for
-  `cup_pick_and_place`, a place recovery (set the cup down clearly off the
-  yellow mark, then pick it up again and place it inside). The common
-  closed-loop failure was a miss of a few centimetres with no idea what to do
-  next. In the 9 Dec place session 15 of 25 takes held a recovery, and the
-  policy trained on them re-grasped without a visible reason and seldom made a
-  sure first grasp (`reports/sim_policy/cup_place_9dec1/`).
-- Make the miss obvious to the front camera before correcting it: the model can
-  only learn to correct what it sees, and a near miss looks like a success. Go
-  straight from the miss to the correction with no pause.
+- Record clean takes and recoveries in separate sessions, never mixed in one
+  session. A clean session holds only takes with one grasp, one carry and one
+  place; a take that goes wrong is thrown away and recorded again, not
+  corrected on camera. Name the sessions so the kind shows, for example
+  `cup-place-clean-11-dec` and `cup-place-recovery-11-dec`.
+- A recovery clip starts already in the error state and records only the fix.
+  Set the mistake up before pressing record, then correct it and finish the way
+  a clean take finishes. Never record the mistake being made: in the 9 Dec place
+  session 15 of 25 takes made a deliberate miss from a normal start and then
+  fixed it, and the policies trained on them carried and lifted the cup but
+  placed it in 0 to 1 of 50 trials, against 16 of 50 for the kept place policy;
+  from a normal start they had learned to miss
+  (`reports/sim_policy/cup_place_9dec1/`).
+- Error states for `cup_pick_and_place` recovery clips, each varied in side,
+  distance and cup angle: the cup set down a few centimetres off the yellow
+  mark; the cup dropped partway between its start and the mark; the gripper
+  closed beside the cup instead of on it; the cup held badly, near the rim or
+  tilted; the cup on the mark with the gripper still touching it. Start the arm
+  where the mistake leaves it: near the cup for grasp mistakes, at rest for a
+  cup off the mark. Leave out a knocked-over cup unless it can be set upright
+  cleanly by teleoperation most times; a messy righting teaches messy motion.
+- Make the error state obvious to the front camera: the model can only learn to
+  correct what it sees, and a near miss looks like a success. Go straight into
+  the correction with no pause. Recovery clips are short, often 10 to 30 s.
+- Train the first policy on clean sessions only. Add recovery sessions only
+  after a clean-only policy places the cup in the scene, at about one recovery
+  clip to four or five clean takes, and score whether they help.
 - Approach from whatever direction suits the cup, low and pitched or from
   above, in one continuous motion with no pauses: a pause is an ambiguous state
   that the model imitates as a stall. Keep the gripper fully open until the cup
