@@ -1,0 +1,73 @@
+{
+  "schema": "scan-to-twin-isaac-check-v1",
+  "board": "rtx-5090-workstation",
+  "gpu": "NVIDIA GeForce RTX 5090, 580.196.07",
+  "started_at_utc": "2026-12-09T00:22:16+00:00",
+  "isaac_sim": "110.4.0+feature.386251.187cf21b.gl",
+  "twin_usda_sha256": "333545fb5d00198a488eb09c7968f6cacd0d0e21dd5b696e9c0d737d4a42b8fb",
+  "stage_open_s": 0.255,
+  "stage_checks": {
+    "metersPerUnit_is_1": true,
+    "upAxis_is_Z": true,
+    "surface_has_collider": true,
+    "collider_is_triangle_mesh": true,
+    "capture_camera_present": true
+  },
+  "depth_closure": {
+    "what_it_tests": "pipeline closure (intrinsics, units, axes, pose, mesh); not real-world accuracy",
+    "real_valid_pixels": 263862,
+    "sim_covers_real_fraction": 0.9001,
+    "sim_hits_outside_real_mask": 12177,
+    "median_abs_err_mm": 6.55,
+    "mean_err_mm": -3.6,
+    "p95_abs_err_mm": 21.59,
+    "p99_abs_err_mm": 82.4,
+    "within_5mm_fraction": 0.4038,
+    "sensor_noise_std_mm_p50": 1.19
+  },
+  "physics_drop": {
+    "cube_size_m": 0.05,
+    "desk_top_height_from_scan_m": 0.778,
+    "cubes": [
+      {
+        "surface": "desk_top",
+        "drop_xy": [
+          0.6226,
+          -0.3502
+        ],
+        "surface_z": 0.7882,
+        "rest_z": 0.815,
+        "rest_minus_expected_mm": 1.86,
+        "xy_drift_mm": 3.6,
+        "fell_through": false
+      },
+      {
+        "surface": "desk_top",
+        "drop_xy": [
+          0.6162,
+          -0.207
+        ],
+        "surface_z": 0.7859,
+        "rest_z": 0.8134,
+        "rest_minus_expected_mm": 2.5,
+        "xy_drift_mm": 1.9,
+        "fell_through": false
+      },
+      {
+        "surface": "desk_top",
+        "drop_xy": [
+          0.133,
+          -0.2364
+        ],
+        "surface_z": 0.7855,
+        "rest_z": -66.7611,
+        "rest_minus_expected_mm": -67571.63,
+        "xy_drift_mm": 1073.6,
+        "fell_through": true
+      }
+    ],
+    "max_abs_rest_err_mm": 67571.63,
+    "any_fell_through": true
+  },
+  "finished_at_utc": "2026-12-09T00:22:19+00:00"
+}

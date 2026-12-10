@@ -1,0 +1,41 @@
+{
+ "schema": "scan-to-twin-box-measure-v1",
+ "twin": "2026-12-08_static_e",
+ "camera_height_m": 0.3595,
+ "camera_pitch_down_deg": 14.22,
+ "up_hint": "image-up",
+ "wall_distance_m": 1.0363,
+ "boxes": [
+  {
+   "image_cols": [
+    27,
+    178
+   ],
+   "pixels": 13331,
+   "top_height_m": 0.1658,
+   "front_face_width_m": 0.0465,
+   "nearest_face_m": 0.6301
+  },
+  {
+   "image_cols": [
+    240,
+    410
+   ],
+   "pixels": 20122,
+   "top_height_m": 0.1629,
+   "front_face_width_m": 0.1679,
+   "nearest_face_m": 0.4518
+  },
+  {
+   "image_cols": [
+    481,
+    629
+   ],
+   "pixels": 12480,
+   "top_height_m": 0.1628,
+   "front_face_width_m": 0.0449,
+   "nearest_face_m": 0.6348
+  }
+ ],
+ "notes": "front-face width is meaningful only for a box squarely facing the camera"
+}

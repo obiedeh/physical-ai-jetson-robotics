@@ -1,0 +1,134 @@
+{
+  "schema": "ifc-reference-v1",
+  "source": {
+    "file": "Building-Hvac.ifc",
+    "sha256": "2c17ecad2b0fbd3335420ee42ba48963b5a395294e86bcdcfc786ee559f9a344",
+    "schema": "IFC4",
+    "licence": "CC BY 4.0, buildingSMART International (Sample-Test-Files)"
+  },
+  "kernel": "ifcopenshell 0.9.0.post1",
+  "length_unit_to_metre": 0.001,
+  "elements": [
+    {
+      "index": 0,
+      "global_id": "2F44QMqSH3TOkM$SZoqCBe",
+      "ifc_class": "IfcBuildingElementProxy",
+      "name": "origin",
+      "bbox_min_m": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bbox_max_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "area_m2": 6.0,
+      "volume_m3": 1.0,
+      "watertight": true,
+      "triangles": 12
+    },
+    {
+      "index": 1,
+      "global_id": "3Fit2Fad92zf2f6aWdJtF5",
+      "ifc_class": "IfcBuildingElementProxy",
+      "name": "geo-reference",
+      "bbox_min_m": [
+        -29.64253,
+        -14.98572,
+        -1.3
+      ],
+      "bbox_max_m": [
+        -28.01611,
+        -13.30217,
+        -1.2
+      ],
+      "area_m2": 0.88848,
+      "volume_m3": 0.005702,
+      "watertight": true,
+      "triangles": 824
+    },
+    {
+      "index": 2,
+      "global_id": "38WbwIGD90nB_3T2BTU5Ed",
+      "ifc_class": "IfcDuctSegment",
+      "name": "building element",
+      "bbox_min_m": [
+        7.8,
+        7.85,
+        0.9
+      ],
+      "bbox_max_m": [
+        8.0,
+        8.05,
+        4.7
+      ],
+      "area_m2": 4.49622,
+      "volume_m3": 0.021661,
+      "watertight": true,
+      "triangles": 96
+    },
+    {
+      "index": 3,
+      "global_id": "23uPJWDfXEcwHH3kdFgV9c",
+      "ifc_class": "IfcAirTerminal",
+      "name": "chimney cover",
+      "bbox_min_m": [
+        7.7,
+        7.6,
+        4.7
+      ],
+      "bbox_max_m": [
+        8.4,
+        8.3,
+        4.85
+      ],
+      "area_m2": 1.0976,
+      "volume_m3": null,
+      "watertight": false,
+      "triangles": 59
+    },
+    {
+      "index": 4,
+      "global_id": "34Y6EIt3nDCAS1k$kPGOKm",
+      "ifc_class": "IfcAirTerminal",
+      "name": "house fireplace cap",
+      "bbox_min_m": [
+        7.75,
+        7.66396,
+        0.7
+      ],
+      "bbox_max_m": [
+        8.05,
+        8.23604,
+        0.9
+      ],
+      "area_m2": 0.54871,
+      "volume_m3": null,
+      "watertight": false,
+      "triangles": 70
+    }
+  ],
+  "skipped_products": [
+    {
+      "global_id": "3Fbgsvr8nAYfGs9y5keub0",
+      "ifc_class": "IfcChimney",
+      "name": "house - chimney",
+      "reason": "no representation in the source file"
+    }
+  ],
+  "solid_elements": 5,
+  "bbox_all_solids_m": {
+    "min": [
+      -29.64253,
+      -14.98572,
+      -1.3
+    ],
+    "max": [
+      8.4,
+      8.3,
+      4.85
+    ]
+  }
+}
