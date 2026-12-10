@@ -587,7 +587,8 @@ def within_recording_limits(
 
     This is the one shared place the recording tolerance is applied: each of the six
     joints is allowed its recording tolerance (the joint's override, else
-    ``recording_tolerance_deg``) beyond the operator bounds, the gripper is not. Command clamping and validation must not call this helper.
+    ``recording_tolerance_deg``) beyond the operator bounds, the gripper is not.
+    Command clamping and validation must not call this helper.
     """
     if len(values) < 7 or gripper_type not in limits.gripper_limits_m:
         return False

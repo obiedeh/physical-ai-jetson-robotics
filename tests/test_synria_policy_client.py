@@ -190,8 +190,8 @@ def test_invalid_bounds_and_speed_are_rejected() -> None:
         PolicySafetyConfig((float("nan"),) * 6, 0.0025, 0.4, 0.1, 0.2)
     c = client(FakePolicy((0,) * 7))
     with pytest.raises(ValueError, match="ordering"):
-        PolicyClient(c.embodiment, c.transport, replace(c.limits, joint_names=("bad",),
-                                                            recording_tolerance_by_joint_deg={}), c.config)
+        bad_limits = replace(c.limits, joint_names=("bad",), recording_tolerance_by_joint_deg={})
+        PolicyClient(c.embodiment, c.transport, bad_limits, c.config)
 
 
 def test_end_to_end_latency_includes_command_offer() -> None:
