@@ -387,7 +387,9 @@ compares every commanded and observed value of a dataset with
 `config/synria_limits.yaml` and writes `LIMITS_AUDIT.md` and `limits_audit.json`:
 per joint and per episode, the frames within half a degree of a bound, the
 frames past the exact bound and the frames past the recording tolerance. The
-recording gate accepts a joint up to that tolerance beyond a whole-degree bound;
+recording gate accepts a joint up to that tolerance beyond a whole-degree bound
+(1 deg, or a joint's own value under `recording_tolerance_deg_by_joint`: 3 deg
+for Joint2 since 2026-12-09);
 the policy client does not, so it clamps every such command and, in the
 simulation lane, holds and pulls the arm back whenever the sagging sim joint
 reads past the bound. On the first dataset, 41 of 50 takes press a bound, 17 of

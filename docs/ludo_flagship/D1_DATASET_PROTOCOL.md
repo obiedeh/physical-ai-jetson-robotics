@@ -93,11 +93,22 @@ rules above stay as pre-registered for the physical D1 skills.
   2x and 3x across takes so the dataset covers the reachable band. Takes from one
   fixed spot stopped improving the held-out error after about 25; takes from
   varied spots were the only ones that produced closed-loop picks from new spots.
-- Start every take a little off the folded rest pose; at the fold Joint2 sits
-  within a degree of its recording bound.
-- In about one take in five, show a recovery: start the grasp slightly off, back
-  off and re-grasp. The common closed-loop failure was a miss of a few
-  centimetres with no idea what to do next.
+- Start every take a little off the folded rest pose. Since 2026-12-09 Joint2
+  has a 3 degree recording tolerance (103 deg, recorded state only; commands stay
+  at 100 deg), which covers the fold as read on 9 Dec (101.2 to 102.7 deg), so
+  takes that start or end at rest pass the limits gate.
+- Show recoveries in about one take in four or five, no more; every other take
+  is clean, with one grasp and one place. Two kinds count: a grasp recovery
+  (start the grasp slightly off, back off and re-grasp) and, for
+  `cup_pick_and_place`, a place recovery (set the cup down clearly off the
+  yellow mark, then pick it up again and place it inside). The common
+  closed-loop failure was a miss of a few centimetres with no idea what to do
+  next. In the 9 Dec place session 15 of 25 takes held a recovery, and the
+  policy trained on them re-grasped without a visible reason and seldom made a
+  sure first grasp (`reports/sim_policy/cup_place_9dec1/`).
+- Make the miss obvious to the front camera before correcting it: the model can
+  only learn to correct what it sees, and a near miss looks like a success. Go
+  straight from the miss to the correction with no pause.
 - Approach from whatever direction suits the cup, low and pitched or from
   above, in one continuous motion with no pauses: a pause is an ambiguous state
   that the model imitates as a stall. Keep the gripper fully open until the cup
