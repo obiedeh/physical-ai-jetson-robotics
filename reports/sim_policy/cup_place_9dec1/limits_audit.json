@@ -1,0 +1,2254 @@
+{
+  "dataset_root": "/mnt/backup/synria-sim-datasets/cup_place_9dec1_frozen_2026-12-09/dataset",
+  "episode_count": 25,
+  "episodes": {
+    "0": {
+      "beyond_tolerance": 0,
+      "frames": 631,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024949999526143074,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 9,
+          "outside": 0,
+          "pressing": 9,
+          "state_max": 0.00496516702696681,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.2853204309940338,
+          "action_min": -0.3436116874217987,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.28479498624801636,
+          "state_min": -0.34364745020866394,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.718058466911316,
+          "action_min": -0.5660389065742493,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.7117644548416138,
+          "state_min": -0.5751208066940308,
+          "upper": 0
+        },
+        "Joint3": {
+          "action_max": -0.032213594764471054,
+          "action_min": -0.6013204455375671,
+          "beyond_tolerance": 0,
+          "lower": 82,
+          "outside": 20,
+          "pressing": 82,
+          "state_max": -0.031568847596645355,
+          "state_min": -0.6219311356544495,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.0782330185174942,
+          "action_min": -0.05062136426568031,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.08532490581274033,
+          "state_min": -0.050296664237976074,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1719613075256348,
+          "action_min": -1.165825366973877,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.1724731922149658,
+          "state_min": -1.1657825708389282,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.003067961661145091,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.0188051275908947,
+          "state_min": -9.907410458254162e-06,
+          "upper": 0
+        }
+      },
+      "outside": 20,
+      "pressing": 91
+    },
+    "1": {
+      "beyond_tolerance": 0,
+      "frames": 789,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024949999526143074,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 4,
+          "outside": 0,
+          "pressing": 4,
+          "state_max": 0.0045222328044474125,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.12118448317050934,
+          "action_min": -0.26691266894340515,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.12149681895971298,
+          "state_min": -0.26512742042541504,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7380002737045288,
+          "action_min": -0.6028544306755066,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 11,
+          "state_max": 1.7327402830123901,
+          "state_min": -0.6124045252799988,
+          "upper": 11
+        },
+        "Joint3": {
+          "action_max": 0.23316508531570435,
+          "action_min": -0.5921165943145752,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.22665198147296906,
+          "state_min": -0.5917866826057434,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.16106797754764557,
+          "action_min": -0.11965049803256989,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.16052336990833282,
+          "state_min": -0.11915826797485352,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.162757396697998,
+          "action_min": -1.2501943111419678,
+          "beyond_tolerance": 0,
+          "lower": 14,
+          "outside": 0,
+          "pressing": 14,
+          "state_max": 1.1627944707870483,
+          "state_min": -1.2502013444900513,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.0475534051656723,
+          "action_min": -0.200951486825943,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.04755507782101631,
+          "state_min": -0.20072229206562042,
+          "upper": 0
+        }
+      },
+      "outside": 0,
+      "pressing": 29
+    },
+    "10": {
+      "beyond_tolerance": 0,
+      "frames": 1001,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 164,
+          "outside": 0,
+          "pressing": 164,
+          "state_max": 0.007254678290337324,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.44025248289108276,
+          "action_min": -0.38196122646331787,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.440102219581604,
+          "state_min": -0.38168156147003174,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7763497829437256,
+          "action_min": -0.9480001330375671,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 50,
+          "pressing": 50,
+          "state_max": 1.7704969644546509,
+          "state_min": -0.8501517176628113,
+          "upper": 50
+        },
+        "Joint3": {
+          "action_max": 0.2316311001777649,
+          "action_min": -0.6059224009513855,
+          "beyond_tolerance": 0,
+          "lower": 23,
+          "outside": 0,
+          "pressing": 23,
+          "state_max": 0.22609196603298187,
+          "state_min": -0.6073048710823059,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.15493206679821014,
+          "action_min": -0.07209710031747818,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.1459997296333313,
+          "state_min": -0.07498960196971893,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1719613075256348,
+          "action_min": -0.9587379693984985,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.1757904291152954,
+          "state_min": -0.9587554335594177,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.16106797754764557,
+          "action_min": 0.013805827125906944,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.1610686033964157,
+          "state_min": 0.013793147169053555,
+          "upper": 0
+        }
+      },
+      "outside": 50,
+      "pressing": 164
+    },
+    "11": {
+      "beyond_tolerance": 0,
+      "frames": 804,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 395,
+          "outside": 0,
+          "pressing": 395,
+          "state_max": 0.0056436019949615,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.33900976181030273,
+          "action_min": -0.22549517452716827,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.3383122980594635,
+          "state_min": -0.22357285022735596,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7748157978057861,
+          "action_min": -0.5905826091766357,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 65,
+          "pressing": 66,
+          "state_max": 1.769754409790039,
+          "state_min": -0.5950937271118164,
+          "upper": 66
+        },
+        "Joint3": {
+          "action_max": 0.5062136650085449,
+          "action_min": -0.6028544306755066,
+          "beyond_tolerance": 0,
+          "lower": 4,
+          "outside": 0,
+          "pressing": 4,
+          "state_max": 0.4964829981327057,
+          "state_min": -0.6027252674102783,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.04908738657832146,
+          "action_min": -0.08743690699338913,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.051669079810380936,
+          "state_min": -0.08691121637821198,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 0.7715923190116882,
+          "action_min": -0.9863496422767639,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.7715791463851929,
+          "state_min": -0.9863593578338623,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.42031073570251465,
+          "action_min": 0.15033011138439178,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.41873228549957275,
+          "state_min": 0.14243444800376892,
+          "upper": 0
+        }
+      },
+      "outside": 65,
+      "pressing": 395
+    },
+    "12": {
+      "beyond_tolerance": 0,
+      "frames": 937,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 458,
+          "outside": 0,
+          "pressing": 458,
+          "state_max": 0.006481404881924391,
+          "state_min": 1.426588340791568e-07,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.47093209624290466,
+          "action_min": -0.0951068103313446,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.47038546204566956,
+          "state_min": -0.09515519440174103,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7748157978057861,
+          "action_min": -0.7363107800483704,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 108,
+          "pressing": 109,
+          "state_max": 1.7680319547653198,
+          "state_min": -0.7446701526641846,
+          "upper": 109
+        },
+        "Joint3": {
+          "action_max": 0.3850291669368744,
+          "action_min": -0.598252534866333,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.383354127407074,
+          "state_min": -0.5965525507926941,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": -0.058291271328926086,
+          "action_min": -0.09050486981868744,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.04512256011366844,
+          "state_min": -0.09064652770757675,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1719613075256348,
+          "action_min": -0.9970875382423401,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.171930193901062,
+          "state_min": -0.9970956444740295,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.38196122646331787,
+          "action_min": 0.01073786523193121,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.3819607198238373,
+          "state_min": 0.010731921531260014,
+          "upper": 0
+        }
+      },
+      "outside": 108,
+      "pressing": 540
+    },
+    "13": {
+      "beyond_tolerance": 0,
+      "frames": 889,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 2.499999936844688e-05,
+          "beyond_tolerance": 0,
+          "lower": 34,
+          "outside": 0,
+          "pressing": 34,
+          "state_max": 0.015206928364932537,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.24390295147895813,
+          "action_min": -0.38656315207481384,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.24376443028450012,
+          "state_min": -0.38639822602272034,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.777883768081665,
+          "action_min": -0.6013204455375671,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 304,
+          "pressing": 304,
+          "state_max": 1.772676706314087,
+          "state_min": -0.6067625284194946,
+          "upper": 304
+        },
+        "Joint3": {
+          "action_max": 0.928058385848999,
+          "action_min": -0.6089903712272644,
+          "beyond_tolerance": 0,
+          "lower": 8,
+          "outside": 0,
+          "pressing": 8,
+          "state_max": 0.922884464263916,
+          "state_min": -0.6038749814033508,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": -0.05675728991627693,
+          "action_min": -0.06442718952894211,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.05147448927164078,
+          "state_min": -0.06457517296075821,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 0.9618059396743774,
+          "action_min": -0.9894176125526428,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.9617493748664856,
+          "state_min": -0.9894248247146606,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.016873788088560104,
+          "action_min": 0.012271846644580364,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.02221093699336052,
+          "state_min": 0.012275592423975468,
+          "upper": 0
+        }
+      },
+      "outside": 304,
+      "pressing": 340
+    },
+    "14": {
+      "beyond_tolerance": 0,
+      "frames": 612,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.015173155814409256,
+          "state_min": 8.351784344995394e-05,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.13345633447170258,
+          "action_min": -0.3298058807849884,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.13328948616981506,
+          "state_min": -0.3302529454231262,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7748157978057861,
+          "action_min": -0.5307573676109314,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 134,
+          "pressing": 135,
+          "state_max": 1.7678980827331543,
+          "state_min": -0.5328159332275391,
+          "upper": 135
+        },
+        "Joint3": {
+          "action_max": 0.8314175605773926,
+          "action_min": -0.6028544306755066,
+          "beyond_tolerance": 0,
+          "lower": 2,
+          "outside": 0,
+          "pressing": 2,
+          "state_max": 0.8214866518974304,
+          "state_min": -0.6004359126091003,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": -0.058291271328926086,
+          "action_min": -0.06596117466688156,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.02890390157699585,
+          "state_min": -0.08117177337408066,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 0.2178252786397934,
+          "action_min": -1.1842331886291504,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.21798966825008392,
+          "state_min": -1.1839110851287842,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.015339807607233524,
+          "action_min": 0.012271846644580364,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.013984966091811657,
+          "state_min": 0.009456973522901535,
+          "upper": 0
+        }
+      },
+      "outside": 134,
+      "pressing": 135
+    },
+    "15": {
+      "beyond_tolerance": 0,
+      "frames": 500,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024949999526143074,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 104,
+          "outside": 0,
+          "pressing": 104,
+          "state_max": 0.014911448583006859,
+          "state_min": 8.493935456499457e-05,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.02147573046386242,
+          "action_min": -0.45099034905433655,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.02142992615699768,
+          "state_min": -0.45091140270233154,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7824857234954834,
+          "action_min": -0.6320000886917114,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 101,
+          "pressing": 102,
+          "state_max": 1.7712539434432983,
+          "state_min": -0.6399507522583008,
+          "upper": 102
+        },
+        "Joint3": {
+          "action_max": 1.0507768392562866,
+          "action_min": -0.6028544306755066,
+          "beyond_tolerance": 0,
+          "lower": 14,
+          "outside": 0,
+          "pressing": 14,
+          "state_max": 1.0477639436721802,
+          "state_min": -0.6069431900978088,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.04448544234037399,
+          "action_min": -0.06289321184158325,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.04464329406619072,
+          "state_min": -0.0729324072599411,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": -0.19634954631328583,
+          "action_min": -1.2271846532821655,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.19639676809310913,
+          "state_min": -1.2268069982528687,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.016873788088560104,
+          "action_min": 0.00920388475060463,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.016414443030953407,
+          "state_min": 0.009211402386426926,
+          "upper": 0
+        }
+      },
+      "outside": 101,
+      "pressing": 149
+    },
+    "16": {
+      "beyond_tolerance": 0,
+      "frames": 499,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 302,
+          "outside": 0,
+          "pressing": 302,
+          "state_max": 0.012792943976819515,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.029145635664463043,
+          "action_min": -0.424912691116333,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.029435105621814728,
+          "state_min": -0.4236842393875122,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7824857234954834,
+          "action_min": -0.6703495979309082,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 79,
+          "pressing": 79,
+          "state_max": 1.7737244367599487,
+          "state_min": -0.6783754825592041,
+          "upper": 79
+        },
+        "Joint3": {
+          "action_max": 1.1581554412841797,
+          "action_min": -0.5890486240386963,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.1565210819244385,
+          "state_min": -0.5886443257331848,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.0920388475060463,
+          "action_min": -0.08897088468074799,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.09058872610330582,
+          "state_min": -0.08853556215763092,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": -0.6473398804664612,
+          "action_min": -1.2425243854522705,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.6473934650421143,
+          "state_min": -1.2425416707992554,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.016873788088560104,
+          "action_min": 0.00920388475060463,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.01646287366747856,
+          "state_min": 0.009205625392496586,
+          "upper": 0
+        }
+      },
+      "outside": 79,
+      "pressing": 302
+    },
+    "17": {
+      "beyond_tolerance": 0,
+      "frames": 440,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 222,
+          "outside": 0,
+          "pressing": 222,
+          "state_max": 0.005133655853569508,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.4862719178199768,
+          "action_min": 0.0015339808305725455,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.48433157801628113,
+          "state_min": 0.0015100755263119936,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7916895151138306,
+          "action_min": -0.42337870597839355,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 75,
+          "pressing": 76,
+          "state_max": 1.7727816104888916,
+          "state_min": -0.4278257489204407,
+          "upper": 76
+        },
+        "Joint3": {
+          "action_max": 0.7286408543586731,
+          "action_min": -0.5921165943145752,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.7247101664543152,
+          "state_min": -0.5917341709136963,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.06596117466688156,
+          "action_min": -0.01073786523193121,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.06543715298175812,
+          "state_min": -0.011226212605834007,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": -0.43104860186576843,
+          "action_min": -1.2394565343856812,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.43070968985557556,
+          "state_min": -1.2392603158950806,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.015339807607233524,
+          "action_min": 0.00920388475060463,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.016415078192949295,
+          "state_min": 0.009205627255141735,
+          "upper": 0
+        }
+      },
+      "outside": 75,
+      "pressing": 276
+    },
+    "18": {
+      "beyond_tolerance": 0,
+      "frames": 361,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 5,
+          "outside": 0,
+          "pressing": 5,
+          "state_max": 0.007507448550313711,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.14726215600967407,
+          "action_min": -0.38656315207481384,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.14720241725444794,
+          "state_min": -0.39132383465766907,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7717478275299072,
+          "action_min": -0.8360195159912109,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 91,
+          "pressing": 92,
+          "state_max": 1.7665833234786987,
+          "state_min": -0.7870618104934692,
+          "upper": 92
+        },
+        "Joint3": {
+          "action_max": 0.29145634174346924,
+          "action_min": -0.604388415813446,
+          "beyond_tolerance": 0,
+          "lower": 1,
+          "outside": 0,
+          "pressing": 1,
+          "state_max": 0.29469379782676697,
+          "state_min": -0.6008278131484985,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": -0.004601942375302315,
+          "action_min": -0.01073786523193121,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.0015670417342334986,
+          "state_min": -0.01233011856675148,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1750292778015137,
+          "action_min": -1.0339030027389526,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 10,
+          "state_max": 1.181814432144165,
+          "state_min": -1.033907175064087,
+          "upper": 10
+        },
+        "Joint6": {
+          "action_max": 0.016873788088560104,
+          "action_min": 0.007669903803616762,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.017285402864217758,
+          "state_min": -0.04116199538111687,
+          "upper": 0
+        }
+      },
+      "outside": 91,
+      "pressing": 106
+    },
+    "19": {
+      "beyond_tolerance": 0,
+      "frames": 870,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 272,
+          "outside": 0,
+          "pressing": 272,
+          "state_max": 0.005613941699266434,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.25617480278015137,
+          "action_min": -0.38196122646331787,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.25268498063087463,
+          "state_min": -0.3801203668117523,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7794177532196045,
+          "action_min": -0.607456386089325,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 199,
+          "pressing": 199,
+          "state_max": 1.7726240158081055,
+          "state_min": -0.6145210862159729,
+          "upper": 199
+        },
+        "Joint3": {
+          "action_max": 0.598252534866333,
+          "action_min": -0.5997864603996277,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.5986341238021851,
+          "state_min": -0.5978306531906128,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.10584467649459839,
+          "action_min": 0.0951068103313446,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.10728137195110321,
+          "state_min": 0.09495708346366882,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.162757396697998,
+          "action_min": -1.1520196199417114,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.1640962362289429,
+          "state_min": -1.1496220827102661,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.01840776950120926,
+          "action_min": 0.00920388475060463,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.029323702678084373,
+          "state_min": 0.008828284218907356,
+          "upper": 0
+        }
+      },
+      "outside": 199,
+      "pressing": 328
+    },
+    "2": {
+      "beyond_tolerance": 0,
+      "frames": 658,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.007717318367213011,
+          "state_min": 4.284880560589954e-05,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.07516505569219589,
+          "action_min": -0.8989127278327942,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.07456730306148529,
+          "state_min": -0.8978802561759949,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7732818126678467,
+          "action_min": -0.5230874419212341,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 50,
+          "pressing": 58,
+          "state_max": 1.7678897380828857,
+          "state_min": -0.5327761173248291,
+          "upper": 58
+        },
+        "Joint3": {
+          "action_max": 0.05675728991627693,
+          "action_min": -0.6028544306755066,
+          "beyond_tolerance": 0,
+          "lower": 7,
+          "outside": 0,
+          "pressing": 7,
+          "state_max": 0.04532447084784508,
+          "state_min": -0.602901041507721,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.023009711876511574,
+          "action_min": -0.0015339808305725455,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.026807641610503197,
+          "state_min": -0.005252830684185028,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1152039766311646,
+          "action_min": -0.9986214637756348,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.11519193649292,
+          "state_min": -0.9986253380775452,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.20555342733860016,
+          "action_min": -0.12425244599580765,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.2055097222328186,
+          "state_min": -0.12425131350755692,
+          "upper": 0
+        }
+      },
+      "outside": 50,
+      "pressing": 61
+    },
+    "20": {
+      "beyond_tolerance": 0,
+      "frames": 891,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 11,
+          "outside": 0,
+          "pressing": 11,
+          "state_max": 0.006194835063070059,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.29452431201934814,
+          "action_min": -0.35588353872299194,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.2936032712459564,
+          "state_min": -0.36050429940223694,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.777883768081665,
+          "action_min": -0.7347767949104309,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 191,
+          "pressing": 191,
+          "state_max": 1.773101568222046,
+          "state_min": -0.7377710938453674,
+          "upper": 191
+        },
+        "Joint3": {
+          "action_max": 0.4218447208404541,
+          "action_min": -0.6028544306755066,
+          "beyond_tolerance": 0,
+          "lower": 9,
+          "outside": 0,
+          "pressing": 9,
+          "state_max": 0.42245832085609436,
+          "state_min": -0.6072313189506531,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.10737865418195724,
+          "action_min": -0.05062136426568031,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.13345246016979218,
+          "state_min": -0.05030705779790878,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1857671737670898,
+          "action_min": -1.165825366973877,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 3,
+          "pressing": 105,
+          "state_max": 1.1878589391708374,
+          "state_min": -1.1648937463760376,
+          "upper": 105
+        },
+        "Joint6": {
+          "action_max": 0.016873788088560104,
+          "action_min": -0.1365242898464203,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.017752164974808693,
+          "state_min": -0.13652320206165314,
+          "upper": 0
+        }
+      },
+      "outside": 194,
+      "pressing": 315
+    },
+    "21": {
+      "beyond_tolerance": 0,
+      "frames": 828,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024949999526143074,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 9,
+          "outside": 0,
+          "pressing": 9,
+          "state_max": 0.005794106516987085,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.023009711876511574,
+          "action_min": -0.9725438356399536,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.023080820217728615,
+          "state_min": -0.9688587784767151,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7870875597000122,
+          "action_min": -0.5614369511604309,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 82,
+          "pressing": 82,
+          "state_max": 1.7734264135360718,
+          "state_min": -0.5682746767997742,
+          "upper": 82
+        },
+        "Joint3": {
+          "action_max": 0.32213595509529114,
+          "action_min": -0.5951845645904541,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.3232339918613434,
+          "state_min": -0.5917667150497437,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": -0.05062136426568031,
+          "action_min": -0.06596117466688156,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.05030044913291931,
+          "state_min": -0.06313084810972214,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1259418725967407,
+          "action_min": -1.038504958152771,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.1259195804595947,
+          "state_min": -1.0385675430297852,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": -0.1365242898464203,
+          "action_min": -0.14572817087173462,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.13016054034233093,
+          "state_min": -0.14419537782669067,
+          "upper": 0
+        }
+      },
+      "outside": 82,
+      "pressing": 91
+    },
+    "22": {
+      "beyond_tolerance": 0,
+      "frames": 1061,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.02500000037252903,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 21,
+          "outside": 0,
+          "pressing": 122,
+          "state_max": 0.006404641084372997,
+          "state_min": 0.0,
+          "upper": 101
+        },
+        "Joint1": {
+          "action_max": 0.13499030470848083,
+          "action_min": -0.6795535087585449,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.13496950268745422,
+          "state_min": -0.6793268918991089,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7824857234954834,
+          "action_min": -0.6089903712272644,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 96,
+          "pressing": 97,
+          "state_max": 1.7781260013580322,
+          "state_min": -0.598682165145874,
+          "upper": 97
+        },
+        "Joint3": {
+          "action_max": 0.46786412596702576,
+          "action_min": -0.5997864603996277,
+          "beyond_tolerance": 0,
+          "lower": 6,
+          "outside": 0,
+          "pressing": 6,
+          "state_max": 0.4670768082141876,
+          "state_min": -0.6078757047653198,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.03528155758976936,
+          "action_min": -0.1227184608578682,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.048988014459609985,
+          "state_min": -0.12230204045772552,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1688933372497559,
+          "action_min": -1.2425243854522705,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.172791600227356,
+          "state_min": -1.2422794103622437,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.13038836419582367,
+          "action_min": -0.14419420063495636,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.13038983941078186,
+          "state_min": -0.14272235333919525,
+          "upper": 0
+        }
+      },
+      "outside": 96,
+      "pressing": 225
+    },
+    "23": {
+      "beyond_tolerance": 0,
+      "frames": 1068,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 240,
+          "outside": 0,
+          "pressing": 240,
+          "state_max": 0.007095814682543278,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.26077672839164734,
+          "action_min": -0.2147573083639145,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.259299099445343,
+          "state_min": -0.2203923463821411,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7794177532196045,
+          "action_min": -0.676485538482666,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 137,
+          "pressing": 138,
+          "state_max": 1.7740577459335327,
+          "state_min": -0.6744017004966736,
+          "upper": 138
+        },
+        "Joint3": {
+          "action_max": 0.5430291891098022,
+          "action_min": -0.5997864603996277,
+          "beyond_tolerance": 0,
+          "lower": 2,
+          "outside": 0,
+          "pressing": 2,
+          "state_max": 0.5430649518966675,
+          "state_min": -0.6044401526451111,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.1564660370349884,
+          "action_min": -0.12118448317050934,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.15451321005821228,
+          "state_min": -0.12795357406139374,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1060001850128174,
+          "action_min": -1.2348545789718628,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.1076773405075073,
+          "state_min": -1.2346011400222778,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.13805827498435974,
+          "action_min": 0.05522330850362778,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.1380631923675537,
+          "state_min": 0.05522521585226059,
+          "upper": 0
+        }
+      },
+      "outside": 137,
+      "pressing": 378
+    },
+    "24": {
+      "beyond_tolerance": 0,
+      "frames": 1795,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024949999526143074,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 48,
+          "outside": 0,
+          "pressing": 48,
+          "state_max": 0.014518597163259983,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.02147573046386242,
+          "action_min": -1.604543924331665,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.02163606882095337,
+          "state_min": -1.603200912475586,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7686798572540283,
+          "action_min": -0.6166602969169617,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 29,
+          "pressing": 29,
+          "state_max": 1.7624568939208984,
+          "state_min": -0.6258488893508911,
+          "upper": 29
+        },
+        "Joint3": {
+          "action_max": 0.6273981332778931,
+          "action_min": -0.6013204455375671,
+          "beyond_tolerance": 0,
+          "lower": 26,
+          "outside": 0,
+          "pressing": 26,
+          "state_max": 0.6288415193557739,
+          "state_min": -0.6047966480255127,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.2653786838054657,
+          "action_min": 0.04908738657832146,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.26619958877563477,
+          "state_min": 0.04990486800670624,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 0.9802137017250061,
+          "action_min": -1.211844801902771,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.9801706075668335,
+          "state_min": -1.2116382122039795,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": -0.007669903803616762,
+          "action_min": -0.41264083981513977,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.007665959652513266,
+          "state_min": -0.41227447986602783,
+          "upper": 0
+        }
+      },
+      "outside": 29,
+      "pressing": 77
+    },
+    "3": {
+      "beyond_tolerance": 0,
+      "frames": 590,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024949999526143074,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 13,
+          "outside": 0,
+          "pressing": 13,
+          "state_max": 0.005770836025476456,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.015339807607233524,
+          "action_min": -0.6289321184158325,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.015340757556259632,
+          "state_min": -0.6280516982078552,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7732818126678467,
+          "action_min": -0.7347767949104309,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 29,
+          "pressing": 29,
+          "state_max": 1.767946481704712,
+          "state_min": -0.6785359978675842,
+          "upper": 29
+        },
+        "Joint3": {
+          "action_max": 0.3098641335964203,
+          "action_min": -0.6028544306755066,
+          "beyond_tolerance": 0,
+          "lower": 11,
+          "outside": 0,
+          "pressing": 11,
+          "state_max": 0.3359050154685974,
+          "state_min": -0.6038689613342285,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.016873788088560104,
+          "action_min": -0.02761165425181389,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.018436381593346596,
+          "state_min": -0.04430849477648735,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.150485634803772,
+          "action_min": -0.9909515976905823,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.1512259244918823,
+          "state_min": -0.9909633994102478,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.041417479515075684,
+          "action_min": 0.03374757617712021,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.04142232984304428,
+          "state_min": -0.009562311694025993,
+          "upper": 0
+        }
+      },
+      "outside": 29,
+      "pressing": 53
+    },
+    "4": {
+      "beyond_tolerance": 0,
+      "frames": 589,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 85,
+          "outside": 0,
+          "pressing": 85,
+          "state_max": 0.0052344901487231255,
+          "state_min": 2.363862222409807e-05,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.6013204455375671,
+          "action_min": -0.07056311517953873,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.6010300517082214,
+          "state_min": -0.07057081907987595,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.587670087814331,
+          "action_min": -0.5307573676109314,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.582135558128357,
+          "state_min": -0.5395448207855225,
+          "upper": 0
+        },
+        "Joint3": {
+          "action_max": -0.01073786523193121,
+          "action_min": -0.6028544306755066,
+          "beyond_tolerance": 0,
+          "lower": 5,
+          "outside": 0,
+          "pressing": 5,
+          "state_max": -0.013458875939249992,
+          "state_min": -0.6027330756187439,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": -0.019941750913858414,
+          "action_min": -0.029145635664463043,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.019518403336405754,
+          "state_min": -0.028336824849247932,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 0.9986214637756348,
+          "action_min": -0.8314175605773926,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.9986177682876587,
+          "state_min": -0.8314253687858582,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.041417479515075684,
+          "action_min": 0.03528155758976936,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.04142223671078682,
+          "state_min": 0.03584788739681244,
+          "upper": 0
+        }
+      },
+      "outside": 0,
+      "pressing": 85
+    },
+    "5": {
+      "beyond_tolerance": 0,
+      "frames": 1021,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 211,
+          "outside": 0,
+          "pressing": 211,
+          "state_max": 0.009632835164666176,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.1365242898464203,
+          "action_min": -0.5537670850753784,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.1363571584224701,
+          "state_min": -0.5530984401702881,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.59073805809021,
+          "action_min": -0.8084079027175903,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.58492910861969,
+          "state_min": -0.7813374996185303,
+          "upper": 0
+        },
+        "Joint3": {
+          "action_max": 0.49854376912117004,
+          "action_min": -0.604388415813446,
+          "beyond_tolerance": 0,
+          "lower": 74,
+          "outside": 7,
+          "pressing": 74,
+          "state_max": 0.5075896978378296,
+          "state_min": -0.6191490292549133,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.05982524901628494,
+          "action_min": -0.12425244599580765,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.05889434367418289,
+          "state_min": -0.12124744057655334,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1719613075256348,
+          "action_min": -0.8314175605773926,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.171918272972107,
+          "state_min": -0.8314467072486877,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.04448544234037399,
+          "action_min": 0.03374757617712021,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.04448729380965233,
+          "state_min": 0.008256150409579277,
+          "upper": 0
+        }
+      },
+      "outside": 7,
+      "pressing": 285
+    },
+    "6": {
+      "beyond_tolerance": 0,
+      "frames": 661,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 23,
+          "outside": 0,
+          "pressing": 23,
+          "state_max": 0.009183069691061974,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.17180584371089935,
+          "action_min": -0.2929903268814087,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.17180952429771423,
+          "state_min": -0.2925650179386139,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.3652429580688477,
+          "action_min": -0.7992039918899536,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.359447717666626,
+          "state_min": -0.8088814616203308,
+          "upper": 0
+        },
+        "Joint3": {
+          "action_max": 0.2991262674331665,
+          "action_min": -0.604388415813446,
+          "beyond_tolerance": 0,
+          "lower": 61,
+          "outside": 0,
+          "pressing": 61,
+          "state_max": 0.29969194531440735,
+          "state_min": -0.605917751789093,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": -0.09970875084400177,
+          "action_min": -0.10737865418195724,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.09507159143686295,
+          "state_min": -0.11704227328300476,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1719613075256348,
+          "action_min": -0.5706408619880676,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.1719216108322144,
+          "state_min": -0.570711076259613,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.04448544234037399,
+          "action_min": 0.03681553900241852,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.04403427243232727,
+          "state_min": 0.01680508814752102,
+          "upper": 0
+        }
+      },
+      "outside": 0,
+      "pressing": 84
+    },
+    "7": {
+      "beyond_tolerance": 0,
+      "frames": 927,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.023274999111890793,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 3,
+          "outside": 0,
+          "pressing": 3,
+          "state_max": 0.005023249424993992,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.5123496055603027,
+          "action_min": -0.14726215600967407,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.5116494297981262,
+          "state_min": -0.14572587609291077,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7364662885665894,
+          "action_min": -0.7040972113609314,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.7312895059585571,
+          "state_min": -0.7141929864883423,
+          "upper": 0
+        },
+        "Joint3": {
+          "action_max": 0.3328738212585449,
+          "action_min": -0.598252534866333,
+          "beyond_tolerance": 0,
+          "lower": 1,
+          "outside": 0,
+          "pressing": 1,
+          "state_max": 0.3278867304325104,
+          "state_min": -0.6029621362686157,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.3206019699573517,
+          "action_min": -0.10124272853136063,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.3385891318321228,
+          "state_min": -0.10047674179077148,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.162757396697998,
+          "action_min": -1.1152039766311646,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.1628201007843018,
+          "state_min": -1.1152052879333496,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.04448544234037399,
+          "action_min": -0.13192234933376312,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.04440784826874733,
+          "state_min": -0.1319209635257721,
+          "upper": 0
+        }
+      },
+      "outside": 0,
+      "pressing": 4
+    },
+    "8": {
+      "beyond_tolerance": 0,
+      "frames": 599,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024000000208616257,
+          "action_min": 4.999999873689376e-05,
+          "beyond_tolerance": 0,
+          "lower": 47,
+          "outside": 0,
+          "pressing": 47,
+          "state_max": 0.00907525047659874,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.0015339808305725455,
+          "action_min": -0.8344855308532715,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.001521800528280437,
+          "state_min": -0.8348054885864258,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7656118869781494,
+          "action_min": -0.8344855308532715,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 53,
+          "pressing": 53,
+          "state_max": 1.7602308988571167,
+          "state_min": -0.8217591643333435,
+          "upper": 53
+        },
+        "Joint3": {
+          "action_max": 0.21935924887657166,
+          "action_min": -0.6013204455375671,
+          "beyond_tolerance": 0,
+          "lower": 4,
+          "outside": 0,
+          "pressing": 4,
+          "state_max": 0.21687960624694824,
+          "state_min": -0.6029282212257385,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.0015339808305725455,
+          "action_min": -0.00920388475060463,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.001566608319990337,
+          "state_min": -0.02090836875140667,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1888351440429688,
+          "action_min": -0.9878836274147034,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 14,
+          "pressing": 139,
+          "state_max": 1.1895333528518677,
+          "state_min": -0.9878932237625122,
+          "upper": 139
+        },
+        "Joint6": {
+          "action_max": -0.12425244599580765,
+          "action_min": -0.13192234933376312,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": -0.0346611924469471,
+          "state_min": -0.1319233775138855,
+          "upper": 0
+        }
+      },
+      "outside": 67,
+      "pressing": 241
+    },
+    "9": {
+      "beyond_tolerance": 0,
+      "frames": 1611,
+      "joints": {
+        "Gripper": {
+          "action_max": 0.024974999949336052,
+          "action_min": 0.0,
+          "beyond_tolerance": 0,
+          "lower": 209,
+          "outside": 0,
+          "pressing": 209,
+          "state_max": 0.01260488573461771,
+          "state_min": 0.0,
+          "upper": 0
+        },
+        "Joint1": {
+          "action_max": 0.05522330850362778,
+          "action_min": -0.6028544306755066,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.055255286395549774,
+          "state_min": -0.6022515892982483,
+          "upper": 0
+        },
+        "Joint2": {
+          "action_max": 1.7656118869781494,
+          "action_min": -0.7301748394966125,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 12,
+          "pressing": 12,
+          "state_max": 1.7602308988571167,
+          "state_min": -0.739478588104248,
+          "upper": 12
+        },
+        "Joint3": {
+          "action_max": 0.26691266894340515,
+          "action_min": -0.6028544306755066,
+          "beyond_tolerance": 0,
+          "lower": 41,
+          "outside": 0,
+          "pressing": 41,
+          "state_max": 0.257606565952301,
+          "state_min": -0.6034730076789856,
+          "upper": 0
+        },
+        "Joint4": {
+          "action_max": 0.11351457983255386,
+          "action_min": -0.07209710031747818,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.11915649473667145,
+          "state_min": -0.0720791220664978,
+          "upper": 0
+        },
+        "Joint5": {
+          "action_max": 1.1688933372497559,
+          "action_min": -0.9878836274147034,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 1.1688929796218872,
+          "state_min": -0.9878932237625122,
+          "upper": 0
+        },
+        "Joint6": {
+          "action_max": 0.01840776950120926,
+          "action_min": -0.13345633447170258,
+          "beyond_tolerance": 0,
+          "lower": 0,
+          "outside": 0,
+          "pressing": 0,
+          "state_max": 0.018762730062007904,
+          "state_min": -0.13346098363399506,
+          "upper": 0
+        }
+      },
+      "outside": 12,
+      "pressing": 262
+    }
+  },
+  "episodes_pressing": 25,
+  "frames": 20632,
+  "frames_beyond_tolerance": 0,
+  "frames_outside": 1929,
+  "frames_pressing": 5016,
+  "gripper_type": "50mm",
+  "joints": {
+    "Gripper": {
+      "action_max": 0.02500000037252903,
+      "action_min": 0.0,
+      "episodes_pressing": 23,
+      "frames_beyond_tolerance": 0,
+      "frames_outside": 0,
+      "frames_pressing": 2990,
+      "lower": 0.0,
+      "lower_presses": 2889,
+      "state_max": 0.015206928364932537,
+      "state_min": 0.0,
+      "upper": 0.025,
+      "upper_presses": 101
+    },
+    "Joint1": {
+      "action_max": 0.6013204455375671,
+      "action_min": -1.604543924331665,
+      "episodes_pressing": 0,
+      "frames_beyond_tolerance": 0,
+      "frames_outside": 0,
+      "frames_pressing": 0,
+      "lower": -2.705260340591211,
+      "lower_presses": 0,
+      "state_max": 0.6010300517082214,
+      "state_min": -1.603200912475586,
+      "upper": 2.5132741228718345,
+      "upper_presses": 0
+    },
+    "Joint2": {
+      "action_max": 1.7916895151138306,
+      "action_min": -0.9480001330375671,
+      "episodes_pressing": 20,
+      "frames_beyond_tolerance": 0,
+      "frames_outside": 1885,
+      "frames_pressing": 1912,
+      "lower": -1.5184364492350666,
+      "lower_presses": 0,
+      "state_max": 1.7781260013580322,
+      "state_min": -0.8501517176628113,
+      "upper": 1.7453292519943295,
+      "upper_presses": 1912
+    },
+    "Joint3": {
+      "action_max": 1.1581554412841797,
+      "action_min": -0.6089903712272644,
+      "episodes_pressing": 19,
+      "frames_beyond_tolerance": 0,
+      "frames_outside": 27,
+      "frames_pressing": 381,
+      "lower": -0.6108652381980153,
+      "lower_presses": 381,
+      "state_max": 1.1565210819244385,
+      "state_min": -0.6219311356544495,
+      "upper": 2.356194490192345,
+      "upper_presses": 0
+    },
+    "Joint4": {
+      "action_max": 0.3206019699573517,
+      "action_min": -0.12425244599580765,
+      "episodes_pressing": 0,
+      "frames_beyond_tolerance": 0,
+      "frames_outside": 0,
+      "frames_pressing": 0,
+      "lower": -1.9547687622336491,
+      "lower_presses": 0,
+      "state_max": 0.3385891318321228,
+      "state_min": -0.12795357406139374,
+      "upper": 1.53588974175501,
+      "upper_presses": 0
+    },
+    "Joint5": {
+      "action_max": 1.1888351440429688,
+      "action_min": -1.2501943111419678,
+      "episodes_pressing": 4,
+      "frames_beyond_tolerance": 0,
+      "frames_outside": 17,
+      "frames_pressing": 268,
+      "lower": -1.2566370614359172,
+      "lower_presses": 14,
+      "state_max": 1.1895333528518677,
+      "state_min": -1.2502013444900513,
+      "upper": 1.1868238913561442,
+      "upper_presses": 254
+    },
+    "Joint6": {
+      "action_max": 0.42031073570251465,
+      "action_min": -0.41264083981513977,
+      "episodes_pressing": 0,
+      "frames_beyond_tolerance": 0,
+      "frames_outside": 0,
+      "frames_pressing": 0,
+      "lower": -2.9845130209103035,
+      "lower_presses": 0,
+      "state_max": 0.41873228549957275,
+      "state_min": -0.41227447986602783,
+      "upper": 3.07177948351002,
+      "upper_presses": 0
+    }
+  },
+  "kind": "dataset_limits_audit",
+  "limits": {
+    "recording_tolerance_by_joint_deg": {
+      "Joint2": 3.0
+    },
+    "recording_tolerance_deg": 1.0,
+    "verified_by": "Obinna Edeh",
+    "verified_on": "2026-10-17"
+  },
+  "note": "Counts from the dataset's own frames against the operator limits; the policy client clamps commands to the exact bounds and holds on an observed state outside them, with no recording tolerance.",
+  "press_deg": 0.5,
+  "rules": {
+    "beyond_tolerance": "past the bound by more than the recording tolerance; what the recording quality gate rejects",
+    "outside": "a commanded or observed value past the exact operator bound, beyond the 1e-06 storage slack of 32-bit floats",
+    "pressing": "a commanded or observed joint within 0.5 deg of an operator bound, on either side; the gripper only at its stroke"
+  },
+  "utc": "2026-12-10T03:11:38.082013+00:00"
+}

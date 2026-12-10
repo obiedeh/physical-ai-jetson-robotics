@@ -1,0 +1,196 @@
+{
+  "kind": "simulation_trial_failure_modes",
+  "lane": "simulation",
+  "note": "Simulation lane; sorted from the campaign reports; superseded campaigns listed but not totalled; never physical evidence.",
+  "physical_evidence": false,
+  "rows": [
+    {
+      "held_share": 0.10217777777777778,
+      "holds": 2299,
+      "modes": {
+        "cup untouched, reach not recorded": 0,
+        "held by the safety client most of the trial": 1,
+        "lifted, then dropped": 10,
+        "moved the cup, no lift": 5,
+        "never reached the cup": 6,
+        "reached the cup, no grasp": 13,
+        "reached the mark, not held there": 15,
+        "success": 0
+      },
+      "placement": {
+        "lifted": 26,
+        "median_m": 0.09909239265732159,
+        "p90_m": 0.27501842764381207,
+        "radius_m": 0.03,
+        "within_radius": 2
+      },
+      "policy_id": "cupplace9dec1_n022",
+      "reach_recorded": true,
+      "recoveries": 2299,
+      "report": "reports/sim_policy/cup_place_9dec1/trials_cupplace9dec1_n022_20261210T035111Z.json",
+      "rules": {
+        "lift_m": 0.03,
+        "nudge_m": 0.002,
+        "place_radius_m": 0.03,
+        "reach_m": 0.03
+      },
+      "score": "place",
+      "step": 20000,
+      "steps": 22500,
+      "success_interval": [
+        0.0,
+        0.07135003417431873
+      ],
+      "success_rate": 0.0,
+      "successes": 0,
+      "superseded": false,
+      "task_id": "cup_pick_and_place",
+      "trials": 50,
+      "utc": "2026-12-10T05:10:40.276982+00:00"
+    },
+    {
+      "held_share": 0.17357676050004497,
+      "holds": 3860,
+      "modes": {
+        "cup untouched, reach not recorded": 0,
+        "held by the safety client most of the trial": 2,
+        "lifted, then dropped": 5,
+        "moved the cup, no lift": 12,
+        "never reached the cup": 9,
+        "reached the cup, no grasp": 17,
+        "reached the mark, not held there": 4,
+        "success": 1
+      },
+      "placement": {
+        "lifted": 11,
+        "median_m": 0.10589342356577493,
+        "p90_m": 0.17340125715931787,
+        "radius_m": 0.03,
+        "within_radius": 2
+      },
+      "policy_id": "cupplace9dec1r2_n022",
+      "reach_recorded": true,
+      "recoveries": 3860,
+      "report": "reports/sim_policy/cup_place_9dec1/trials_cupplace9dec1r2_n022_20261210T081937Z.json",
+      "rules": {
+        "lift_m": 0.03,
+        "nudge_m": 0.002,
+        "place_radius_m": 0.03,
+        "reach_m": 0.03
+      },
+      "score": "place",
+      "step": 20000,
+      "steps": 22238,
+      "success_interval": [
+        0.0035391680889764604,
+        0.10495686471836953
+      ],
+      "success_rate": 0.02,
+      "successes": 1,
+      "superseded": false,
+      "task_id": "cup_pick_and_place",
+      "trials": 50,
+      "utc": "2026-12-10T09:38:12.062230+00:00"
+    },
+    {
+      "held_share": 0.10351799433885968,
+      "holds": 2304,
+      "modes": {
+        "cup untouched, reach not recorded": 0,
+        "held by the safety client most of the trial": 1,
+        "lifted, then dropped": 6,
+        "moved the cup, no lift": 8,
+        "never reached the cup": 16,
+        "reached the cup, no grasp": 7,
+        "reached the mark, not held there": 11,
+        "success": 1
+      },
+      "placement": {
+        "lifted": 19,
+        "median_m": 0.06840361965691984,
+        "p90_m": 0.15546434624692007,
+        "radius_m": 0.03,
+        "within_radius": 1
+      },
+      "policy_id": "cupplace9dec1r3_n022",
+      "reach_recorded": true,
+      "recoveries": 2304,
+      "report": "reports/sim_policy/cup_place_9dec1/trials_cupplace9dec1r3_n022_20261210T164034Z.json",
+      "rules": {
+        "lift_m": 0.03,
+        "nudge_m": 0.002,
+        "place_radius_m": 0.03,
+        "reach_m": 0.03
+      },
+      "score": "place",
+      "step": 20000,
+      "steps": 22257,
+      "success_interval": [
+        0.0035391680889764604,
+        0.10495686471836953
+      ],
+      "success_rate": 0.02,
+      "successes": 1,
+      "superseded": false,
+      "task_id": "cup_pick_and_place",
+      "trials": 50,
+      "utc": "2026-12-10T17:59:16.004328+00:00"
+    },
+    {
+      "held_share": 0.10262678341259611,
+      "holds": 2309,
+      "modes": {
+        "cup untouched, reach not recorded": 0,
+        "held by the safety client most of the trial": 0,
+        "lifted, then dropped": 3,
+        "moved the cup, no lift": 3,
+        "never reached the cup": 36,
+        "reached the cup, no grasp": 3,
+        "reached the mark, not held there": 5,
+        "success": 0
+      },
+      "placement": {
+        "lifted": 8,
+        "median_m": 0.09838181237304076,
+        "p90_m": 0.26494849322911435,
+        "radius_m": 0.03,
+        "within_radius": 0
+      },
+      "policy_id": "cupplace9dec1te_n022",
+      "reach_recorded": true,
+      "recoveries": 2309,
+      "report": "reports/sim_policy/cup_place_9dec1/trials_cupplace9dec1te_n022_20261210T184852Z.json",
+      "rules": {
+        "lift_m": 0.03,
+        "nudge_m": 0.002,
+        "place_radius_m": 0.03,
+        "reach_m": 0.03
+      },
+      "score": "place",
+      "step": 20000,
+      "steps": 22499,
+      "success_interval": [
+        0.0,
+        0.07135003417431873
+      ],
+      "success_rate": 0.0,
+      "successes": 0,
+      "superseded": false,
+      "task_id": "cup_pick_and_place",
+      "trials": 50,
+      "utc": "2026-12-10T20:08:15.203853+00:00"
+    }
+  ],
+  "totals": {
+    "cup untouched, reach not recorded": 0,
+    "held by the safety client most of the trial": 4,
+    "lifted, then dropped": 24,
+    "moved the cup, no lift": 28,
+    "never reached the cup": 67,
+    "reached the cup, no grasp": 40,
+    "reached the mark, not held there": 35,
+    "success": 2
+  },
+  "trials": 200,
+  "utc": "2026-12-10T20:09:15.219996+00:00"
+}

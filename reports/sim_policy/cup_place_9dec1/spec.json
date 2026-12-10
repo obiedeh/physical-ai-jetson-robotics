@@ -1,0 +1,15 @@
+{
+  "contract": "/mnt/backup/synria-sim-datasets/cup_place_9dec1_frozen_2026-12-09/dataset/physical_contract.json",
+  "dataset_root": "/mnt/backup/synria-sim-datasets/cup_place_9dec1_frozen_2026-12-09/dataset",
+  "evidence_root": "<home>/github/pajr-cup-place-9dec1/reports/sim_policy/cup_place_9dec1",
+  "policy_prefix": "cupplace9dec1",
+  "raw_output_root": "/mnt/backup/synria-sim-training/cup_place_9dec1",
+  "seed": 17,
+  "steps": 20000,
+  "study_id": "cup_place_9dec1",
+  "subset_sizes": [
+    22
+  ],
+  "training_config": "<home>/github/pajr-cup-place-9dec1/reports/sim_policy/cup_place_9dec1/train_config.json",
+  "version": "synria_sim_data_scaling_v1"
+}

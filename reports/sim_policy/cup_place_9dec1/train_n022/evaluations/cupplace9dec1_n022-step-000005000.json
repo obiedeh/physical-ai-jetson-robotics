@@ -1,0 +1,154 @@
+{
+  "checkpoint_content_sha256": "37750a3103f0fb5cd0dcba5885753126500c905bfd591b0516ac0501c500db5b",
+  "checkpoint_path": "/mnt/backup/synria-sim-training/cup_place_9dec1/cupplace9dec1_n022/checkpoints/step-000005000",
+  "dataset_content_sha256": "097e9c84d2047f519d6cd7b9430ad928d83c1bd5c70071f45673cd3ef12fb8bf",
+  "dataset_path": "/mnt/backup/synria-sim-datasets/cup_place_9dec1_frozen_2026-12-09/dataset",
+  "held_out_episodes": [
+    6,
+    12,
+    19
+  ],
+  "held_out_frame_counts": {
+    "12": 937,
+    "19": 870,
+    "6": 661
+  },
+  "kind": "checkpoint_eval",
+  "lane": "simulation",
+  "metrics": {
+    "axes": {
+      "Gripper": {
+        "mae": 0.00348180233542745,
+        "max_error": 0.026110920123755932,
+        "rmse": 0.007348528941755584,
+        "unit": "m"
+      },
+      "Joint1": {
+        "mae": 0.05115987934501096,
+        "max_error": 0.42518235743045807,
+        "rmse": 0.07290850527194427,
+        "unit": "rad"
+      },
+      "Joint2": {
+        "mae": 0.14897925340745416,
+        "max_error": 1.9045036435127258,
+        "rmse": 0.2569630831987597,
+        "unit": "rad"
+      },
+      "Joint3": {
+        "mae": 0.07429604488528031,
+        "max_error": 1.098076045513153,
+        "rmse": 0.12980790697557013,
+        "unit": "rad"
+      },
+      "Joint4": {
+        "mae": 0.005073631307718524,
+        "max_error": 0.04233540594577789,
+        "rmse": 0.006993710785901107,
+        "unit": "rad"
+      },
+      "Joint5": {
+        "mae": 0.16367936171292302,
+        "max_error": 2.2667880058288574,
+        "rmse": 0.2619003272120042,
+        "unit": "rad"
+      },
+      "Joint6": {
+        "mae": 0.010929435695041819,
+        "max_error": 0.2177690640091896,
+        "rmse": 0.023197083956888315,
+        "unit": "rad"
+      }
+    },
+    "held_out_frames": 2468,
+    "valid_action_count": 72735
+  },
+  "omitted_episode_indices": [],
+  "physical_contract": {
+    "action_lookahead_steps": 1,
+    "action_source": "leader",
+    "contract_version": "synria_physical_v1",
+    "effective_action_lookahead_steps": 0,
+    "episode_window_override": {
+      "max_episode_s": 120.0,
+      "min_episode_s": 1.0,
+      "reason": "simulation; never qualifying as physical data"
+    },
+    "goal_channels": [
+      "object",
+      "target"
+    ],
+    "gripper_type": "50mm",
+    "image_keys": [
+      "observation.images.wrist",
+      "observation.images.front"
+    ],
+    "max_episode_s": 120.0,
+    "min_episode_s": 1.0,
+    "nominal_action_lookahead_s": 0.0,
+    "recording_purpose": "simulation",
+    "requested_rate_hz": 15,
+    "state_has_velocity": true,
+    "state_names": [
+      "Joint1",
+      "Joint2",
+      "Joint3",
+      "Joint4",
+      "Joint5",
+      "Joint6",
+      "Gripper"
+    ],
+    "task_definition": {
+      "declared_fixed_scene": true,
+      "episode_window": {
+        "max_episode_s": null,
+        "min_episode_s": null
+      },
+      "requires_unobserved_goal": false,
+      "scene_requirements": [
+        "The cup occupies its fixed marked location.",
+        "The target has a fixed visible mark, inside the arm's reach and clear of the other objects.",
+        "The cup, the target mark and the gripper remain visible during the trial."
+      ],
+      "success_rule": "The take ends with the cup upright and at rest inside the marked target and the gripper clear of it, confirmed by the operator and front-camera evidence; in simulation, the scene's cup pose at rest within the target radius with the gripper pose clear for one second.",
+      "task_id": "cup_pick_and_place",
+      "task_text": "Pick up the cup from its marked location, carry it to the marked target and release it upright inside the target, then back the gripper away clear."
+    },
+    "task_definition_sha256": "f099aa17195621d1a778df5404ce96e9e3cbaf147b88b043ad7f185ea1efc769",
+    "task_id": "cup_pick_and_place",
+    "task_text": "Pick up the cup from its marked location, carry it to the marked target and release it upright inside the target, then back the gripper away clear."
+  },
+  "physical_probe_attempts": [],
+  "policy_id": "cupplace9dec1_n022",
+  "probe_set_id": "cup_place_9dec1_sim",
+  "probe_sha256": "1cd0c4f1b0b7e0c32315566649051880552a0a038d740a6b8c3a5f3d531c4ad1",
+  "purpose": "diagnostic_only_no_policy_selection",
+  "stage_status": "planned",
+  "status": "evaluated",
+  "step": 5000,
+  "training_episode_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "utc": "2026-12-10T03:15:07.743481+00:00"
+}

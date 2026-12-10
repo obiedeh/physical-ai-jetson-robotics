@@ -1,0 +1,2042 @@
+{
+  "close_gate_rule": null,
+  "config": {
+    "approach_s": 2.0,
+    "close_gate_m": null,
+    "command_period_s": 0.2,
+    "gripper_clear_m": 0.06,
+    "hold_s": 1.0,
+    "lift_m": 0.03,
+    "max_trial_s": 90.0,
+    "place_height_m": 0.01,
+    "place_radius_m": 0.03,
+    "placement_seed": 2026,
+    "randomize_scale": 1.0,
+    "recovery_gripper_margin_m": 0.001,
+    "recovery_margin_rad": 0.008726646259971648,
+    "score": "place",
+    "seat_height_m": null,
+    "seat_sideways_m": null,
+    "settle_s": 2.0,
+    "start_pose": [
+      -0.02575830026908079,
+      1.6569242143630982,
+      -0.5634602636098862,
+      -0.009800038584508002,
+      -0.9059815263748169,
+      -0.003864222439005971,
+      0.00019303460601804545
+    ],
+    "trials": 50
+  },
+  "endpoint": "http://127.0.0.1:8090",
+  "kind": "simulation_policy_trials",
+  "lane": "simulation",
+  "note": "Simulation lane; scored in the Isaac scene; never physical evidence.",
+  "physical_evidence": false,
+  "placement_rule": "the arm is walked to the start pose first, then the scene draws a Randomize layout at the configured scale, seeded with placement_seed plus the trial index so campaigns sharing the seed face the same placements",
+  "policy": {
+    "checkpoint_content_sha256": "9ac0e1bc103ee64b150e3d15c3de82448c90bcc7cd8e02e124c9069d24d2ebd9",
+    "dataset_content_sha256": "097e9c84d2047f519d6cd7b9430ad928d83c1bd5c70071f45673cd3ef12fb8bf",
+    "lane": "simulation",
+    "policy_id": "cupplace9dec1r2_n022",
+    "probe_sha256": "1cd0c4f1b0b7e0c32315566649051880552a0a038d740a6b8c3a5f3d531c4ad1",
+    "step": 20000
+  },
+  "recovery_rule": "a hold for a state past an operator bound publishes the state clamped just inside the bounds, simulation lane only",
+  "safety": {
+    "command_period_s": 0.2,
+    "gripper_guard": {
+      "close_above_m": 0.016,
+      "consecutive_steps": 3
+    },
+    "max_gripper_speed_m_s": 0.05,
+    "max_joint_speed_rad_s": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "max_observation_age_s": 0.5,
+    "response_timeout_s": 0.5,
+    "verified_by": "",
+    "verified_on": ""
+  },
+  "score": "place",
+  "score_rule": "cup lifted 3.0 cm at least once, then at rest within 3.0 cm of the mark's centre and within 1.0 cm of its rest height with the gripper centre at least 6.0 cm from the cup, for 1.0 s without a break, from the scene's published cup, mark and gripper poses",
+  "start_pose_source": "/mnt/backup/synria-sim-datasets/cup_place_9dec1_frozen_2026-12-09/dataset",
+  "success_rate": 0.02,
+  "successes": 1,
+  "task_id": "cup_pick_and_place",
+  "task_text": "Pick up the cup from its marked location, carry it to the marked target and release it upright inside the target, then back the gripper away clear.",
+  "trace": {
+    "path": "/mnt/backup/synria-sim-training/cup_place_9dec1/trace_cupplace9dec1r2_n022_20261210T081937Z.jsonl",
+    "row": "one per policy step: trial, step, t_s, state, action offered or hold with reason, gripper_guard, recovery, close_gated, inference_s, cup_m, cup_lift_m, gripper_m, gripper_cup_distance_m",
+    "rows": 22238
+  },
+  "trials": [
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 7.264316082000732e-08,
+      "cup_start_xy_m": [
+        -0.357538104057312,
+        0.11227624118328094
+      ],
+      "duration_s": 90.18253654599903,
+      "final_cup_target_distance_m": 0.17340125715931787,
+      "final_gripper_cup_distance_m": 0.01047083273330112,
+      "final_state": [
+        -0.3357853591442108,
+        -0.7276096053256148,
+        0.5003315005324015,
+        -0.09893074631690979,
+        0.5078185200691223,
+        0.018824370577931404,
+        0.005845355335623026
+      ],
+      "guarded_steps": 44,
+      "hold_reasons": {},
+      "holds": 0,
+      "index": 0,
+      "max_lift_m": 0.03689589537680149,
+      "min_cup_target_distance_m": 0.13721430157264036,
+      "min_gripper_cup_distance_m": 0.0043647858603430775,
+      "placement_seed": 2026,
+      "recoveries": 0,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.23055388033390045,
+        0.1828746199607849
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.587935447692871e-08,
+      "cup_start_xy_m": [
+        -0.32066646218299866,
+        0.1688535213470459
+      ],
+      "duration_s": 90.04111095400003,
+      "final_cup_target_distance_m": 0.10816041917690435,
+      "final_gripper_cup_distance_m": 0.08339506259602687,
+      "final_state": [
+        -0.7808754444122314,
+        -0.4401848025454635,
+        0.534592399360908,
+        -0.06428759545087814,
+        -0.7121300101280212,
+        -0.026272403076291084,
+        0.02416825480759144
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 58
+      },
+      "holds": 58,
+      "index": 1,
+      "max_lift_m": 0.021438242867588997,
+      "min_cup_target_distance_m": 0.1081603291104767,
+      "min_gripper_cup_distance_m": 0.030570524501148555,
+      "placement_seed": 2027,
+      "recoveries": 58,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.18307560682296753,
+        0.2155218869447708
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 6.332993507385254e-08,
+      "cup_start_xy_m": [
+        -0.3517909049987793,
+        0.042777542024850845
+      ],
+      "duration_s": 90.03560098399976,
+      "final_cup_target_distance_m": 0.185131222179567,
+      "final_gripper_cup_distance_m": 0.1920755898805902,
+      "final_state": [
+        -0.6244193911552429,
+        -0.5079521246089095,
+        0.5609511230013499,
+        -0.06607580184936523,
+        -0.4873420000076294,
+        -0.02207435853779316,
+        0.024982711300253868
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "current state outside limits": 19,
+        "gripper exceeds contract stroke": 185
+      },
+      "holds": 204,
+      "index": 2,
+      "max_lift_m": 1.519918441772461e-06,
+      "min_cup_target_distance_m": 0.14529001839319441,
+      "min_gripper_cup_distance_m": 0.026042256405078137,
+      "placement_seed": 2028,
+      "recoveries": 204,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.23979908227920532,
+        0.13533581793308258
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.21540641784668e-08,
+      "cup_start_xy_m": [
+        -0.27504751086235046,
+        -0.09604573249816895
+      ],
+      "duration_s": 90.03832025600059,
+      "final_cup_target_distance_m": 0.18526393288038506,
+      "final_gripper_cup_distance_m": 0.26232489518551555,
+      "final_state": [
+        -0.5880359411239624,
+        -0.45123836470977013,
+        0.6518749091646799,
+        -0.06581085175275803,
+        -0.8057807087898254,
+        -0.002657277276739478,
+        0.02499852515757084
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "current state outside limits": 3,
+        "gripper exceeds contract stroke": 82
+      },
+      "holds": 85,
+      "index": 3,
+      "max_lift_m": 0.003576967865228653,
+      "min_cup_target_distance_m": 0.14528993754823114,
+      "min_gripper_cup_distance_m": 0.02359076187772142,
+      "placement_seed": 2029,
+      "recoveries": 85,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.14589017629623413,
+        -0.1625857949256897
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 9.313225746154785e-08,
+      "cup_start_xy_m": [
+        -0.3821529150009155,
+        0.04001278057694435
+      ],
+      "duration_s": 90.03940332899947,
+      "final_cup_target_distance_m": 0.2006432017190622,
+      "final_gripper_cup_distance_m": 0.20558590115633507,
+      "final_state": [
+        -0.5180503726005554,
+        -0.5870114870204085,
+        0.7186436746142039,
+        -0.061239589005708694,
+        -0.5409179925918579,
+        -0.030997026711702347,
+        0.02500000037252903
+      ],
+      "guarded_steps": 12,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 54
+      },
+      "holds": 54,
+      "index": 4,
+      "max_lift_m": 0.004851698875427246,
+      "min_cup_target_distance_m": 0.1452899651382389,
+      "min_gripper_cup_distance_m": 0.023513780844239225,
+      "placement_seed": 2030,
+      "recoveries": 54,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2717207670211792,
+        0.1344263106584549
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 8.568167686462402e-08,
+      "cup_start_xy_m": [
+        -0.3429001569747925,
+        0.04303447902202606
+      ],
+      "duration_s": 90.04033933699975,
+      "final_cup_target_distance_m": 0.10508657774079681,
+      "final_gripper_cup_distance_m": 0.09440172100813542,
+      "final_state": [
+        -0.7183685898780823,
+        -0.4477112002505416,
+        0.45061848497606605,
+        -0.07640735805034637,
+        -0.4968498945236206,
+        -0.026616564020514488,
+        0.02482461743056774
+      ],
+      "guarded_steps": 6,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 56
+      },
+      "holds": 56,
+      "index": 5,
+      "max_lift_m": 0.02115820161998272,
+      "min_cup_target_distance_m": 0.08572018872701889,
+      "min_gripper_cup_distance_m": 0.01858200692668253,
+      "placement_seed": 2031,
+      "recoveries": 56,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.23055344820022583,
+        0.1351615935564041
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.960464477539063e-08,
+      "cup_start_xy_m": [
+        -0.35519978404045105,
+        -0.0005930537590757012
+      ],
+      "duration_s": 37.41808044199934,
+      "final_cup_target_distance_m": 0.016091607656660383,
+      "final_gripper_cup_distance_m": 0.08449693517758627,
+      "final_state": [
+        -0.22776228189468384,
+        -0.23134630991355123,
+        -0.526944568393456,
+        -0.08077891916036606,
+        1.1065276861190796,
+        0.07501918077468872,
+        0.00033364060800522566
+      ],
+      "guarded_steps": 4,
+      "hold_reasons": {
+        "current state outside limits": 15
+      },
+      "holds": 15,
+      "index": 6,
+      "max_lift_m": 0.06924352794885635,
+      "min_cup_target_distance_m": 0.006488900371064964,
+      "min_gripper_cup_distance_m": 0.007304922286559013,
+      "placement_seed": 2032,
+      "recoveries": 15,
+      "steps": 188,
+      "success": true,
+      "target_xy_m": [
+        -0.2553757429122925,
+        0.10497381538152695
+      ],
+      "time_to_success_s": 37.417967888999556
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 7.078051567077637e-08,
+      "cup_start_xy_m": [
+        -0.3554995656013489,
+        -0.039407044649124146
+      ],
+      "duration_s": 90.03938761599784,
+      "final_cup_target_distance_m": 0.15636875232493042,
+      "final_gripper_cup_distance_m": 0.23049736592881112,
+      "final_state": [
+        -0.5811243057250977,
+        -0.41205158902541345,
+        0.6498184893152842,
+        -0.06388773024082184,
+        -0.8657647371292114,
+        0.0021209849510341883,
+        0.024998173117637634
+      ],
+      "guarded_steps": 7,
+      "hold_reasons": {
+        "current state outside limits": 9,
+        "gripper exceeds contract stroke": 25
+      },
+      "holds": 34,
+      "index": 7,
+      "max_lift_m": 1.1902302503585815e-05,
+      "min_cup_target_distance_m": 0.14528966398111273,
+      "min_gripper_cup_distance_m": 0.026896852483769447,
+      "placement_seed": 2033,
+      "recoveries": 34,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2677207887172699,
+        0.0763687714934349
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 4.0978193283081055e-08,
+      "cup_start_xy_m": [
+        -0.2702309191226959,
+        -0.08923743665218353
+      ],
+      "duration_s": 90.03799536500082,
+      "final_cup_target_distance_m": 0.3070424434725628,
+      "final_gripper_cup_distance_m": 0.007134411718372474,
+      "final_state": [
+        -0.16448232531547546,
+        -0.5701024241580123,
+        0.1341083813331255,
+        -0.045173224061727524,
+        0.7988110184669495,
+        0.19972772896289825,
+        0.004681408405303955
+      ],
+      "guarded_steps": 4,
+      "hold_reasons": {
+        "current state outside limits": 92
+      },
+      "holds": 92,
+      "index": 8,
+      "max_lift_m": 0.08371948823332787,
+      "min_cup_target_distance_m": 0.14427387563326471,
+      "min_gripper_cup_distance_m": 0.00665454862009179,
+      "placement_seed": 2034,
+      "recoveries": 92,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.14222395420074463,
+        -0.15796446800231934
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 3.5390257835388184e-08,
+      "cup_start_xy_m": [
+        -0.27670109272003174,
+        -0.0611165426671505
+      ],
+      "duration_s": 90.0347308700002,
+      "final_cup_target_distance_m": 0.24086373907870778,
+      "final_gripper_cup_distance_m": 0.24480412564572127,
+      "final_state": [
+        -0.6009350419044495,
+        -0.41013914419547265,
+        0.6429014298937449,
+        -0.06739702075719833,
+        -0.8409221172332764,
+        0.0012289945734664798,
+        0.024998966604471207
+      ],
+      "guarded_steps": 6,
+      "hold_reasons": {
+        "current state outside limits": 1,
+        "gripper exceeds contract stroke": 60
+      },
+      "holds": 61,
+      "index": 9,
+      "max_lift_m": 8.01868736743927e-06,
+      "min_cup_target_distance_m": 0.14528944162155796,
+      "min_gripper_cup_distance_m": 0.024694197208303476,
+      "placement_seed": 2035,
+      "recoveries": 61,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.1563224196434021,
+        -0.14246819913387299
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 4.284083843231201e-08,
+      "cup_start_xy_m": [
+        -0.3276834785938263,
+        -0.15350671112537384
+      ],
+      "duration_s": 90.04103909100013,
+      "final_cup_target_distance_m": 0.1479086682477836,
+      "final_gripper_cup_distance_m": 0.33494370435915366,
+      "final_state": [
+        -0.5928244590759277,
+        -0.40346011592284386,
+        0.5940766427538523,
+        -0.06581465899944305,
+        -0.7445958256721497,
+        -0.000804184761364013,
+        0.024329209700226784
+      ],
+      "guarded_steps": 3,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 28
+      },
+      "holds": 28,
+      "index": 10,
+      "max_lift_m": 1.471489667892456e-07,
+      "min_cup_target_distance_m": 0.14528969904459615,
+      "min_gripper_cup_distance_m": 0.04480166806908953,
+      "placement_seed": 2036,
+      "recoveries": 28,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2818402051925659,
+        -0.015638940036296844
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 3.91155481338501e-08,
+      "cup_start_xy_m": [
+        -0.31423911452293396,
+        -0.1289653480052948
+      ],
+      "duration_s": 90.0336584780016,
+      "final_cup_target_distance_m": 0.19383382861695195,
+      "final_gripper_cup_distance_m": 0.3279214924012492,
+      "final_state": [
+        -0.5012726187705994,
+        -0.5486352152957076,
+        0.7689753267786631,
+        -0.06606634706258774,
+        -0.771497905254364,
+        -0.01650235988199711,
+        0.02499755471944809
+      ],
+      "guarded_steps": 6,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 52
+      },
+      "holds": 52,
+      "index": 11,
+      "max_lift_m": 1.8775463104248047e-06,
+      "min_cup_target_distance_m": 0.14528982122889558,
+      "min_gripper_cup_distance_m": 0.024658190810936464,
+      "placement_seed": 2037,
+      "recoveries": 52,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.26174473762512207,
+        0.006509772501885891
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.587935447692871e-08,
+      "cup_start_xy_m": [
+        -0.26965945959091187,
+        0.09481973201036453
+      ],
+      "duration_s": 90.03734667199751,
+      "final_cup_target_distance_m": 0.16597671235245748,
+      "final_gripper_cup_distance_m": 0.12991736947595034,
+      "final_state": [
+        -0.7793291807174683,
+        -0.37291279508010095,
+        0.2806877586863169,
+        -0.07369482517242432,
+        -0.33628228306770325,
+        -0.08954214304685593,
+        0.012716148048639297
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 187
+      },
+      "holds": 187,
+      "index": 12,
+      "max_lift_m": 0.02835323102772236,
+      "min_cup_target_distance_m": 0.1452891194600476,
+      "min_gripper_cup_distance_m": 0.004423732475023319,
+      "placement_seed": 2038,
+      "recoveries": 187,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.14035874605178833,
+        0.16108009219169617
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 6.891787052154541e-08,
+      "cup_start_xy_m": [
+        -0.3984732925891876,
+        -0.03381659835577011
+      ],
+      "duration_s": 90.03997224900377,
+      "final_cup_target_distance_m": 0.15546775980422442,
+      "final_gripper_cup_distance_m": 0.20247692132856693,
+      "final_state": [
+        -0.45092594623565674,
+        -0.5469249792231673,
+        0.8026183340571055,
+        -0.06465074419975281,
+        -0.7210593223571777,
+        -0.014835469424724579,
+        0.02406333200633526
+      ],
+      "guarded_steps": 12,
+      "hold_reasons": {
+        "current state outside limits": 11,
+        "gripper exceeds contract stroke": 27
+      },
+      "holds": 38,
+      "index": 13,
+      "max_lift_m": 9.333714842796326e-06,
+      "min_cup_target_distance_m": 0.14529005510484438,
+      "min_gripper_cup_distance_m": 0.02468255464207463,
+      "placement_seed": 2039,
+      "recoveries": 38,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.30774402618408203,
+        0.07966209948062897
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 7.078051567077637e-08,
+      "cup_start_xy_m": [
+        -0.36344414949417114,
+        -0.0576791986823082
+      ],
+      "duration_s": 90.03482592399814,
+      "final_cup_target_distance_m": 0.15300933336670677,
+      "final_gripper_cup_distance_m": 0.20731809261063122,
+      "final_state": [
+        -0.4919799864292145,
+        -0.6169313497676009,
+        0.902086922886146,
+        -0.059052713215351105,
+        -0.852026641368866,
+        -0.016458390280604362,
+        0.024998167529702187
+      ],
+      "guarded_steps": 3,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 12
+      },
+      "holds": 12,
+      "index": 14,
+      "max_lift_m": 0.0015438348054885864,
+      "min_cup_target_distance_m": 0.136614972419637,
+      "min_gripper_cup_distance_m": 0.025714104433341635,
+      "placement_seed": 2040,
+      "recoveries": 12,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2812002897262573,
+        0.06209211423993111
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.774199962615967e-08,
+      "cup_start_xy_m": [
+        -0.38853219151496887,
+        -0.021250443533062935
+      ],
+      "duration_s": 90.03634967799735,
+      "final_cup_target_distance_m": 0.14529252500900355,
+      "final_gripper_cup_distance_m": 0.4435829104050501,
+      "final_state": [
+        -1.4816511869430542,
+        -0.4463629133833999,
+        -0.21262522601865444,
+        0.23970980942249298,
+        0.73525470495224,
+        0.006713727954775095,
+        0.0240155179053545
+      ],
+      "guarded_steps": 18,
+      "hold_reasons": {
+        "current state outside limits": 72,
+        "gripper exceeds contract stroke": 9
+      },
+      "holds": 81,
+      "index": 15,
+      "max_lift_m": 4.6566128730773926e-08,
+      "min_cup_target_distance_m": 0.1452899622046205,
+      "min_gripper_cup_distance_m": 0.04446892268161031,
+      "placement_seed": 2041,
+      "recoveries": 81,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2944374978542328,
+        0.08945351094007492
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.029141902923584e-08,
+      "cup_start_xy_m": [
+        -0.3099840581417084,
+        -0.0068185594864189625
+      ],
+      "duration_s": 90.03789240699552,
+      "final_cup_target_distance_m": 0.08983686356819606,
+      "final_gripper_cup_distance_m": 0.1659606208439492,
+      "final_state": [
+        -0.7980260252952576,
+        -0.400409907831108,
+        0.4180837068579325,
+        -0.09202250093221664,
+        -0.576470673084259,
+        -0.03141126409173012,
+        0.023055996745824814
+      ],
+      "guarded_steps": 6,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 49
+      },
+      "holds": 49,
+      "index": 16,
+      "max_lift_m": 0.02082844264805317,
+      "min_cup_target_distance_m": 0.08982290063578191,
+      "min_gripper_cup_distance_m": 0.0457322946467219,
+      "placement_seed": 2042,
+      "recoveries": 49,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.21232594549655914,
+        0.10075506567955017
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 7.636845111846924e-08,
+      "cup_start_xy_m": [
+        -0.3263950049877167,
+        -0.10846425592899323
+      ],
+      "duration_s": 90.03653061299701,
+      "final_cup_target_distance_m": 0.11618562521724514,
+      "final_gripper_cup_distance_m": 0.010646862673038892,
+      "final_state": [
+        -0.3461245000362396,
+        -0.7222857780589217,
+        -0.021069644031750295,
+        -0.10873676836490631,
+        1.1418750286102295,
+        -0.019336942583322525,
+        0.006257993169128895
+      ],
+      "guarded_steps": 12,
+      "hold_reasons": {
+        "current state outside limits": 44
+      },
+      "holds": 44,
+      "index": 17,
+      "max_lift_m": 0.15455531887710094,
+      "min_cup_target_distance_m": 0.007286136412748436,
+      "min_gripper_cup_distance_m": 0.0049665174934839075,
+      "placement_seed": 2043,
+      "recoveries": 44,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.26473572850227356,
+        0.02309301123023033
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 6.705522537231445e-08,
+      "cup_start_xy_m": [
+        -0.3925224244594574,
+        0.02088654227554798
+      ],
+      "duration_s": 90.03654277400346,
+      "final_cup_target_distance_m": 0.029688876785644622,
+      "final_gripper_cup_distance_m": 0.010090696554215869,
+      "final_state": [
+        -0.3065158724784851,
+        -0.698144704831993,
+        -0.14894374274991665,
+        -0.1167607307434082,
+        1.1960264444351196,
+        -0.0523533932864666,
+        0.0
+      ],
+      "guarded_steps": 8,
+      "hold_reasons": {
+        "current state outside limits": 94
+      },
+      "holds": 94,
+      "index": 18,
+      "max_lift_m": 0.0729820504784584,
+      "min_cup_target_distance_m": 0.003219595264130682,
+      "min_gripper_cup_distance_m": 0.004075715574243255,
+      "placement_seed": 2044,
+      "recoveries": 94,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2870634198188782,
+        0.12082408368587494
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 6.891787052154541e-08,
+      "cup_start_xy_m": [
+        -0.33887720108032227,
+        -0.13421660661697388
+      ],
+      "duration_s": 90.038587559,
+      "final_cup_target_distance_m": 0.17167471243865143,
+      "final_gripper_cup_distance_m": 0.3502055748076384,
+      "final_state": [
+        -0.6387417316436768,
+        -0.5571174926890486,
+        0.9099634978792795,
+        -0.03863601014018059,
+        -1.1729568243026733,
+        -0.004765870049595833,
+        0.024999987334012985
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 13
+      },
+      "holds": 13,
+      "index": 19,
+      "max_lift_m": 6.457790732383728e-06,
+      "min_cup_target_distance_m": 0.14528976173285912,
+      "min_gripper_cup_distance_m": 0.03206303278864904,
+      "placement_seed": 2045,
+      "recoveries": 13,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.28471556305885315,
+        0.0006006002076901495
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.4016709327697754e-08,
+      "cup_start_xy_m": [
+        -0.27296754717826843,
+        0.029572462663054466
+      ],
+      "duration_s": 90.04272352899716,
+      "final_cup_target_distance_m": 0.20977012296461936,
+      "final_gripper_cup_distance_m": 0.2013881152338457,
+      "final_state": [
+        -0.6520242691040039,
+        -0.511445850862419,
+        0.5540225896856913,
+        -0.05247451737523079,
+        -0.44439706206321716,
+        -0.03888845816254616,
+        0.02500000037252903
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 213
+      },
+      "holds": 213,
+      "index": 20,
+      "max_lift_m": 9.551830589771271e-05,
+      "min_cup_target_distance_m": 0.14528979634362585,
+      "min_gripper_cup_distance_m": 0.010663420058590592,
+      "placement_seed": 2046,
+      "recoveries": 213,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.16219688951969147,
+        0.12358862161636353
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.774199962615967e-08,
+      "cup_start_xy_m": [
+        -0.34382012486457825,
+        0.009228763170540333
+      ],
+      "duration_s": 90.03867254599754,
+      "final_cup_target_distance_m": 0.22886269125153447,
+      "final_gripper_cup_distance_m": 0.22086637624344846,
+      "final_state": [
+        -0.48670199513435364,
+        -0.5644412346018904,
+        0.8191562387964854,
+        -0.06916312873363495,
+        -0.8093048334121704,
+        -0.016218993812799454,
+        0.024996265769004822
+      ],
+      "guarded_steps": 17,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 14
+      },
+      "holds": 14,
+      "index": 21,
+      "max_lift_m": 3.3695250749588013e-06,
+      "min_cup_target_distance_m": 0.14528983613788451,
+      "min_gripper_cup_distance_m": 0.01489068564814768,
+      "placement_seed": 2047,
+      "recoveries": 14,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2410280704498291,
+        0.11190757900476456
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 4.284083843231201e-08,
+      "cup_start_xy_m": [
+        -0.28201231360435486,
+        -0.15323245525360107
+      ],
+      "duration_s": 90.03655044300103,
+      "final_cup_target_distance_m": 0.16323072151069684,
+      "final_gripper_cup_distance_m": 0.34261984261732203,
+      "final_state": [
+        -0.5991368293762207,
+        -0.4237297482623214,
+        0.545357266428245,
+        -0.07830916345119476,
+        -0.6591507792472839,
+        -0.008680999279022217,
+        0.024980967864394188
+      ],
+      "guarded_steps": 6,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 86
+      },
+      "holds": 86,
+      "index": 22,
+      "max_lift_m": 1.191161572933197e-05,
+      "min_cup_target_distance_m": 0.14528980686183957,
+      "min_gripper_cup_distance_m": 0.041429893841930354,
+      "placement_seed": 2048,
+      "recoveries": 86,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.24446623027324677,
+        -0.012877756729722023
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.960464477539063e-08,
+      "cup_start_xy_m": [
+        -0.3297227621078491,
+        0.05386253073811531
+      ],
+      "duration_s": 90.03965250700276,
+      "final_cup_target_distance_m": 0.15299659187363085,
+      "final_gripper_cup_distance_m": 0.09955596678324954,
+      "final_state": [
+        -0.601854681968689,
+        -0.46578168941870873,
+        0.6673890445253977,
+        -0.06878662109375,
+        -0.7973843812942505,
+        0.00013578610378317535,
+        0.024999158456921577
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 159
+      },
+      "holds": 159,
+      "index": 23,
+      "max_lift_m": 0.010258320719003677,
+      "min_cup_target_distance_m": 0.1200968797349336,
+      "min_gripper_cup_distance_m": 0.030720700906812684,
+      "placement_seed": 2049,
+      "recoveries": 159,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2140381634235382,
+        0.14176172018051147
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 4.0978193283081055e-08,
+      "cup_start_xy_m": [
+        -0.27074897289276123,
+        0.15387964248657227
+      ],
+      "duration_s": 90.0382975149987,
+      "final_cup_target_distance_m": 0.14529000603263637,
+      "final_gripper_cup_distance_m": 0.06750257431780536,
+      "final_state": [
+        -0.33485618233680725,
+        -0.43861088229552453,
+        -0.30941425823949487,
+        -0.09013266861438751,
+        1.0504753589630127,
+        -0.09820111840963364,
+        0.0001873476430773735
+      ],
+      "guarded_steps": 0,
+      "hold_reasons": {
+        "current state outside limits": 2
+      },
+      "holds": 2,
+      "index": 24,
+      "max_lift_m": 6.146728992462158e-08,
+      "min_cup_target_distance_m": 0.14528976058208024,
+      "min_gripper_cup_distance_m": 0.04105481068270642,
+      "placement_seed": 2050,
+      "recoveries": 2,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.1317293494939804,
+        0.19610196352005005
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.4016709327697754e-08,
+      "cup_start_xy_m": [
+        -0.3093782067298889,
+        -0.017884084954857826
+      ],
+      "duration_s": 90.03420972999447,
+      "final_cup_target_distance_m": 0.202098888299304,
+      "final_gripper_cup_distance_m": 0.20265135876562407,
+      "final_state": [
+        -0.4604787826538086,
+        -0.4589826769961471,
+        0.6972127053759226,
+        -0.07418125122785568,
+        -0.8155704736709595,
+        -0.016460252925753593,
+        0.024878155440092087
+      ],
+      "guarded_steps": 7,
+      "hold_reasons": {
+        "current state outside limits": 146,
+        "gripper exceeds contract stroke": 1
+      },
+      "holds": 147,
+      "index": 25,
+      "max_lift_m": 0.007132811471819878,
+      "min_cup_target_distance_m": 0.14528981944042998,
+      "min_gripper_cup_distance_m": 0.02802561335993514,
+      "placement_seed": 2051,
+      "recoveries": 147,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.21562747657299042,
+        0.09311126172542572
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 6.705522537231445e-08,
+      "cup_start_xy_m": [
+        -0.36615848541259766,
+        0.0467965230345726
+      ],
+      "duration_s": 90.03711751299852,
+      "final_cup_target_distance_m": 0.21074173000373508,
+      "final_gripper_cup_distance_m": 0.17759388148246602,
+      "final_state": [
+        -0.5016012787818909,
+        -0.582797021402275,
+        0.7231941316149363,
+        -0.06862907856702805,
+        -0.5909373164176941,
+        -0.021143222227692604,
+        0.024990152567625046
+      ],
+      "guarded_steps": 12,
+      "hold_reasons": {
+        "current state outside limits": 126,
+        "gripper exceeds contract stroke": 47
+      },
+      "holds": 173,
+      "index": 26,
+      "max_lift_m": 0.00018684379756450653,
+      "min_cup_target_distance_m": 0.14528976139810434,
+      "min_gripper_cup_distance_m": 0.022778116521911886,
+      "placement_seed": 2052,
+      "recoveries": 173,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.25360360741615295,
+        0.13866882026195526
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.960464477539063e-08,
+      "cup_start_xy_m": [
+        -0.36827194690704346,
+        -0.08344390988349915
+      ],
+      "duration_s": 90.03555850499833,
+      "final_cup_target_distance_m": 0.14444741405265363,
+      "final_gripper_cup_distance_m": 0.19009676365751352,
+      "final_state": [
+        -0.5312774777412415,
+        -0.509059102071678,
+        0.6272717211268076,
+        -0.0801558867096901,
+        -0.6144609451293945,
+        -0.0006928274524398148,
+        0.022165756672620773
+      ],
+      "guarded_steps": 30,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 1
+      },
+      "holds": 1,
+      "index": 27,
+      "max_lift_m": 0.08211006224155426,
+      "min_cup_target_distance_m": 0.042454081481282366,
+      "min_gripper_cup_distance_m": 0.010979073833575484,
+      "placement_seed": 2053,
+      "recoveries": 1,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.294035404920578,
+        0.04144842550158501
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.587935447692871e-08,
+      "cup_start_xy_m": [
+        -0.3365008234977722,
+        0.0036110880319029093
+      ],
+      "duration_s": 90.03794449999987,
+      "final_cup_target_distance_m": 0.1408312009163055,
+      "final_gripper_cup_distance_m": 0.14635480594929895,
+      "final_state": [
+        -0.5986387729644775,
+        -0.3872057206763381,
+        0.5925110075495371,
+        -0.07559425383806229,
+        -0.8265222907066345,
+        -0.004816202446818352,
+        0.024997897446155548
+      ],
+      "guarded_steps": 14,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 22
+      },
+      "holds": 22,
+      "index": 28,
+      "max_lift_m": 0.021445471793413162,
+      "min_cup_target_distance_m": 0.1282966045992493,
+      "min_gripper_cup_distance_m": 0.02584634526565318,
+      "placement_seed": 2054,
+      "recoveries": 22,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.23537562787532806,
+        0.10793198645114899
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.774199962615967e-08,
+      "cup_start_xy_m": [
+        -0.31694096326828003,
+        -0.07636738568544388
+      ],
+      "duration_s": 90.04127375799726,
+      "final_cup_target_distance_m": 0.06054077880757895,
+      "final_gripper_cup_distance_m": 0.07652619886806307,
+      "final_state": [
+        -0.027029085904359818,
+        0.8176062397824174,
+        -0.6109008696057668,
+        -0.15637482702732086,
+        -0.18901684880256653,
+        0.0930633395910263,
+        0.0
+      ],
+      "guarded_steps": 1,
+      "hold_reasons": {
+        "current state outside limits": 234
+      },
+      "holds": 234,
+      "index": 29,
+      "max_lift_m": 0.11460974998772144,
+      "min_cup_target_distance_m": 0.049154041272697305,
+      "min_gripper_cup_distance_m": 0.007256014858955456,
+      "placement_seed": 2055,
+      "recoveries": 234,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.24441298842430115,
+        0.04952477663755417
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 10,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 6.51925802230835e-08,
+      "cup_start_xy_m": [
+        -0.340488076210022,
+        -0.11053743213415146
+      ],
+      "duration_s": 90.03938815199945,
+      "final_cup_target_distance_m": 0.06170162378204397,
+      "final_gripper_cup_distance_m": 0.04114711167077126,
+      "final_state": [
+        -0.005379416514188051,
+        -0.33898210598365014,
+        -0.5643641259648672,
+        -0.09873417764902115,
+        1.084138035774231,
+        -0.027851415798068047,
+        8.151938573064399e-07
+      ],
+      "guarded_steps": 5,
+      "hold_reasons": {
+        "current state outside limits": 49
+      },
+      "holds": 49,
+      "index": 30,
+      "max_lift_m": 0.14338659681379795,
+      "min_cup_target_distance_m": 0.03088204511199274,
+      "min_gripper_cup_distance_m": 0.006300184819651344,
+      "placement_seed": 2056,
+      "recoveries": 49,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.27792009711265564,
+        0.020590052008628845
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 4.6566128730773926e-08,
+      "cup_start_xy_m": [
+        -0.31647032499313354,
+        -0.14745214581489563
+      ],
+      "duration_s": 90.03932578700187,
+      "final_cup_target_distance_m": 0.18205745399100412,
+      "final_gripper_cup_distance_m": 0.33743707153407765,
+      "final_state": [
+        -0.4918197691440582,
+        -0.576067478193199,
+        0.8758559319994578,
+        -0.0601380430161953,
+        -0.8478226661682129,
+        -0.02334132045507431,
+        0.02059042640030384
+      ],
+      "guarded_steps": 15,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 2
+      },
+      "holds": 2,
+      "index": 31,
+      "max_lift_m": 6.3907355070114136e-06,
+      "min_cup_target_distance_m": 0.14528972066539547,
+      "min_gripper_cup_distance_m": 0.0170934327137967,
+      "placement_seed": 2057,
+      "recoveries": 2,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2703404724597931,
+        -0.009679865092039108
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 4.842877388000488e-08,
+      "cup_start_xy_m": [
+        -0.30828219652175903,
+        -0.02631193958222866
+      ],
+      "duration_s": 90.03624895500252,
+      "final_cup_target_distance_m": 0.18539172918187616,
+      "final_gripper_cup_distance_m": 0.19119180213809583,
+      "final_state": [
+        -0.47648537158966064,
+        -0.4998330779208297,
+        0.6811264250300059,
+        -0.08338284492492676,
+        -0.7439290285110474,
+        -0.01663834974169731,
+        0.02370496839284897
+      ],
+      "guarded_steps": 15,
+      "hold_reasons": {
+        "current state outside limits": 109,
+        "gripper exceeds contract stroke": 11
+      },
+      "holds": 120,
+      "index": 32,
+      "max_lift_m": 0.006488204002380371,
+      "min_cup_target_distance_m": 0.14528964920087287,
+      "min_gripper_cup_distance_m": 0.026827400622963415,
+      "placement_seed": 2058,
+      "recoveries": 120,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.21760790050029755,
+        0.08721035718917847
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 3.725290298461914e-08,
+      "cup_start_xy_m": [
+        -0.33788618445396423,
+        0.10982056707143784
+      ],
+      "duration_s": 90.03839347500616,
+      "final_cup_target_distance_m": 0.14528972222005604,
+      "final_gripper_cup_distance_m": 0.23446164852718848,
+      "final_state": [
+        -0.20993734896183014,
+        0.5043237202034837,
+        0.2613512668631205,
+        0.22272931039333344,
+        -1.167757272720337,
+        -0.004869892727583647,
+        0.0002203352196374908
+      ],
+      "guarded_steps": 0,
+      "hold_reasons": {},
+      "holds": 0,
+      "index": 33,
+      "max_lift_m": 7.078051567077637e-08,
+      "min_cup_target_distance_m": 0.14528953177533666,
+      "min_gripper_cup_distance_m": 0.0860625706796773,
+      "placement_seed": 2059,
+      "recoveries": 0,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.21020378172397614,
+        0.17914830148220062
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 10,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 4.6566128730773926e-08,
+      "cup_start_xy_m": [
+        -0.311773419380188,
+        0.001850724802352488
+      ],
+      "duration_s": 90.03708843299682,
+      "final_cup_target_distance_m": 0.1812816225523884,
+      "final_gripper_cup_distance_m": 0.1593038662518744,
+      "final_state": [
+        -0.5952977538108826,
+        -0.48573312236205285,
+        0.4957194719336161,
+        -0.0730084776878357,
+        -0.3735523521900177,
+        -0.01270672120153904,
+        0.02500000037252903
+      ],
+      "guarded_steps": 16,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 151
+      },
+      "holds": 151,
+      "index": 34,
+      "max_lift_m": 0.020776458084583282,
+      "min_cup_target_distance_m": 0.13231142016130812,
+      "min_gripper_cup_distance_m": 0.02665512005344364,
+      "placement_seed": 2060,
+      "recoveries": 151,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2111496478319168,
+        0.10665526241064072
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 6.891787052154541e-08,
+      "cup_start_xy_m": [
+        -0.3664059042930603,
+        0.12098652869462967
+      ],
+      "duration_s": 90.03966499499802,
+      "final_cup_target_distance_m": 0.15979302283376257,
+      "final_gripper_cup_distance_m": 0.13076489820157844,
+      "final_state": [
+        -0.6087135076522827,
+        -0.5043168969287032,
+        0.5708994362375864,
+        -0.08178827911615372,
+        -0.5588643550872803,
+        -0.027757719159126282,
+        0.02500000037252903
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "current state outside limits": 2,
+        "gripper exceeds contract stroke": 211
+      },
+      "holds": 213,
+      "index": 35,
+      "max_lift_m": 5.5655837059021e-06,
+      "min_cup_target_distance_m": 0.14528492360815004,
+      "min_gripper_cup_distance_m": 0.0353692089594285,
+      "placement_seed": 2061,
+      "recoveries": 213,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.23840101063251495,
+        0.18971674144268036
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.587935447692871e-08,
+      "cup_start_xy_m": [
+        -0.30210840702056885,
+        -0.12386901676654816
+      ],
+      "duration_s": 90.0425233470014,
+      "final_cup_target_distance_m": 0.2051584873785362,
+      "final_gripper_cup_distance_m": 0.3467757535981778,
+      "final_state": [
+        -0.6421752572059631,
+        -0.4993971891535873,
+        0.7505498621485361,
+        -0.06362023949623108,
+        -0.9492499232292175,
+        -0.013777137733995914,
+        0.02499886229634285
+      ],
+      "guarded_steps": 7,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 13
+      },
+      "holds": 13,
+      "index": 36,
+      "max_lift_m": 2.2895634174346924e-05,
+      "min_cup_target_distance_m": 0.14528985671528755,
+      "min_gripper_cup_distance_m": 0.0201498403267281,
+      "placement_seed": 2062,
+      "recoveries": 13,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.249568909406662,
+        0.011588563211262226
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.774199962615967e-08,
+      "cup_start_xy_m": [
+        -0.2763684093952179,
+        0.0646650642156601
+      ],
+      "duration_s": 90.03606035199482,
+      "final_cup_target_distance_m": 0.17076076653547917,
+      "final_gripper_cup_distance_m": 0.16523065916176244,
+      "final_state": [
+        -0.8018489480018616,
+        -0.4540741152896041,
+        0.46549961900926917,
+        -0.08812735974788666,
+        -0.565290629863739,
+        -0.033183515071868896,
+        0.02500000037252903
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 130
+      },
+      "holds": 130,
+      "index": 37,
+      "max_lift_m": 6.32014125585556e-05,
+      "min_cup_target_distance_m": 0.14528981197636204,
+      "min_gripper_cup_distance_m": 0.027661747744497773,
+      "placement_seed": 2063,
+      "recoveries": 130,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.1549849510192871,
+        0.144510418176651
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 6.146728992462158e-08,
+      "cup_start_xy_m": [
+        -0.39347532391548157,
+        -0.04525370895862579
+      ],
+      "duration_s": 90.03674248400057,
+      "final_cup_target_distance_m": 0.183075420107741,
+      "final_gripper_cup_distance_m": 0.29300417632760395,
+      "final_state": [
+        -0.6001880764961243,
+        -0.4662205882205123,
+        0.6853208038828501,
+        -0.061642661690711975,
+        -0.8495981097221375,
+        0.0016943274531513453,
+        0.024999473243951797
+      ],
+      "guarded_steps": 9,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 19
+      },
+      "holds": 19,
+      "index": 38,
+      "max_lift_m": 2.1830201148986816e-06,
+      "min_cup_target_distance_m": 0.14528988233224133,
+      "min_gripper_cup_distance_m": 0.034584617649841866,
+      "placement_seed": 2064,
+      "recoveries": 19,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.3061729371547699,
+        0.07088179141283035
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 4.842877388000488e-08,
+      "cup_start_xy_m": [
+        -0.3076115846633911,
+        -0.0794355571269989
+      ],
+      "duration_s": 90.0396860519977,
+      "final_cup_target_distance_m": 0.2183280484969746,
+      "final_gripper_cup_distance_m": 0.3069406960462238,
+      "final_state": [
+        -0.572158932685852,
+        -0.4075154669417495,
+        0.6320201847574839,
+        -0.06436026096343994,
+        -0.812791645526886,
+        -0.0013227114686742425,
+        0.02500000037252903
+      ],
+      "guarded_steps": 14,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 29
+      },
+      "holds": 29,
+      "index": 39,
+      "max_lift_m": 0.0012618936598300934,
+      "min_cup_target_distance_m": 0.1452897798791395,
+      "min_gripper_cup_distance_m": 0.018028683748149178,
+      "placement_seed": 2065,
+      "recoveries": 29,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2371411770582199,
+        0.04761981591582298
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 8.381903171539307e-08,
+      "cup_start_xy_m": [
+        -0.3068297207355499,
+        -0.08675912767648697
+      ],
+      "duration_s": 90.0387672010038,
+      "final_cup_target_distance_m": 0.1228507650041607,
+      "final_gripper_cup_distance_m": 0.009241187164764417,
+      "final_state": [
+        0.15665596723556519,
+        -0.21820098234549704,
+        -0.06532612257980022,
+        -0.021168697625398636,
+        0.5743817687034607,
+        0.18843936920166016,
+        0.00577625073492527
+      ],
+      "guarded_steps": 0,
+      "hold_reasons": {
+        "current state outside limits": 1
+      },
+      "holds": 1,
+      "index": 40,
+      "max_lift_m": 0.09724373184144497,
+      "min_cup_target_distance_m": 0.09833896116799482,
+      "min_gripper_cup_distance_m": 0.008678420442660956,
+      "placement_seed": 2066,
+      "recoveries": 1,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.23928098380565643,
+        0.0418735072016716
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 10,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 3.725290298461914e-08,
+      "cup_start_xy_m": [
+        -0.3582448959350586,
+        -0.10611731559038162
+      ],
+      "duration_s": 90.03881266599637,
+      "final_cup_target_distance_m": 0.16892210917598396,
+      "final_gripper_cup_distance_m": 0.3141534921037061,
+      "final_state": [
+        -0.5875097513198853,
+        -0.475956053270256,
+        0.7419117186091074,
+        -0.06042439863085747,
+        -0.9540749788284302,
+        -0.0053635467775166035,
+        0.024998655542731285
+      ],
+      "guarded_steps": 13,
+      "hold_reasons": {
+        "current state outside limits": 76,
+        "gripper exceeds contract stroke": 6
+      },
+      "holds": 82,
+      "index": 41,
+      "max_lift_m": 0.009526791051030159,
+      "min_cup_target_distance_m": 0.14528985239108955,
+      "min_gripper_cup_distance_m": 0.024465742108745872,
+      "placement_seed": 2067,
+      "recoveries": 82,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2922981083393097,
+        0.023343829438090324
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.21540641784668e-08,
+      "cup_start_xy_m": [
+        -0.34129855036735535,
+        -0.09381642937660217
+      ],
+      "duration_s": 90.03667884799506,
+      "final_cup_target_distance_m": 0.19817723615038169,
+      "final_gripper_cup_distance_m": 0.33653777424081377,
+      "final_state": [
+        -0.6279619336128235,
+        -0.5143265433444136,
+        0.8616907093546519,
+        -0.048036228865385056,
+        -1.1201173067092896,
+        -0.0012043497990816832,
+        0.024998702108860016
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "current state outside limits": 1,
+        "gripper exceeds contract stroke": 63
+      },
+      "holds": 64,
+      "index": 42,
+      "max_lift_m": 5.459412932395935e-06,
+      "min_cup_target_distance_m": 0.14528988129551632,
+      "min_gripper_cup_distance_m": 0.026561104457534897,
+      "placement_seed": 2068,
+      "recoveries": 64,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.27281102538108826,
+        0.034318871796131134
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.029141902923584e-08,
+      "cup_start_xy_m": [
+        -0.3833042085170746,
+        0.06789833307266235
+      ],
+      "duration_s": 90.04243362999841,
+      "final_cup_target_distance_m": 0.14637658981091695,
+      "final_gripper_cup_distance_m": 0.1259858922155131,
+      "final_state": [
+        -0.49096357822418213,
+        -0.4877761907710189,
+        0.6248598787806162,
+        -0.08102132380008698,
+        -0.6803349256515503,
+        -0.019038628786802292,
+        0.02499673329293728
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "current state outside limits": 10,
+        "gripper exceeds contract stroke": 84
+      },
+      "holds": 94,
+      "index": 43,
+      "max_lift_m": 9.248033165931702e-06,
+      "min_cup_target_distance_m": 0.14311528357492012,
+      "min_gripper_cup_distance_m": 0.025833192214155778,
+      "placement_seed": 2069,
+      "recoveries": 94,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.26645272970199585,
+        0.154240220785141
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.587935447692871e-08,
+      "cup_start_xy_m": [
+        -0.36672836542129517,
+        0.08806155622005463
+      ],
+      "duration_s": 90.03897730700555,
+      "final_cup_target_distance_m": 0.1613382678591055,
+      "final_gripper_cup_distance_m": 0.127903035729271,
+      "final_state": [
+        -0.5150510668754578,
+        -0.4745459265841598,
+        0.5212660822889933,
+        -0.07736582309007645,
+        -0.5351385474205017,
+        -0.03421197831630707,
+        0.024979716166853905
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 235
+      },
+      "holds": 235,
+      "index": 44,
+      "max_lift_m": 3.6954879760742188e-06,
+      "min_cup_target_distance_m": 0.14528951049186875,
+      "min_gripper_cup_distance_m": 0.027979675519558576,
+      "placement_seed": 2070,
+      "recoveries": 235,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.2448827177286148,
+        0.16719920933246613
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 6.146728992462158e-08,
+      "cup_start_xy_m": [
+        -0.34840086102485657,
+        -0.13334955275058746
+      ],
+      "duration_s": 90.03479162199801,
+      "final_cup_target_distance_m": 0.10589342356577493,
+      "final_gripper_cup_distance_m": 0.01691018109624656,
+      "final_state": [
+        -0.24507896602153778,
+        -0.6249391741885298,
+        -0.3290205206849447,
+        -0.10558724403381348,
+        1.1881113052368164,
+        -0.054703664034605026,
+        0.003972253762185574
+      ],
+      "guarded_steps": 4,
+      "hold_reasons": {
+        "current state outside limits": 75
+      },
+      "holds": 75,
+      "index": 45,
+      "max_lift_m": 0.12432544492185116,
+      "min_cup_target_distance_m": 0.019934320576007733,
+      "min_gripper_cup_distance_m": 0.007550115591445745,
+      "placement_seed": 2071,
+      "recoveries": 75,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.29268425703048706,
+        0.0008324426598846912
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 6.705522537231445e-08,
+      "cup_start_xy_m": [
+        -0.36083027720451355,
+        0.07612569630146027
+      ],
+      "duration_s": 90.0402515609967,
+      "final_cup_target_distance_m": 0.17792937810782858,
+      "final_gripper_cup_distance_m": 0.12479959930800655,
+      "final_state": [
+        -0.5020383596420288,
+        -0.5539306111468428,
+        0.6618399713060984,
+        -0.060327932238578796,
+        -0.5398486852645874,
+        -0.03870827332139015,
+        0.024991653859615326
+      ],
+      "guarded_steps": 7,
+      "hold_reasons": {
+        "current state outside limits": 1,
+        "gripper exceeds contract stroke": 160
+      },
+      "holds": 161,
+      "index": 46,
+      "max_lift_m": 6.4373016357421875e-06,
+      "min_cup_target_distance_m": 0.14528982631979273,
+      "min_gripper_cup_distance_m": 0.02692852797305093,
+      "placement_seed": 2072,
+      "recoveries": 161,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.24122636020183563,
+        0.15861259400844574
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 12,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.21540641784668e-08,
+      "cup_start_xy_m": [
+        -0.2680054306983948,
+        0.02934243716299534
+      ],
+      "duration_s": 90.03570251700148,
+      "final_cup_target_distance_m": 0.05920026999143906,
+      "final_gripper_cup_distance_m": 0.011938951200257432,
+      "final_state": [
+        -0.6365506649017334,
+        -0.2344444103373641,
+        -0.37553619408391625,
+        -0.08322449028491974,
+        0.8329342603683472,
+        -0.09032616764307022,
+        0.006114160642027855
+      ],
+      "guarded_steps": 4,
+      "hold_reasons": {
+        "current state outside limits": 10
+      },
+      "holds": 10,
+      "index": 47,
+      "max_lift_m": 0.0680103674530983,
+      "min_cup_target_distance_m": 0.018996705007323776,
+      "min_gripper_cup_distance_m": 0.004842667056059116,
+      "placement_seed": 2073,
+      "recoveries": 10,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.1571282297372818,
+        0.12323293089866638
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 10,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.21540641784668e-08,
+      "cup_start_xy_m": [
+        -0.32859545946121216,
+        0.055780891329050064
+      ],
+      "duration_s": 90.03918872399663,
+      "final_cup_target_distance_m": 0.17031330285509064,
+      "final_gripper_cup_distance_m": 0.12997871894643115,
+      "final_state": [
+        -0.557564914226532,
+        -0.46348506285086816,
+        0.645646402599586,
+        -0.06927052140235901,
+        -0.7336032390594482,
+        -0.015269947238266468,
+        0.024750694632530212
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 77
+      },
+      "holds": 77,
+      "index": 48,
+      "max_lift_m": 9.6932053565979e-06,
+      "min_cup_target_distance_m": 0.145289459891423,
+      "min_gripper_cup_distance_m": 0.04734567718887954,
+      "placement_seed": 2074,
+      "recoveries": 77,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.21236620843410492,
+        0.1429581493139267
+      ],
+      "time_to_success_s": null
+    },
+    {
+      "approach_steps": 11,
+      "close_gated_steps": 0,
+      "cup_rest_z_m": 5.21540641784668e-08,
+      "cup_start_xy_m": [
+        -0.30549588799476624,
+        -0.040585197508335114
+      ],
+      "duration_s": 90.03726827900391,
+      "final_cup_target_distance_m": 0.2470222972037581,
+      "final_gripper_cup_distance_m": 0.2915404566562431,
+      "final_state": [
+        -0.562998354434967,
+        -0.4120386548174972,
+        0.6279683802149424,
+        -0.06791288405656815,
+        -0.808944046497345,
+        -0.003687317715957761,
+        0.024804899469017982
+      ],
+      "guarded_steps": 2,
+      "hold_reasons": {
+        "gripper exceeds contract stroke": 27
+      },
+      "holds": 27,
+      "index": 49,
+      "max_lift_m": 4.481710493564606e-05,
+      "min_cup_target_distance_m": 0.14528995953887774,
+      "min_gripper_cup_distance_m": 0.012105765275103224,
+      "placement_seed": 2075,
+      "recoveries": 27,
+      "steps": 450,
+      "success": false,
+      "target_xy_m": [
+        -0.22024717926979065,
+        0.07706616818904877
+      ],
+      "time_to_success_s": null
+    }
+  ],
+  "utc": "2026-12-10T09:38:12.062230+00:00"
+}
