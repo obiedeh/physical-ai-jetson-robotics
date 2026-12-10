@@ -86,8 +86,9 @@ const SynriaGuide = (() => {
       "Reopening a view does not stop or restart capture. Inspect the restored session before taking action."], doc:"runbook"},
     training: {title:"Record for the best training results", summary:"The model learns only what the takes show it: vary the placement, start off the fold, show recoveries, settle before lifting.", steps:[
       "Vary the placement on every take with the Randomize 1x, 2x and 3x buttons, rotated across takes, so the dataset covers the reachable band. Fixed-spot takes stopped teaching anything after about 25; varied takes were the only ones that produced picks from new spots.",
-      "Start every take a little off the folded rest pose; at the fold Joint2 sits within a degree of its recording bound.",
-      "In about one take in five, start the grasp slightly off, back off and re-grasp, so the model sees a recovery and not only perfect approaches.",
+      "Start every take a little off the folded rest pose; at the fold Joint2 reads past its 100 deg bound, and a policy trained on rest frames heads for a target the safety client cuts back.",
+      "Show a recovery in about one take in four or five, no more, and keep every other take clean with one grasp and one place: a grasp recovery backs off and re-grasps; a place recovery sets the cup down clearly off the yellow mark, then picks it up and places it inside.",
+      "Make the miss obvious to the front camera before correcting it, and go straight from the miss to the correction with no pause; a near miss looks like a success.",
       "Approach from whatever direction suits the cup in one continuous motion with no pauses, keep the gripper fully open until the cup is between the fingers, then close in one deliberate squeeze; use one approach style across a session. Tightening on the way in teaches closing by timing instead of by sight.",
       "Close the gripper, let it settle for a beat, then lift; finish the way the scene scores the task: for pick_cup the cup held clear of the table, for cup_pick_and_place the cup released upright inside the mark with the gripper backed away.",
       "Keep the pace and the camera framing unchanged within a session, label honestly (Aborted for a take you did not attempt), and aim for 50 or more takes in one session."], doc:"protocol"},
