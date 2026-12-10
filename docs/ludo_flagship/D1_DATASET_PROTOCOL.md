@@ -93,8 +93,10 @@ rules above stay as pre-registered for the physical D1 skills.
   2x and 3x across takes so the dataset covers the reachable band. Takes from one
   fixed spot stopped improving the held-out error after about 25; takes from
   varied spots were the only ones that produced closed-loop picks from new spots.
-- Start every take a little off the folded rest pose; at the fold Joint2 sits
-  within a degree of its recording bound.
+- Start every take a little off the folded rest pose. Since 2026-12-09 Joint2
+  has a 3 degree recording tolerance (103 deg, recorded state only; commands stay
+  at 100 deg), which covers the fold as read on 9 Dec (101.2 to 102.7 deg), so
+  takes that start or end at rest pass the limits gate.
 - In about one take in five, show a recovery: start the grasp slightly off, back
   off and re-grasp. The common closed-loop failure was a miss of a few
   centimetres with no idea what to do next.

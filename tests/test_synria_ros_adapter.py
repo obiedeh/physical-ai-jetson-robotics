@@ -1181,6 +1181,7 @@ def test_command_path_keeps_exact_limits_without_recording_tolerance(setup: Any)
     limits_path = Path(setup.config["limits"])
     content = json.loads(limits_path.read_text())
     content["recording_tolerance_deg"] = 1.0
+    content["recording_tolerance_deg_by_joint"] = {"Joint5": 3.0}
     limits_path.write_text(json.dumps(content))
     exact_upper = content["joint_limits_rad"]["Joint5"][1]
     # Start 0.0145 rad below Joint5's exact upper bound, inside every joint's exact range, so
@@ -1193,9 +1194,9 @@ def test_command_path_keeps_exact_limits_without_recording_tolerance(setup: Any)
     # Clamped to the exact bound, not bound plus tolerance.
     assert published[4] == pytest.approx(exact_upper)
     assert published[0] == pytest.approx(exact_upper - 0.0145 + 0.03)  # others delta-limited only
-    # A state 0.5 degrees past the exact bound is inside the recording tolerance but is
-    # still refused by the command path.
-    setup.sources.position = exact_upper + math.radians(0.5)
+    # A state 2 degrees past the exact bound is inside the Joint5 recording override but
+    # is still refused by the command path.
+    setup.sources.position = exact_upper + math.radians(2.0)
     with pytest.raises(RuntimeError, match="outside configured limits"):
         io.offer((1.0,) * 7)
     io.close()
