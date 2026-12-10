@@ -1,0 +1,40 @@
+{
+  "schema": "scan-to-twin-isaac-check-v1",
+  "board": "rtx-5090-workstation",
+  "gpu": "NVIDIA GeForce RTX 5090, 580.196.07",
+  "started_at_utc": "2026-12-09T00:26:27+00:00",
+  "isaac_sim": "110.4.0+feature.386251.187cf21b.gl",
+  "twin_usda_sha256": "572f34615d3e760416995e7b837acc614ba721e01e440df0ddb33b51c8abeaef",
+  "stage_open_s": 0.205,
+  "stage_checks": {
+    "metersPerUnit_is_1": true,
+    "upAxis_is_Z": true,
+    "collider_prim": "/World/ScanTwin/Collider",
+    "collider_present": true,
+    "collider_is_triangle_mesh": true,
+    "collider_triangles": 6952,
+    "capture_camera_present": true
+  },
+  "depth_closure": {
+    "what_it_tests": "pipeline closure (intrinsics, units, axes, pose, mesh); not real-world accuracy",
+    "real_valid_pixels": 263862,
+    "sim_covers_real_fraction": 0.9552,
+    "sim_hits_outside_real_mask": 576,
+    "median_abs_err_mm": 0.0,
+    "mean_err_mm": -0.39,
+    "p95_abs_err_mm": 5.94,
+    "p99_abs_err_mm": 12.68,
+    "within_5mm_fraction": 0.939,
+    "sensor_noise_std_mm_p50": 1.19
+  },
+  "physics_drop": {
+    "cube_size_m": 0.05,
+    "drop_height_m": 0.1,
+    "ccd": false,
+    "desk_top_height_from_scan_m": 0.778,
+    "cubes": [],
+    "max_abs_rest_err_mm": null,
+    "any_fell_through": false
+  },
+  "finished_at_utc": "2026-12-09T00:26:30+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "cad-convert-v1",
+  "board": "rtx-5090-workstation",
+  "converted_at_utc": "2026-12-09T00:38:41+00:00",
+  "converter": "omni.kit.converter.hoops_core-512.2.1",
+  "input": {
+    "file": "Building-Architecture.ifc",
+    "sha256": "8790a1e193e82b8e7e7f337ec2633cd40f2120590317a1443503a25b079e2e80"
+  },
+  "options": {
+    "sceneOpMetersPerUnit": 1.0,
+    "sceneOpUpAxis": 2,
+    "convertMetadata": true
+  },
+  "file_format_args": {
+    "sceneOpMetersPerUnit": "1.0",
+    "sceneOpUpAxis": "2",
+    "convertMetadata": "true"
+  },
+  "error_code": 0,
+  "error_msg": "",
+  "wall_s": 1.894,
+  "output": {
+    "file": "building_architecture.usd",
+    "sha256": "c399ec0545791ed97ce01d865c7d9d22324da26a33744f2f3ca843a52d2f10be"
+  }
+}

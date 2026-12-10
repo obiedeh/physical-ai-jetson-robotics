@@ -1,0 +1,195 @@
+{
+  "schema": "scan-to-twin-isaac-check-v1",
+  "board": "rtx-5090-workstation",
+  "gpu": "NVIDIA GeForce RTX 5090, 580.196.07",
+  "started_at_utc": "2026-12-09T00:23:38+00:00",
+  "isaac_sim": "110.4.0+feature.386251.187cf21b.gl",
+  "twin_usda_sha256": "450e9196cd3ff3db4e4004d9cb2a9f196066b3bfa2263ac6a9a0b626e635edd1",
+  "stage_open_s": 0.191,
+  "stage_checks": {
+    "metersPerUnit_is_1": true,
+    "upAxis_is_Z": true,
+    "surface_has_collider": true,
+    "collider_is_triangle_mesh": true,
+    "capture_camera_present": true
+  },
+  "depth_closure": {
+    "what_it_tests": "pipeline closure (intrinsics, units, axes, pose, mesh); not real-world accuracy",
+    "real_valid_pixels": 263862,
+    "sim_covers_real_fraction": 0.9552,
+    "sim_hits_outside_real_mask": 576,
+    "median_abs_err_mm": 0.0,
+    "mean_err_mm": -0.39,
+    "p95_abs_err_mm": 5.94,
+    "p99_abs_err_mm": 12.68,
+    "within_5mm_fraction": 0.939,
+    "sensor_noise_std_mm_p50": 1.19
+  },
+  "physics_drop": {
+    "cube_size_m": 0.05,
+    "drop_height_m": 0.25,
+    "ccd": false,
+    "desk_top_height_from_scan_m": 0.778,
+    "cubes": [
+      {
+        "surface": "floor",
+        "drop_xy": [
+          0.3326,
+          0.4702
+        ],
+        "surface_z": -0.0005,
+        "rest_z": 0.0329,
+        "rest_minus_expected_mm": 8.43,
+        "xy_drift_mm": 14.3,
+        "fell_through": false
+      },
+      {
+        "surface": "floor",
+        "drop_xy": [
+          0.2739,
+          0.1158
+        ],
+        "surface_z": -0.0026,
+        "rest_z": 0.027,
+        "rest_minus_expected_mm": 4.65,
+        "xy_drift_mm": 2.6,
+        "fell_through": false
+      },
+      {
+        "surface": "floor",
+        "drop_xy": [
+          0.271,
+          0.3114
+        ],
+        "surface_z": -0.0013,
+        "rest_z": 0.0301,
+        "rest_minus_expected_mm": 6.43,
+        "xy_drift_mm": 2.1,
+        "fell_through": false
+      },
+      {
+        "surface": "floor",
+        "drop_xy": [
+          0.2227,
+          -0.0062
+        ],
+        "surface_z": -0.0015,
+        "rest_z": 0.0304,
+        "rest_minus_expected_mm": 6.89,
+        "xy_drift_mm": 1.5,
+        "fell_through": false
+      },
+      {
+        "surface": "floor",
+        "drop_xy": [
+          0.3141,
+          0.5928
+        ],
+        "surface_z": 0.002,
+        "rest_z": 0.0336,
+        "rest_minus_expected_mm": 6.64,
+        "xy_drift_mm": 7.9,
+        "fell_through": false
+      },
+      {
+        "surface": "floor",
+        "drop_xy": [
+          0.2102,
+          0.4575
+        ],
+        "surface_z": -0.0014,
+        "rest_z": -69.5364,
+        "rest_minus_expected_mm": -69559.99,
+        "xy_drift_mm": 1586.4,
+        "fell_through": true
+      },
+      {
+        "surface": "floor",
+        "drop_xy": [
+          0.6089,
+          0.1849
+        ],
+        "surface_z": -0.0042,
+        "rest_z": 0.0275,
+        "rest_minus_expected_mm": 6.72,
+        "xy_drift_mm": 2.0,
+        "fell_through": false
+      },
+      {
+        "surface": "floor",
+        "drop_xy": [
+          0.402,
+          0.0746
+        ],
+        "surface_z": -0.0011,
+        "rest_z": 0.0303,
+        "rest_minus_expected_mm": 6.4,
+        "xy_drift_mm": 0.9,
+        "fell_through": false
+      },
+      {
+        "surface": "desk_top",
+        "drop_xy": [
+          0.6226,
+          -0.3502
+        ],
+        "surface_z": 0.7882,
+        "rest_z": 0.815,
+        "rest_minus_expected_mm": 1.86,
+        "xy_drift_mm": 3.6,
+        "fell_through": false
+      },
+      {
+        "surface": "desk_top",
+        "drop_xy": [
+          0.6162,
+          -0.207
+        ],
+        "surface_z": 0.7859,
+        "rest_z": 0.8134,
+        "rest_minus_expected_mm": 2.5,
+        "xy_drift_mm": 1.9,
+        "fell_through": false
+      },
+      {
+        "surface": "desk_top",
+        "drop_xy": [
+          0.133,
+          -0.2364
+        ],
+        "surface_z": 0.7855,
+        "rest_z": -66.7611,
+        "rest_minus_expected_mm": -67571.63,
+        "xy_drift_mm": 1073.6,
+        "fell_through": true
+      },
+      {
+        "surface": "desk_top",
+        "drop_xy": [
+          0.2998,
+          -0.2926
+        ],
+        "surface_z": 0.7862,
+        "rest_z": 0.8131,
+        "rest_minus_expected_mm": 1.93,
+        "xy_drift_mm": 2.1,
+        "fell_through": false
+      },
+      {
+        "surface": "desk_top",
+        "drop_xy": [
+          0.4856,
+          -0.2196
+        ],
+        "surface_z": 0.7871,
+        "rest_z": 0.8146,
+        "rest_minus_expected_mm": 2.5,
+        "xy_drift_mm": 0.7,
+        "fell_through": false
+      }
+    ],
+    "max_abs_rest_err_mm": 69559.99,
+    "any_fell_through": true
+  },
+  "finished_at_utc": "2026-12-09T00:23:42+00:00"
+}

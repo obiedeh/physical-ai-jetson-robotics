@@ -1,0 +1,331 @@
+{
+  "schema": "cad-compare-v1",
+  "usd": {
+    "file": "building_architecture.usd",
+    "metersPerUnit": 1.0,
+    "upAxis": "Z"
+  },
+  "reference_kernel": "ifcopenshell 0.9.0.post1",
+  "source": {
+    "file": "Building-Architecture.ifc",
+    "sha256": "8790a1e193e82b8e7e7f337ec2633cd40f2120590317a1443503a25b079e2e80",
+    "schema": "IFC4",
+    "licence": "CC BY 4.0, buildingSMART International (Sample-Test-Files)"
+  },
+  "tolerances": {
+    "bbox_corner_m": 0.005,
+    "area_and_volume_relative": 0.01
+  },
+  "summary": {
+    "reference_solid_elements": 12,
+    "found_in_usd_by_global_id": 12,
+    "with_geometry_in_usd": 12,
+    "bbox_match": 12,
+    "area_match": 12,
+    "usd_elements_with_geometry_not_in_reference": []
+  },
+  "elements": [
+    {
+      "global_id": "3_4VN63S96DfWiJjgG8j1C",
+      "ifc_class": "IfcBuildingElementProxy",
+      "name": "sand bedding",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/IFCBUILDINGELEMENTPROXY/tn__sandbedding_lB",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        3.35,
+        3.35,
+        -0.59869
+      ],
+      "usd_bbox_max_m": [
+        8.25,
+        8.65,
+        -0.25
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": 0.0,
+      "usd_volume_m3": 6.345858,
+      "volume_rel_diff": 0.0,
+      "usd_triangles": 46,
+      "bbox_match": true,
+      "area_match": true
+    },
+    {
+      "global_id": "2F44QMqSH3TOkM$SZoqCBe",
+      "ifc_class": "IfcBuildingElementProxy",
+      "name": "origin",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/IFCBUILDINGELEMENTPROXY/origin",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "usd_bbox_max_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": 0.0,
+      "usd_volume_m3": 1.0,
+      "volume_rel_diff": 0.0,
+      "usd_triangles": 12,
+      "bbox_match": true,
+      "area_match": true
+    },
+    {
+      "global_id": "3Fit2Fad92zf2f6aWdJtF5",
+      "ifc_class": "IfcBuildingElementProxy",
+      "name": "geo-reference",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/IFCBUILDINGELEMENTPROXY/tn__georeference_zH",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        -29.64253,
+        -14.98572,
+        -1.3
+      ],
+      "usd_bbox_max_m": [
+        -28.01611,
+        -13.30217,
+        -1.2
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": 0.0,
+      "usd_volume_m3": 0.005702,
+      "volume_rel_diff": 6e-05,
+      "usd_triangles": 824,
+      "bbox_match": true,
+      "area_match": true
+    },
+    {
+      "global_id": "3zR0BOEcLADRKln4HYporH",
+      "ifc_class": "IfcSlab",
+      "name": "floor",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCSLAB/floor",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        3.2,
+        3.0,
+        -0.25
+      ],
+      "usd_bbox_max_m": [
+        8.4,
+        8.8,
+        0.0
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": -0.0,
+      "usd_volume_m3": null,
+      "volume_rel_diff": null,
+      "usd_triangles": 73,
+      "bbox_match": true,
+      "area_match": true
+    },
+    {
+      "global_id": "0ZTBBPo6f6bxqV2K7Oelrq",
+      "ifc_class": "IfcSlab",
+      "name": "house - roof - slab left",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/IFCROOF/tn__houseroof_k96c4/tn__houseroofslableft_sH6BCHv8D",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        2.7,
+        2.7,
+        2.87574
+      ],
+      "usd_bbox_max_m": [
+        5.1,
+        9.3,
+        5.7
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": -0.0,
+      "usd_volume_m3": 6.720344,
+      "volume_rel_diff": 0.0,
+      "usd_triangles": 12,
+      "bbox_match": true,
+      "area_match": true
+    },
+    {
+      "global_id": "12UVOn4wvAJPMUExKdZLb8",
+      "ifc_class": "IfcSlab",
+      "name": "house - roof - slab right",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/IFCROOF/tn__houseroof_k96c4/tn__houseroofslabright_tI6BCHd9D",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        5.1,
+        2.7,
+        1.47574
+      ],
+      "usd_bbox_max_m": [
+        8.9,
+        9.3,
+        5.7
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": 0.0,
+      "usd_volume_m3": 9.363509,
+      "volume_rel_diff": 0.0,
+      "usd_triangles": 40,
+      "bbox_match": true,
+      "area_match": true
+    },
+    {
+      "global_id": "1AQAupaRP1txwK1AGiN61V",
+      "ifc_class": "IfcWall",
+      "name": "house - outer wall - house right front",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__houseouterwallhouserightfront_ZU6CHIOUrEJ",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        7.0,
+        3.0,
+        -0.25
+      ],
+      "usd_bbox_max_m": [
+        7.2,
+        4.8,
+        3.37574
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": 0.0,
+      "usd_volume_m3": 1.269265,
+      "volume_rel_diff": -0.0,
+      "usd_triangles": 12,
+      "bbox_match": true,
+      "area_match": true
+    },
+    {
+      "global_id": "3wdauVJT5Fx9drrREiDqA$",
+      "ifc_class": "IfcWall",
+      "name": "house - outer wall - house right back",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__houseouterwallhouserightback_YT6CHIOUeEJ",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        8.4,
+        4.8,
+        -0.25
+      ],
+      "usd_bbox_max_m": [
+        8.6,
+        9.0,
+        1.97574
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": -0.0,
+      "usd_volume_m3": 1.785618,
+      "volume_rel_diff": 0.0,
+      "usd_triangles": 12,
+      "bbox_match": true,
+      "area_match": true
+    },
+    {
+      "global_id": "0OfZwWc8j9QP5uX8xPTxDH",
+      "ifc_class": "IfcWall",
+      "name": "house - outer wall - house left",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__houseouterwallhouseleft_yN6CHIOtBJ",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        3.0,
+        3.0,
+        -0.25
+      ],
+      "usd_bbox_max_m": [
+        3.2,
+        9.0,
+        3.37574
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": 0.0,
+      "usd_volume_m3": 4.230883,
+      "volume_rel_diff": 0.0,
+      "usd_triangles": 12,
+      "bbox_match": true,
+      "area_match": true
+    },
+    {
+      "global_id": "0Q5LjisRjDwhFSOc_WQjlF",
+      "ifc_class": "IfcWall",
+      "name": "plumbing wall",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCWALL/tn__plumbingwall_qC",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        8.15,
+        5.0,
+        -0.0
+      ],
+      "usd_bbox_max_m": [
+        8.174,
+        8.8,
+        2.22574
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": 0.0,
+      "usd_volume_m3": 0.164702,
+      "volume_rel_diff": -0.0,
+      "usd_triangles": 24,
+      "bbox_match": true,
+      "area_match": true
+    },
+    {
+      "global_id": "2e9pghUJbBqR4jTInsONQT",
+      "ifc_class": "IfcFurniture",
+      "name": "kitchen",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCSPACE/tn__livingroom_mA/IFCFURNISHINGELEMENT/kitchen",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        7.55,
+        5.5,
+        0.0
+      ],
+      "usd_bbox_max_m": [
+        8.15,
+        7.1,
+        0.9
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": 0.0,
+      "usd_volume_m3": 0.8008,
+      "volume_rel_diff": 0.0,
+      "usd_triangles": 36,
+      "bbox_match": true,
+      "area_match": true
+    },
+    {
+      "global_id": "0xY$LvXaDEswJDk_VU74C_",
+      "ifc_class": "IfcSpace",
+      "name": "living room",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCSPACE/tn__livingroom_mA",
+      "usd_has_geometry": false
+    },
+    {
+      "global_id": "18QhMtUIXBvQktPHXXxs7H",
+      "ifc_class": "IfcSpace",
+      "name": "entry hall",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/tn__housebuilding_oD6x5/tn__00groundfloor_lD/IFCSPACE/tn__entryhall_k9",
+      "usd_has_geometry": false
+    },
+    {
+      "global_id": "1yP7NInQz5uQzbiOpVFFJr",
+      "ifc_class": "IfcSpatialZone",
+      "name": "house - gross volume",
+      "usd_prim": "/building_architecture/tn__ifcsillysamplesceneproject_zQ9GMNaD/tn__environmentsite_wFCy6/tn__housesite_k96c4/IFCROOF_1/tn__housegrossvolume_rG6Cn7",
+      "usd_has_geometry": true,
+      "usd_bbox_min_m": [
+        3.0,
+        3.0,
+        -0.3
+      ],
+      "usd_bbox_max_m": [
+        8.6,
+        9.0,
+        5.7
+      ],
+      "bbox_max_corner_diff_m": 0.0,
+      "area_rel_diff": -0.0,
+      "usd_volume_m3": 143.555997,
+      "volume_rel_diff": -0.0,
+      "usd_triangles": 24,
+      "bbox_match": true,
+      "area_match": true
+    }
+  ]
+}

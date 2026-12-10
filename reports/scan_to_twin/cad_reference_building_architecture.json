@@ -1,0 +1,334 @@
+{
+  "schema": "ifc-reference-v1",
+  "source": {
+    "file": "Building-Architecture.ifc",
+    "sha256": "8790a1e193e82b8e7e7f337ec2633cd40f2120590317a1443503a25b079e2e80",
+    "schema": "IFC4",
+    "licence": "CC BY 4.0, buildingSMART International (Sample-Test-Files)"
+  },
+  "kernel": "ifcopenshell 0.9.0.post1",
+  "length_unit_to_metre": 0.001,
+  "elements": [
+    {
+      "index": 0,
+      "global_id": "3_4VN63S96DfWiJjgG8j1C",
+      "ifc_class": "IfcBuildingElementProxy",
+      "name": "sand bedding",
+      "bbox_min_m": [
+        3.35,
+        3.35,
+        -0.59869
+      ],
+      "bbox_max_m": [
+        8.25,
+        8.65,
+        -0.25
+      ],
+      "area_m2": 50.21071,
+      "volume_m3": 6.345857,
+      "watertight": true,
+      "triangles": 46
+    },
+    {
+      "index": 1,
+      "global_id": "2F44QMqSH3TOkM$SZoqCBe",
+      "ifc_class": "IfcBuildingElementProxy",
+      "name": "origin",
+      "bbox_min_m": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bbox_max_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "area_m2": 6.0,
+      "volume_m3": 1.0,
+      "watertight": true,
+      "triangles": 12
+    },
+    {
+      "index": 2,
+      "global_id": "3Fit2Fad92zf2f6aWdJtF5",
+      "ifc_class": "IfcBuildingElementProxy",
+      "name": "geo-reference",
+      "bbox_min_m": [
+        -29.64253,
+        -14.98572,
+        -1.3
+      ],
+      "bbox_max_m": [
+        -28.01611,
+        -13.30217,
+        -1.2
+      ],
+      "area_m2": 0.88848,
+      "volume_m3": 0.005702,
+      "watertight": true,
+      "triangles": 824
+    },
+    {
+      "index": 3,
+      "global_id": "3zR0BOEcLADRKln4HYporH",
+      "ifc_class": "IfcSlab",
+      "name": "floor",
+      "bbox_min_m": [
+        3.2,
+        3.0,
+        -0.25
+      ],
+      "bbox_max_m": [
+        8.4,
+        8.8,
+        0.0
+      ],
+      "area_m2": 58.75,
+      "volume_m3": null,
+      "watertight": false,
+      "triangles": 73
+    },
+    {
+      "index": 4,
+      "global_id": "0ZTBBPo6f6bxqV2K7Oelrq",
+      "ifc_class": "IfcSlab",
+      "name": "house - roof - slab left",
+      "bbox_min_m": [
+        2.7,
+        2.7,
+        2.87574
+      ],
+      "bbox_max_m": [
+        5.1,
+        9.3,
+        5.7
+      ],
+      "area_m2": 52.43905,
+      "volume_m3": 6.720344,
+      "watertight": true,
+      "triangles": 12
+    },
+    {
+      "index": 5,
+      "global_id": "12UVOn4wvAJPMUExKdZLb8",
+      "ifc_class": "IfcSlab",
+      "name": "house - roof - slab right",
+      "bbox_min_m": [
+        5.1,
+        2.7,
+        1.47574
+      ],
+      "bbox_max_m": [
+        8.9,
+        9.3,
+        5.7
+      ],
+      "area_m2": 72.43602,
+      "volume_m3": 9.363509,
+      "watertight": true,
+      "triangles": 40
+    },
+    {
+      "index": 6,
+      "global_id": "1AQAupaRP1txwK1AGiN61V",
+      "ifc_class": "IfcWall",
+      "name": "house - outer wall - house right front",
+      "bbox_min_m": [
+        7.0,
+        3.0,
+        -0.25
+      ],
+      "bbox_max_m": [
+        7.2,
+        4.8,
+        3.37574
+      ],
+      "area_m2": 14.97206,
+      "volume_m3": 1.269265,
+      "watertight": true,
+      "triangles": 12
+    },
+    {
+      "index": 7,
+      "global_id": "3wdauVJT5Fx9drrREiDqA$",
+      "ifc_class": "IfcWall",
+      "name": "house - outer wall - house right back",
+      "bbox_min_m": [
+        8.4,
+        4.8,
+        -0.25
+      ],
+      "bbox_max_m": [
+        8.6,
+        9.0,
+        1.97574
+      ],
+      "area_m2": 20.73442,
+      "volume_m3": 1.785618,
+      "watertight": true,
+      "triangles": 12
+    },
+    {
+      "index": 8,
+      "global_id": "0OfZwWc8j9QP5uX8xPTxDH",
+      "ifc_class": "IfcWall",
+      "name": "house - outer wall - house left",
+      "bbox_min_m": [
+        3.0,
+        3.0,
+        -0.25
+      ],
+      "bbox_max_m": [
+        3.2,
+        9.0,
+        3.37574
+      ],
+      "area_m2": 46.61618,
+      "volume_m3": 4.230883,
+      "watertight": true,
+      "triangles": 12
+    },
+    {
+      "index": 9,
+      "global_id": "0Q5LjisRjDwhFSOc_WQjlF",
+      "ifc_class": "IfcWall",
+      "name": "plumbing wall",
+      "bbox_min_m": [
+        8.15,
+        5.0,
+        0.0
+      ],
+      "bbox_max_m": [
+        8.174,
+        8.8,
+        2.22574
+      ],
+      "area_m2": 14.1173,
+      "volume_m3": 0.164702,
+      "watertight": true,
+      "triangles": 24
+    },
+    {
+      "index": 10,
+      "global_id": "2e9pghUJbBqR4jTInsONQT",
+      "ifc_class": "IfcFurniture",
+      "name": "kitchen",
+      "bbox_min_m": [
+        7.55,
+        5.5,
+        0.0
+      ],
+      "bbox_max_m": [
+        8.15,
+        7.1,
+        0.9
+      ],
+      "area_m2": 6.186,
+      "volume_m3": 0.8008,
+      "watertight": true,
+      "triangles": 36
+    },
+    {
+      "index": 11,
+      "global_id": "0xY$LvXaDEswJDk_VU74C_",
+      "ifc_class": "IfcSpace",
+      "name": "living room",
+      "bbox_min_m": [
+        3.2,
+        5.0,
+        0.0
+      ],
+      "bbox_max_m": [
+        8.15,
+        8.8,
+        2.2
+      ],
+      "area_m2": 77.47,
+      "volume_m3": 40.689,
+      "watertight": true,
+      "triangles": 28,
+      "centroid_m": [
+        5.675,
+        6.9,
+        1.1
+      ],
+      "floor_z_m": 0.0,
+      "ceiling_z_m": 2.2
+    },
+    {
+      "index": 12,
+      "global_id": "18QhMtUIXBvQktPHXXxs7H",
+      "ifc_class": "IfcSpace",
+      "name": "entry hall",
+      "bbox_min_m": [
+        3.2,
+        3.2,
+        0.0
+      ],
+      "bbox_max_m": [
+        7.0,
+        4.8,
+        2.2
+      ],
+      "area_m2": 35.92,
+      "volume_m3": 13.376,
+      "watertight": true,
+      "triangles": 12,
+      "centroid_m": [
+        5.1,
+        4.0,
+        1.1
+      ],
+      "floor_z_m": 0.0,
+      "ceiling_z_m": 2.2
+    },
+    {
+      "index": 13,
+      "global_id": "1yP7NInQz5uQzbiOpVFFJr",
+      "ifc_class": "IfcSpatialZone",
+      "name": "house - gross volume",
+      "bbox_min_m": [
+        3.0,
+        3.0,
+        -0.3
+      ],
+      "bbox_max_m": [
+        8.6,
+        9.0,
+        5.7
+      ],
+      "area_m2": 166.49376,
+      "volume_m3": 143.556,
+      "watertight": true,
+      "triangles": 24
+    }
+  ],
+  "skipped_products": [
+    {
+      "global_id": "3Fbgsvr8nAYfGs9y5keub0",
+      "ifc_class": "IfcChimney",
+      "name": "house - chimney",
+      "reason": "no representation in the source file"
+    },
+    {
+      "global_id": "2iPwJwpPDCSgMheXwk9cBT",
+      "ifc_class": "IfcRoof",
+      "name": "house - roof",
+      "reason": "no representation in the source file"
+    }
+  ],
+  "solid_elements": 12,
+  "bbox_all_solids_m": {
+    "min": [
+      -29.64253,
+      -14.98572,
+      -1.3
+    ],
+    "max": [
+      8.9,
+      9.3,
+      5.7
+    ]
+  }
+}
