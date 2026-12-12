@@ -1,0 +1,67 @@
+name: Bug report
+description: Something in the code, a script, a test or a document is wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [CONTRIBUTING.md](https://github.com/obiedeh/physical-ai-jetson-robotics/blob/main/CONTRIBUTING.md) first.
+        Do not paste host names, LAN addresses, home-directory paths, credentials or personal data. Use board labels, `<lan-address>` and `<home>`.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands, with paths written against `~`.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Observed output
+      description: The error or log lines, trimmed to what matters.
+      render: text
+  - type: dropdown
+    id: lane
+    attributes:
+      label: Lane
+      options:
+        - Simulation lane
+        - Physical lane (real arm, rover or board)
+        - Neither (tests, tooling, documentation)
+    validations:
+      required: true
+  - type: dropdown
+    id: board
+    attributes:
+      label: Board
+      options:
+        - rtx-5090-workstation
+        - jetson-agx-thor
+        - jetson-orin-nx
+        - Other or none (CI, another machine)
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: Output of `git rev-parse --short HEAD`.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, package extras installed, and where relevant JetPack, ROS 2 distribution, Isaac Sim or LeRobot version.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Hardware safety
+      options:
+        - label: This affects motion on a real robot (arm or rover).
