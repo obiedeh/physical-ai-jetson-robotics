@@ -1,0 +1,51 @@
+name: Feature or task
+description: Propose new work or a change to existing behaviour.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [CONTRIBUTING.md](https://github.com/obiedeh/physical-ai-jetson-robotics/blob/main/CONTRIBUTING.md) first. Datasets, trained weights, vendor assets and private data are not accepted in this repository.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should change and why. Name the gap it closes.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: The test, command or committed evidence that shows the work is complete.
+    validations:
+      required: true
+  - type: dropdown
+    id: lane
+    attributes:
+      label: Lane
+      options:
+        - Simulation lane
+        - Physical lane (real arm, rover or board)
+        - Neither (tests, tooling, documentation)
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status label it would reach
+      description: As defined in AGENTS.md.
+      options:
+        - measured
+        - implemented, unmeasured
+        - scaffold
+        - not applicable
+  - type: textarea
+    id: scope
+    attributes:
+      label: Files or areas affected
+  - type: textarea
+    id: safety
+    attributes:
+      label: Hardware safety
+      description: Whether a hardware safety review is needed before this runs on a robot, and why.
