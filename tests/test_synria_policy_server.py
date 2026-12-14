@@ -621,3 +621,42 @@ def test_ensembling_can_be_served_off_as_a_named_override(tmp_path: Path) -> Non
     with pytest.raises(SystemExit):
         main(["--checkpoint", str(identity.checkpoint), "--checkpoint-record", str(receipt),
               "--task-registry", str(registry), "--device", "cpu", "--temporal-ensemble", "off"])
+
+
+@pytest.mark.skipif(not hasattr(__import__("signal"), "SIGKILL"), reason="POSIX signals only")
+def test_stop_signals_work_when_started_with_sigint_ignored() -> None:
+    """A shell's ``cmd &`` starts the server with SIGINT ignored; it must still stop."""
+
+    import signal
+    import subprocess
+    import sys
+
+    child = (
+        "import signal, time\n"
+        "from synria_lerobot.policy_server import restore_stop_signals\n"
+        "assert signal.getsignal(signal.SIGINT) is signal.SIG_IGN\n"
+        "restore_stop_signals()\n"
+        "print('ready', flush=True)\n"
+        "try:\n"
+        "    time.sleep(30)\n"
+        "except KeyboardInterrupt:\n"
+        "    print('stopped', flush=True)\n"
+    )
+    for signum in (signal.SIGINT, signal.SIGTERM):
+        process = subprocess.Popen(
+            [sys.executable, "-c", child],
+            stdout=subprocess.PIPE,
+            text=True,
+            preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_IGN),
+            cwd=Path(__file__).resolve().parents[1],
+        )
+        try:
+            assert process.stdout is not None
+            assert process.stdout.readline().strip() == "ready"
+            process.send_signal(signum)
+            output, _ = process.communicate(timeout=10)
+        finally:
+            if process.poll() is None:
+                process.kill()
+        assert output.strip() == "stopped"
+        assert process.returncode == 0

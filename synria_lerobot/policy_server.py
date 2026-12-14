@@ -7,6 +7,7 @@ import copy
 import json
 import math
 import re
+import signal
 import threading
 import time
 from collections import deque
@@ -668,6 +669,21 @@ def make_http_server(
     return HTTPServer((host, port), Handler)
 
 
+def _raise_interrupt(signum: int, frame: Any) -> None:
+    raise KeyboardInterrupt
+
+
+def restore_stop_signals() -> None:
+    """Make SIGINT and SIGTERM stop the server even when started as a background job.
+
+    A non-interactive shell starts ``cmd &`` with SIGINT ignored, and Python keeps an
+    inherited ignore, so ``kill -INT`` used to leave the server running.
+    """
+
+    signal.signal(signal.SIGINT, signal.default_int_handler)
+    signal.signal(signal.SIGTERM, _raise_interrupt)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Serve one fixed-scene physical ACT checkpoint")
     parser.add_argument("--checkpoint", required=True, type=Path)
@@ -695,5 +711,9 @@ def main(argv: list[str] | None = None) -> None:
     service = FixedScenePolicyService(identity, LocalACTModel(identity, args.device),
                                       serve_ensemble=args.temporal_ensemble == "manifest",
                                       replan_every=args.replan_every)
+    restore_stop_signals()
     with make_http_server(service, args.host, args.port) as server:
-        server.serve_forever()
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
