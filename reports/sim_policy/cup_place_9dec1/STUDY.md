@@ -55,4 +55,6 @@ separate sessions, with recovery clips that start already in the error state
 
 Found while scoring: `scripts/serve_synria_policy.py` does not stop on SIGINT,
 so a scoring script that sends SIGINT and waits stalls after its first
-campaign; the scoring here used SIGTERM. Not yet fixed.
+campaign; the scoring here used SIGTERM. Cause: a script's `cmd &` starts the
+server with SIGINT ignored, and Python kept that. Fixed 2026-12-13: the server
+now stops on SIGINT and SIGTERM.
