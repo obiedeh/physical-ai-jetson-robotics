@@ -547,3 +547,17 @@ def test_phone_sync_words_name_the_phone_and_never_offer_the_arm_driver(tmp_path
                                        "max_joint_diff_deg": 0.8})
     words = following.state()["sync"]
     assert words["status"] == "in_sync" and words["label"].startswith("Phone targets")
+
+
+def test_a_phone_console_names_the_scene_phone_mode(tmp_path: Path) -> None:
+    """Buttons, status and sync words say phone mode for a phone console, record mode otherwise."""
+    idle = phone_supervisor(tmp_path, Fakes([]))
+    state = idle.state()
+    assert state["mode_name"] == "phone mode"
+    assert state["button"]["label"] == "Start Isaac phone mode"
+    assert state["sync"]["label"] == "Sync is checked once Isaac phone mode is running"
+    running = phone_supervisor(tmp_path, Fakes([proc(101, POLICY)], rate=15.0))
+    assert running.state()["label"] == "Running in phone mode"
+    leader_scene = phone_supervisor(tmp_path, Fakes([proc(101, RECORD)], rate=15.0))
+    assert leader_scene.state()["button"]["label"] == "Close running Isaac and start phone mode"
+    assert supervisor(tmp_path, Fakes([])).state()["mode_name"] == "record mode"
