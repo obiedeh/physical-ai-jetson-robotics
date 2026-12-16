@@ -1,5 +1,8 @@
 /** Isaac record mode panel for the simulation console: live state, one button, Stop, auto check.
  *
+ * A phone console (launched with --phone) shows no arm-driver button and words its sync
+ * line and re-sync button for the phone targets the sim arm follows.
+ *
  * Polls /api/isaac while the console runs in simulation mode. The button never sends text to
  * the server: start and stop are fixed actions. When the state turns to running, the setup
  * check runs by itself once.
@@ -47,7 +50,7 @@
     words.textContent = line.words;
     button.hidden = line.action !== "resync";
     button.disabled = busy;
-    if (line.action === "start-driver") {
+    if (line.action === "start-driver" && !(typeof state !== "undefined" && state && state.phone)) {
       const driverStart = document.getElementById("isaac-driver-start");
       if (driverStart) driverStart.hidden = Boolean(driver && driver.running);
     }
@@ -68,11 +71,16 @@
     const list = document.getElementById("isaac-instances"); list.replaceChildren();
     for (const item of isaac.instances || []) { const li = document.createElement("li"); li.textContent = instanceLine(item); list.append(li); }
     const driver = isaac.driver || {};
-    document.getElementById("isaac-driver").textContent = driver.running
+    const phoneConsole = Boolean(typeof state !== "undefined" && state && state.phone);
+    document.getElementById("isaac-driver").textContent = phoneConsole
+      ? "The phone drives the sim arm; this console needs no arm driver."
+      : driver.running
       ? `Arm driver is running (reused, never restarted by this page).`
       : `Arm driver is not running. The button starts only the read-only form: ${driver.read_only_command || ""}`;
     const driverStart = document.getElementById("isaac-driver-start");
-    driverStart.hidden = Boolean(driver.running); driverStart.disabled = busy || !driver.can_start;
+    driverStart.hidden = Boolean(driver.running) || phoneConsole; driverStart.disabled = busy || !driver.can_start;
+    const resync = document.getElementById("isaac-sync-action");
+    if (resync) resync.textContent = phoneConsole ? "Re-sync sim arm to the phone targets" : "Re-sync sim arm to leader";
     renderSync(isaac.sync || null, driver);
     const closes = document.getElementById("isaac-closes");
     const willClose = (isaac.button && isaac.button.closes) || [];

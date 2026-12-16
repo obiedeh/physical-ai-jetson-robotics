@@ -209,7 +209,7 @@ async function run() {
     await click("#dismiss-first-run");
     assert.equal(await evaluate("document.querySelector('#first-run-strip').hidden"),true);
     assert.equal(await evaluate("document.querySelector('#quit')"),null,"shut down lives on Help, not in the header");
-    assert.match(await textOf("footer"),/^This console only records\. It never moves the arm\.$/);
+    assert.match(await textOf("footer"),/^This console only records\. It never moves the physical arm\.$/);
     // Refresh restores the same place for every route.
     for(const path of ["sessions","help","new/task","session/none/review","home"]){
       await evaluate(`SynriaRouter.go(${JSON.stringify(path)})`);

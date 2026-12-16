@@ -1,8 +1,10 @@
 """Supervise Isaac record mode from the simulation console: find, close, start and stop it.
 
 The console never runs text from the page. The only commands are fixed: the teleop
-stack launcher in record mode with SKIP_DRIVER=1 (so the arm driver is never started
-by the page), git rev-parse on the teleop checkout, and nvidia-smi for GPU memory.
+stack launcher with SKIP_DRIVER=1 (so the arm driver is never started by the page) in
+record mode, where the sim arm mirrors the leader arm, or, for a phone teleop console,
+in its policy mode, where the sim arm mirrors the sim-only target topic the console's
+phone bridge publishes, git rev-parse on the teleop checkout, and nvidia-smi for GPU memory.
 Only this user's Isaac Sim, Isaac Lab or Kit processes are ever closed; the arm driver
 and everything else are never touched. The launcher path comes from the
 SYNRIA_ISAAC_LAUNCHER environment variable or <workspace>/isaac_launcher.json, never
@@ -42,6 +44,10 @@ SIM_TOPICS = {"state": SIM_STATE_TOPIC, "wrist": "/isaac/wrist_camera/image_raw"
 # The leader arm's joint states, published by the read-only arm driver; in record mode the
 # sim arm mirrors them. The sync check compares the two, joint by joint.
 LEADER_TOPIC = "/joint_states"
+# Phone sessions: the scene's policy launch mode mirrors this sim-only topic instead of the
+# leader, and the console's phone bridge is the one node that publishes on it.
+PHONE_TARGET_TOPIC = "/isaac/policy_joint_targets"
+SCENE_INPUTS = {"leader": ("record", LEADER_TOPIC), "phone": ("policy", PHONE_TARGET_TOPIC)}
 SYNC_TOLERANCE_DEG = 3.0        # the sim arm sags about half a degree under load
 SYNC_STALE_S = 1.0              # a joint state older than this counts as silent
 # The scene publishes every pick object's world pose; a simulation take declares the task's
@@ -257,9 +263,11 @@ class SimTopicMonitor:
     whether a full window has been observed yet; nothing is published.
     """
 
-    def __init__(self, window_s: float = RATE_WINDOW_S) -> None:
-        """Nothing runs until start()."""
+    def __init__(self, window_s: float = RATE_WINDOW_S, *,
+                 leader_topic: str = LEADER_TOPIC) -> None:
+        """Nothing runs until start(); ``leader_topic`` is what the sim arm should follow."""
         self.window_s = float(window_s)
+        self.leader_topic = leader_topic
         self._stamps: dict[str, deque] = {name: deque() for name in (*SIM_TOPICS, "leader")}
         # Latest joint positions by joint name for the sim ("state") and the leader.
         self._joints: dict[str, tuple[float, dict[str, float]]] = {}
@@ -354,7 +362,7 @@ class SimTopicMonitor:
             node = rclpy.create_node("synria_console_sim_monitor", context=context)
             node.create_subscription(JointState, SIM_TOPICS["state"],
                                      lambda m: self._joint_state("state", m), 10)
-            node.create_subscription(JointState, LEADER_TOPIC,
+            node.create_subscription(JointState, self.leader_topic,
                                      lambda m: self._joint_state("leader", m), 10)
             node.create_subscription(Image, SIM_TOPICS["wrist"], lambda m: self._record("wrist"), 5)
             node.create_subscription(Image, SIM_TOPICS["front"], lambda m: self._record("front"), 5)
@@ -475,15 +483,28 @@ class IsaacSupervisor:
         spawn: Callable[[list[str], dict[str, str], Path, Path], int] | None = None,
         commit: Callable[[Path], str] = teleop_commit,
         clock: Callable[[], float] = time.time, sleep: Callable[[float], None] = time.sleep,
+        scene_input: str = "leader",
     ) -> None:
-        """Keep the fixed launcher and the injectable process, signal, spawn and probe helpers."""
+        """Keep the fixed launcher and the injectable process, signal, spawn and probe helpers.
+
+        ``scene_input`` is what the sim arm follows: ``leader`` launches the launcher's
+        record mode (the arm mirrors the leader's joint states), ``phone`` its policy mode
+        (the arm mirrors the phone bridge's targets on the sim-only target topic). Both
+        modes carry the same record flags, so an instance counts as this console's only
+        when it also follows this console's input; any other is closed before a start.
+        """
+        if scene_input not in SCENE_INPUTS:
+            raise ValueError(f"scene input must be one of {', '.join(SCENE_INPUTS)}")
+        self.scene_input = scene_input
+        self.launch_mode, self.follow_topic = SCENE_INPUTS[scene_input]
         self.workspace = workspace
         self.log_dir = log_dir
         self.launcher = launcher
         self._list = list_processes
         self._gpu = gpu_memory
         self._markers = markers
-        self._monitor = monitor if monitor is not None else SimTopicMonitor()
+        self._monitor = (monitor if monitor is not None
+                         else SimTopicMonitor(leader_topic=self.follow_topic))
         self._rate = topic_rate
         self._sync_probe = sync_probe
         self._signal = send_signal
@@ -501,7 +522,8 @@ class IsaacSupervisor:
             kind = classify(process)
             if kind is None:
                 continue
-            record = all(flag in process.cmdline for flag in RECORD_FLAGS)
+            record = (all(flag in process.cmdline for flag in RECORD_FLAGS)
+                      and self.follows_input(process.cmdline))
             facts = self._markers(process.pid) if kind == "teleop scene" else {}
             found.append(IsaacProcess(
                 pid=process.pid, kind=kind, started_utc=process.started_utc,
@@ -510,6 +532,11 @@ class IsaacSupervisor:
                 topics_started=bool(facts.get("topics_started")),
             ))
         return sorted(found, key=lambda item: item.pid)
+
+    def follows_input(self, cmdline: str) -> bool:
+        """Whether a scene's command line mirrors this console's input topic."""
+        phone_scene = f"--subscribe-topic {PHONE_TARGET_TOPIC}" in cmdline
+        return phone_scene if self.scene_input == "phone" else not phone_scene
 
     def driver(self) -> dict[str, Any]:
         """Whether the arm driver runs; the page may start the read-only form, never stop it."""
@@ -698,6 +725,10 @@ class IsaacSupervisor:
         base["max_joint_diff_deg"] = probe.get("max_joint_diff_deg")
         base["leader_rate_hz"] = probe.get("leader_rate_hz")
         leader_age, sim_age = probe.get("leader_age_s"), probe.get("sim_age_s")
+        if self.scene_input == "phone" and (leader_age is None or leader_age > SYNC_STALE_S):
+            return {**base, "status": "leader_silent", "action": None,
+                    "label": ("No phone targets: the console's phone bridge is not publishing. "
+                              "See the phone panel for why.")}
         if leader_age is None or leader_age > SYNC_STALE_S:
             driver = self.driver()
             words = ("Leader arm is silent: no joint states from the arm driver. Start the "
@@ -714,12 +745,14 @@ class IsaacSupervisor:
         if diff is None:
             return {**base, "status": "unknown", "action": None,
                     "label": "Leader and sim publish, but share no arm joint names to compare"}
+        source = "Phone targets" if self.scene_input == "phone" else "Leader"
         if diff <= SYNC_TOLERANCE_DEG:
             return {**base, "status": "in_sync", "action": None,
-                    "label": f"Leader and sim arm in sync: largest joint difference {diff:.1f} deg"}
+                    "label": (f"{source} and sim arm in sync: largest joint difference "
+                              f"{diff:.1f} deg")}
         return {**base, "status": "out_of_sync", "action": "resync",
-                "label": (f"Sim arm is not following the leader: {diff:.1f} deg apart. Re-sync "
-                          "restarts Isaac record mode so it mirrors the leader again.")}
+                "label": (f"Sim arm is not following the {source.lower()}: {diff:.1f} deg "
+                          "apart. Re-sync restarts Isaac record mode so it mirrors them again.")}
 
     def resync(self) -> dict[str, Any]:
         """Restart record mode so the sim arm mirrors the leader: stop, then start."""
@@ -761,11 +794,12 @@ class IsaacSupervisor:
             # A relaunch within the same second must not read the previous launch's pid line.
             log = self.log_dir / f"isaac_record_{stamp}_{pid_suffix(log)}.log"
         env = {**os.environ, "SKIP_DRIVER": "1"}
-        pid = self._spawn([str(self.launcher), "record"], env, log, self.launcher.parent.parent)
+        pid = self._spawn([str(self.launcher), self.launch_mode], env, log,
+                          self.launcher.parent.parent)
         self._write_launch({"status": "starting", "launch_pid": pid, "started_at": started,
                             "started_utc": started_utc.isoformat(timespec="seconds"),
                             "commit": self._commit(self.launcher), "log": str(log),
-                            "closed": closed})
+                            "closed": closed, "launch_mode": self.launch_mode})
         return {**self.state(), "closed": closed, "launch_pid": pid, "reused": False}
 
     def stop(self) -> dict[str, Any]:

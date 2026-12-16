@@ -86,6 +86,83 @@ of the requested periods over the measurement window, the resolution of a
 count, and never a source more than five percent slow; the same rule applies
 when a session summary is written.
 
+### Phone teleop mode
+
+**Implemented, unmeasured. Tested with mocked pose streams and a scripted phone only; no
+take has been recorded with a real phone yet.** A phone moved like the gripper can drive
+the Isaac twin instead of the leader arm. The console then has two live inputs, the leader
+arm and the phone; the rover's joystick teleop is a separate path and is not part of this
+console. The phone is simulation only: a real phone is refused without `--simulation`, and
+nothing in this mode can address the physical arm.
+
+```bash
+python -m pip install -e '.[robot-learning,vision,phone]'   # adds hebi-py and teleop
+synria-teleop-console --simulation --phone ios --phone-model generic --workspace "$HOME/synria-console-sim"
+synria-teleop-console --simulation --phone android --phone-model generic --workspace "$HOME/synria-console-sim"
+synria-teleop-console --demo --phone demo --workspace "$HOME/synria-console-demo"   # no phone, no Isaac
+```
+
+- **iPhone:** install HEBI Mobile I/O, allow Local Network access, keep the app open on
+  the same Wi-Fi as the workstation. The console finds it by HEBI's network lookup
+  (family `HEBI`, name `mobileIO`). Hold B1 to move, hold B2 to open and B3 to close the
+  gripper.
+- **Android:** the console prints a link `https://<lan-address>:4443/?k=<pairing key>`
+  and shows it in the Phone teleop panel. Open it in Chrome on the phone (WebXR AR needs
+  Google Play Services for AR), accept the certificate warning (the console prints the
+  certificate's SHA-256 fingerprint to compare), tap Start. Hold Move to move, hold A to
+  open and B to close the gripper.
+- **Calibration:** the first enable press fixes the phone to robot frame. Hold the phone
+  screen up with its top edge along the robot's forward axis (`--phone-forward-yaw-deg`
+  turns that forward to another robot direction; the axis convention follows LeRobot's
+  documented phone mapping and is checked in the first live session). Every later press
+  re-anchors from the
+  arm's last commanded pose, so the arm never jumps. Recalibrate phone on the page forgets
+  the frame.
+- **Mapping and limits** (`config/synria_phone_teleop.json`): the phone's motion since the
+  press moves the end-effector target and turns its approach axis; the target is clamped
+  to a workspace box chosen to cover recorded sim takes (widened, if needed, to take in the pose latched at the press, so a resting arm never moves while the phone is still), limited to 0.25 m/s and 90 deg/s,
+  solved by the committed inverse kinematics (`synria_lerobot/arm_kinematics.py`) inside
+  the operator limits of `config/synria_limits.yaml` less 3 deg, and each joint's step is
+  capped at 120 deg/s. An unreachable target holds the last solution; a pose older than
+  0.25 s counts as a released button. The camera offset of each phone model is listed in
+  the same file; an unlisted model is refused.
+- **Recording path:** a bridge publishes the targets at 30 Hz on the sim-only topic
+  `/isaac/policy_joint_targets`. The Isaac panel launches the launcher's policy mode,
+  whose scene mirrors that topic, and reuses only a scene that does; a scene following
+  the leader is closed first. The recorder reads the topic as the leader-type action, so
+  phone takes face the same skew, staleness, rate and joint-limit gates and the same
+  LeRobot dataset writer as leader takes. The bridge refuses to start when another node
+  already publishes on the topic.
+- **Metadata:** each take's `physical_episode_metadata.jsonl` row and quality record carry
+  `input_source` (`phone` or `leader_arm`), `phone_os`, `input_provenance` (model,
+  camera offset, workspace box, speed limits, target rate and topic) and `input_stats`,
+  how often each rule acted during that take (ticks without a fresh pose, stale
+  releases, workspace clamps, speed limits, joint-step caps, IK holds), so a take where
+  the phone dropped is visible. A session keeps its input: a phone console refuses to
+  reopen a leader session and the reverse, and a session must use the gripper the console
+  was launched for (`--phone-gripper`) and record at no more than half the target rate.
+  Session summaries list `input_sources`; `scripts/merge_sim_datasets.py` refuses to merge
+  datasets driven by different inputs unless `--allow-mixed-inputs` is given.
+- **Isaac restarts:** the bridge reads the twin's state every tick. While it is silent
+  the bridge publishes nothing, and when it returns the first target is the twin's new
+  state, never the target from before the restart.
+- **Android server hardening:** the `teleop` package binds every interface with a key
+  shipped inside the package (its certificate expired on 28 July 2025). The console
+  instead serves the same page on the LAN address only, with a certificate generated
+  for each launch, and requires the per-launch pairing key on the page, its assets and
+  its WebSocket. The iPhone's HEBI discovery has no equivalent; it is a LAN broadcast and
+  only the twin can be driven from it.
+- **Firewall:** with `ufw` denying incoming traffic, the Android link needs TCP 4443 open
+  to the home subnet, and the HEBI lookup may need its discovery replies allowed. Not
+  verified on this workstation yet.
+- **Demo:** `--demo --phone demo` replays a scripted phone through the same mapper and
+  limits and records non-qualifying synthetic takes; it ticks at 60 Hz so its in-process
+  action stays inside the demo's unchanged 50 ms skew gate. On a heavily loaded
+  workstation (load average about 36, 2026-12-15) 4 of 6 three-second demo takes passed
+  every gate and 2 failed timestamp skew (one also source staleness) because the bridge
+  thread ran late; the scripted phone itself never went stale. Simulation takes use the
+  wider simulation gates. The test suite drives the demo on a shared fake clock instead.
+
 ## Use
 
 The page has one navigation model. Outside a flow the global nav offers three
@@ -119,7 +196,7 @@ on load the page opens the recording screen if a session is open, otherwise
 Home. Each screen change moves focus to the screen title and announces it
 through a live region. Navigating never opens a source, creates a session or
 issues a recorder command. The footer carries one reassurance: this console
-only records and never moves the arm.
+only records and never moves the physical arm.
 New session is a linear wizard of two steps: **Choose task** and **Check setup**.
 A fixed footer on every step holds Back at the left and one primary button at
 the right; the primary stays disabled until the step is complete and the footer

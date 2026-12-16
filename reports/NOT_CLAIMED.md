@@ -53,6 +53,19 @@ current public claims.
 3. The 45-take teleoperated policy is scored on a lift task, not a place task;
    it is not a direct comparison with the placement policies.
 
+## Phone Teleoperation
+
+1. Phone AR teleoperation (iPhone through HEBI Mobile I/O, Android through WebXR) has
+   been tested with mocked pose streams and a scripted phone only. No take has been
+   recorded with a real phone, and no gate pass rate, latency or tracking accuracy is
+   claimed for either phone.
+2. The workspace box and speed limits in `config/synria_phone_teleop.json` are chosen
+   values, not measured operator limits; the camera offsets are LeRobot's iPhone 14 Pro
+   default, not measured on the operator's phones.
+3. The phone to robot axis convention follows LeRobot's documented phone mapping and is
+   unverified on either phone.
+4. Phone takes drive the Isaac twin only. They say nothing about the physical arm.
+
 ## Evidence
 
 - [Thor benchmark and missing parity record](thor_trt_benchmark/thor_trt_benchmark.json)

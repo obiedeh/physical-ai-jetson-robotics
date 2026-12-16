@@ -250,9 +250,18 @@ class PhysicalRecorderConfig:
     smoke: bool = False
     state_rate_measurement: StateRateMeasurement | None = None
     state_source_provenance: StateSourceProvenance | None = None
+    # What drove the action: None for the leader arm, else a JSON-safe record such as the
+    # phone teleop provenance (input source, phone system and model, mapping rules).
+    input_provenance: dict[str, Any] | None = None
+    # Live counters of the input (the phone bridge): read when a take starts and stops,
+    # and the difference saved with the take. Not configuration, so never compared.
+    input_monitor: Any = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         """Validate declared configuration before any recording operation."""
+        if self.input_provenance is not None and not isinstance(
+                self.input_provenance.get("input_source"), str):
+            raise ValueError("input provenance must name its input source")
         action_timing_metadata(
             self.contract.action_source, self.contract.action_lookahead_steps, self.fps
         )
@@ -314,10 +323,17 @@ class RecordedPhysicalEpisode:
     final_front_still: ImageFrame | None = None
     task_definition: TaskDefinition = field(kw_only=True)
     declared_recording_purpose: str | None = field(default=None, kw_only=True)
+    input_provenance: dict[str, Any] | None = field(default=None, kw_only=True)
+    input_stats: dict[str, Any] | None = field(default=None, kw_only=True)
 
     def __post_init__(self) -> None:
         """Validate declared configuration before any recording operation."""
         self.task_definition.recording_window(self.recording_purpose)
+
+    @property
+    def input_source(self) -> str:
+        """What drove the action: the leader arm unless input provenance names another."""
+        return input_source_of(self.input_provenance)
 
     @property
     def recording_purpose(self) -> str:
@@ -370,6 +386,13 @@ class _PendingFrame:
     front: ImageFrame
     sample_monotonic_s: float
     goal: tuple[float, ...] | None = None
+
+
+def input_source_of(provenance: dict[str, Any] | None) -> str:
+    """The input source a take records: the leader arm when no other input is named."""
+    if provenance is None:
+        return "leader_arm"
+    return str(provenance["input_source"])
 
 
 class NextStateActionSource:
@@ -1155,6 +1178,10 @@ class LeRobotDatasetWriter:
                         "episode_index": episode.episode_index,
                         "operator_label": episode.operator_label.value,
                         "action_source": episode.action_source.value,
+                        "input_source": episode.input_source,
+                        "phone_os": (episode.input_provenance or {}).get("phone_os"),
+                        "input_provenance": episode.input_provenance,
+                        "input_stats": episode.input_stats,
                         "contract_version": episode.contract_version,
                         "gripper_type": episode.gripper_type,
                         "final_still": str(episode.final_still_path),
@@ -1270,6 +1297,8 @@ class LeRobotDatasetWriter:
                 if episode.state_source_provenance is not None else None
             ),
             "action_source": episode.action_source.value,
+            "input_source": episode.input_source,
+            "input_provenance": episode.input_provenance,
             "contract_version": episode.contract_version,
             "gripper_type": episode.gripper_type,
             **action_timing_metadata(
@@ -1287,6 +1316,11 @@ class LeRobotDatasetWriter:
                     raise ValueError(
                         "recording source/capture settings changed; start a separate dataset"
                     )
+            # One dataset, one input: a record written before inputs were recorded counts as
+            # the leader arm, so existing leader datasets keep appending.
+            if capture["input_source"] != previous.get("input_source", "leader_arm") or (
+                    capture["input_provenance"] != previous.get("input_provenance")):
+                raise ValueError("the input that drives the arm changed; start a separate dataset")
         return capture
 
     def finalize(self) -> None:
@@ -1360,6 +1394,8 @@ class PhysicalEpisodeRecorder:
         self._pending_final_front: ImageFrame | None = None
         self._started = 0.0
         self._ended = 0.0
+        self._input_at_start: dict[str, Any] | None = None
+        self._input_at_stop: dict[str, Any] | None = None
         self._next_episode_index = writer.next_episode_index
         self._closed = False
         self._pending_label: OperatorLabel | None = None
@@ -1408,7 +1444,22 @@ class PhysicalEpisodeRecorder:
         self._pending_label = None
         self._started = self.clock()
         self._ended = self._started
+        self._input_at_start = self._input_snapshot()
+        self._input_at_stop = None
         self.state = RecorderState.RECORDING
+
+    def _input_snapshot(self) -> dict[str, Any] | None:
+        """The input's live counters, or None without an input monitor."""
+        monitor = self.config.input_monitor
+        return None if monitor is None else dict(monitor.counters_snapshot())
+
+    def _input_stats(self) -> dict[str, Any] | None:
+        """How often each input rule acted during the take: stop counters less start counters."""
+        start, stop = self._input_at_start, self._input_at_stop
+        if start is None or stop is None:
+            return None
+        return {name: stop[name] - start.get(name, 0) for name in stop
+                if isinstance(stop[name], (int, float))}
 
     def capture_once(self) -> bool:
         """Accept one observation unless the hard deadline has elapsed."""
@@ -1456,6 +1507,7 @@ class PhysicalEpisodeRecorder:
         if self.state is not RecorderState.RECORDING:
             raise RuntimeError("no episode is recording")
         self._ended = min(self.clock(), self._started + self.config.hard_cap_s)
+        self._input_at_stop = self._input_snapshot()
         self.state = RecorderState.STOPPED
 
     def mark_success(self) -> RecordedPhysicalEpisode:
@@ -1505,6 +1557,8 @@ class PhysicalEpisodeRecorder:
             final_front_still=self._pending_final_front,
             task_definition=self.config.contract.task_definition,
             declared_recording_purpose=self.config.contract.recording_purpose,
+            input_provenance=self.config.input_provenance,
+            input_stats=self._input_stats(),
         )
         self.writer.write_episode(episode)
         self._next_episode_index += 1
@@ -1974,6 +2028,8 @@ def recording_config_from_args(
         dataset_path=path, repo_id=args.repo_id, contract=contract, fps=args.fps,
         image_width=args.image_width, image_height=args.image_height,
         smoke=args.smoke, state_source_provenance=provenance,
+        input_provenance=getattr(args, "input_provenance", None),
+        input_monitor=getattr(args, "input_monitor", None),
     )
 
 
@@ -1983,6 +2039,7 @@ def build_recording_session(
     clock: Callable[[], float] | None = None,
     preflight: Callable[[str, dict[str, Any]], None] | None = None,
     injected_action_source: ActionSource | None = None,
+    injected_follower: StateSource | None = None,
 ) -> Iterator[PhysicalEpisodeRecorder]:
     """Own the single recording construction path and close partial startups safely.
 
@@ -1992,7 +2049,10 @@ def build_recording_session(
     ``injected_action_source`` replaces the leader or next-state source with a
     caller's own, which the simulation demonstration engine uses to record the
     staged executor's commands as leader-type actions; it is refused outside the
-    simulation lane so no physical dataset can carry a synthetic action.
+    simulation lane so no physical dataset can carry a synthetic action. The synthetic
+    demo accepts one as well, with ``injected_follower`` replacing its synthetic arm
+    state, so the phone teleop demo records its scripted phone's targets end to end;
+    a demo dataset is never qualifying.
     """
     @contextmanager
     def checked(name: str, **details: Any) -> Iterator[None]:
@@ -2031,8 +2091,11 @@ def build_recording_session(
             if synthetic_demo:
                 from synria_lerobot.console.demo import SyntheticFrameSource, SyntheticStateSource
 
-                follower = SyntheticStateSource(config, clock=source_clock)
+                follower = (injected_follower if injected_follower is not None
+                            else SyntheticStateSource(config, clock=source_clock))
             else:
+                if injected_follower is not None:
+                    raise ValueError("an injected arm state is synthetic-demo only")
                 with checked("state_source", topic=args.follower_topic):
                     physical_follower = RosJointStateSource(
                         args.follower_topic, node_name="synria_d1_follower_state",
@@ -2072,8 +2135,9 @@ def build_recording_session(
             startup_cleanup.callback(_close_all, writer.finalize)
             action_source: ActionSource
             if injected_action_source is not None:
-                if not simulation:
-                    raise ValueError("an injected action source is simulation-lane only")
+                if not (simulation or synthetic_demo):
+                    raise ValueError("an injected action source is simulation-lane or "
+                                     "synthetic-demo only")
                 action_source = injected_action_source
             elif contract.action_source is ActionSourceKind.LEADER:
                 leader_state: StateSource
