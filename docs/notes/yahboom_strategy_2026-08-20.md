@@ -673,6 +673,13 @@ EVERYTHING ELSE READY: board up, wifi hotspot-autoconnect disabled (stability),
 recorder captures /arm_joint + reconstructs pose, ZMQ host/client + record.py
 validated, Leg A embodiment+scorer conformant, Leg C safety bridge verified.
 
+Addendum (2026-12-15): resolved with option (a). The bundled DragonRise pad
+was replaced with a standard USB gamepad. The rover arm was repaired: two
+servos and their wiring replaced, arm recalibrated. Joystick teleop now drives
+the arm and the base, and the operator has used it to collect training data
+(operator-reported; no dataset, episode count or timing artifact is in this
+repository). Keyboard recording (`record_kbd.py`) stays as a fallback.
+
 ---
 
 ## 27. Leg B - recording pipeline LIVE (end-to-end verified 2026-08-20 ~23:15)
