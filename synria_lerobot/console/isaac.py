@@ -497,6 +497,9 @@ class IsaacSupervisor:
             raise ValueError(f"scene input must be one of {', '.join(SCENE_INPUTS)}")
         self.scene_input = scene_input
         self.launch_mode, self.follow_topic = SCENE_INPUTS[scene_input]
+        # What the page calls the running scene: the launcher's record mode follows the
+        # leader arm; for a phone console the same scene follows the phone's targets.
+        self.mode_name = "phone mode" if scene_input == "phone" else "record mode"
         self.workspace = workspace
         self.log_dir = log_dir
         self.launcher = launcher
@@ -611,13 +614,13 @@ class IsaacSupervisor:
             launch = {**launch, "status": "running", "error": None}
             self._write_launch(launch)
         if starting:
-            status, label = "starting", "Starting Isaac record mode"
+            status, label = "starting", f"Starting Isaac {self.mode_name}"
         elif healthy and not others:
-            status, label = "running", "Running in record mode"
+            status, label = "running", f"Running in {self.mode_name}"
         elif others:
             status, label = "other_running", "Another Isaac is running"
         elif record:
-            status, label = "starting", "Isaac record mode is up, not yet publishing steadily"
+            status, label = "starting", f"Isaac {self.mode_name} is up, not yet publishing steadily"
         else:
             status, label = "not_running", "Not running"
         waiting = None
@@ -628,16 +631,17 @@ class IsaacSupervisor:
             label = waiting
         same_commit = bool(record) and all(item.commit in (None, current) for item in record)
         if status == "running" and not same_commit:
-            label = "Running in record mode on an older teleop commit"
+            label = f"Running in {self.mode_name} on an older teleop commit"
         failed = launch if launch and launch.get("status") == "failed" else None
         button: dict[str, Any]
         if status == "not_running" and failed:
             label = "Last launch failed"
-            button = {"action": "start", "label": "Relaunch Isaac record mode", "closes": []}
+            button = {"action": "start", "label": f"Relaunch Isaac {self.mode_name}", "closes": []}
         elif status == "not_running":
-            button = {"action": "start", "label": "Start Isaac record mode", "closes": []}
+            button = {"action": "start", "label": f"Start Isaac {self.mode_name}", "closes": []}
         elif status == "other_running":
-            button = {"action": "start", "label": "Close running Isaac and start record mode",
+            button = {"action": "start",
+                      "label": f"Close running Isaac and start {self.mode_name}",
                       "closes": [item.as_dict() for item in instances]}
         elif status == "running" and not same_commit:
             button = {"action": "start", "label": "Restart Isaac on the current teleop commit",
@@ -658,6 +662,7 @@ class IsaacSupervisor:
                          "state_rate_hz": rate, "healthy": healthy, "waiting": waiting,
                          "topics": snapshot},
             "driver": self.driver(), "button": button, "can_stop": bool(record),
+            "mode_name": self.mode_name,
             "last_launch": launch, "failure": failed.get("error") if failed else None,
             "failure_detail": list(failed.get("error_detail") or []) if failed else [],
             "launch_log": launch.get("log") if launch else None,
@@ -688,13 +693,13 @@ class IsaacSupervisor:
             error = None
         elif isaac_pid is not None and not self._alive(int(isaac_pid)):
             error = (f"Isaac process {isaac_pid} exited after {int(age_s)} s before reaching "
-                     "record mode; see the Isaac log")
+                     f"{self.mode_name}; see the Isaac log")
         elif (isaac_pid is None and facts.get("log_exists") and launcher_pid is not None
               and not self._alive(int(launcher_pid)) and age_s > LAUNCHER_GRACE_S):
             error = (f"The launcher exited after {int(age_s)} s without starting Isaac; "
                      "see the launch log")
         if error is None and age_s > START_TIMEOUT_S:
-            error = (f"Isaac did not reach record mode in {int(START_TIMEOUT_S)} s; "
+            error = (f"Isaac did not reach {self.mode_name} in {int(START_TIMEOUT_S)} s; "
                      "see the launch log")
         if error is not None:
             detail = failure_tail(updated.get("isaac_log"))
@@ -721,7 +726,7 @@ class IsaacSupervisor:
                 "tolerance_deg": SYNC_TOLERANCE_DEG}
         if status != "running" or probe is None:
             return {**base, "status": "no_sim", "action": None,
-                    "label": "Sync is checked once Isaac record mode is running"}
+                    "label": f"Sync is checked once Isaac {self.mode_name} is running"}
         base["max_joint_diff_deg"] = probe.get("max_joint_diff_deg")
         base["leader_rate_hz"] = probe.get("leader_rate_hz")
         leader_age, sim_age = probe.get("leader_age_s"), probe.get("sim_age_s")
@@ -740,7 +745,7 @@ class IsaacSupervisor:
                     "action": "start-driver" if driver["can_start"] else None, "label": words}
         if sim_age is None or sim_age > SYNC_STALE_S:
             return {**base, "status": "sim_silent", "action": "resync",
-                    "label": "Sim arm is silent: restart Isaac record mode"}
+                    "label": f"Sim arm is silent: restart Isaac {self.mode_name}"}
         diff = probe.get("max_joint_diff_deg")
         if diff is None:
             return {**base, "status": "unknown", "action": None,
@@ -752,7 +757,8 @@ class IsaacSupervisor:
                               f"{diff:.1f} deg")}
         return {**base, "status": "out_of_sync", "action": "resync",
                 "label": (f"Sim arm is not following the {source.lower()}: {diff:.1f} deg "
-                          "apart. Re-sync restarts Isaac record mode so it mirrors them again.")}
+                          f"apart. Re-sync restarts Isaac {self.mode_name} so it mirrors them "
+                          "again.")}
 
     def resync(self) -> dict[str, Any]:
         """Restart record mode so the sim arm mirrors the leader: stop, then start."""
@@ -782,7 +788,7 @@ class IsaacSupervisor:
                              f"{LAUNCHER_ENV} or {LAUNCHER_FILE} in the workspace")
         current = self.state()
         if current["status"] == "starting":
-            raise RuntimeError("Isaac record mode is already starting; wait for it")
+            raise RuntimeError(f"Isaac {self.mode_name} is already starting; wait for it")
         if current["status"] == "running" and current["button"]["action"] is None:
             return {**current, "reused": True}
         closed = self._terminate([IsaacProcess(**item) for item in current["button"]["closes"]])
