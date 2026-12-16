@@ -487,3 +487,63 @@ def test_fake_process_signals_work_when_hard_kill_is_unavailable(monkeypatch, di
     assert fakes.signals[-1] == (42, signal.SIGTERM)
     with pytest.raises(ProcessLookupError):
         fakes.send_signal(99, 0)
+
+
+POLICY = RECORD + " --subscribe-topic /isaac/policy_joint_targets"
+
+
+def phone_supervisor(tmp_path: Path, fakes: Fakes, *,
+                     sync: dict[str, Any] | None = None) -> IsaacSupervisor:
+    """A supervisor for a phone console: the scene must follow the phone target topic."""
+    launcher = tmp_path / "scripts" / "run_alicia_stack.sh"
+    launcher.parent.mkdir(parents=True, exist_ok=True)
+    launcher.write_text("#!/bin/bash\n")
+    return IsaacSupervisor(
+        tmp_path / "workspace", tmp_path / "workspace" / "isaac-logs", launcher=launcher,
+        list_processes=fakes.list_processes, gpu_memory=dict,
+        markers=lambda pid: fakes.markers.get(
+            pid, {"commit": "abc1234", "scene_loaded": True, "topics_started": True}),
+        topic_rate=lambda: fakes.rate, send_signal=fakes.send_signal, spawn=fakes.spawn,
+        commit=lambda path: "abc1234", clock=fakes.clock, sleep=fakes.sleep,
+        sync_probe=(lambda: sync) if sync is not None else None, scene_input="phone",
+    )
+
+
+def test_a_phone_console_reuses_only_a_scene_that_follows_the_phone_topic(tmp_path: Path) -> None:
+    """A leader-mirroring record scene is closed for a phone console, and the reverse."""
+    following = phone_supervisor(tmp_path, Fakes([proc(101, POLICY)], rate=15.0))
+    assert following.state()["status"] == "running"
+    leader_scene = phone_supervisor(tmp_path, Fakes([proc(101, RECORD)], rate=15.0))
+    state = leader_scene.state()
+    assert state["status"] == "other_running"
+    assert [item["pid"] for item in state["button"]["closes"]] == [101]
+    leader_console = supervisor(tmp_path, Fakes([proc(101, POLICY)], rate=15.0))
+    assert leader_console.state()["status"] == "other_running"
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the supervisor signals Linux processes")
+def test_a_phone_console_launches_the_policy_mode_without_the_driver(tmp_path: Path) -> None:
+    """The fixed command is the launcher's policy mode, which mirrors the sim-only topic."""
+    fakes = Fakes([])
+    sup = phone_supervisor(tmp_path, fakes)
+    sup.start()
+    argv, env, _, _ = fakes.spawned[0]
+    assert argv == [str(sup.launcher), "policy"] and env["SKIP_DRIVER"] == "1"
+    assert json.loads((tmp_path / "workspace" / "isaac-logs" / isaac.STATE_FILE)
+                      .read_text())["launch_mode"] == "policy"
+    with pytest.raises(ValueError, match="scene input"):
+        IsaacSupervisor(tmp_path, tmp_path, launcher=None, scene_input="joystick")
+
+
+def test_phone_sync_words_name_the_phone_and_never_offer_the_arm_driver(tmp_path: Path) -> None:
+    """A silent phone bridge is reported as such; following targets read as in sync."""
+    silent = phone_supervisor(tmp_path, Fakes([proc(101, POLICY)], rate=15.0),
+                              sync={"leader_age_s": None, "sim_age_s": 0.1})
+    words = silent.state()["sync"]
+    assert words["status"] == "leader_silent" and words["action"] is None
+    assert "phone" in words["label"]
+    following = phone_supervisor(tmp_path, Fakes([proc(101, POLICY)], rate=15.0),
+                                 sync={"leader_age_s": 0.05, "sim_age_s": 0.05,
+                                       "max_joint_diff_deg": 0.8})
+    words = following.state()["sync"]
+    assert words["status"] == "in_sync" and words["label"].startswith("Phone targets")

@@ -28,6 +28,10 @@ from synria_lerobot.recorder import PhysicalEpisodeRecorder
 ARM_CHECK_STATEMENT = ("I have physically checked the arm: the area around it is clear and the "
                        "leader arm drives the sim arm.")
 ARM_CHECK_MISSING = "Tick the box to confirm you have checked the arm"
+# A phone teleop console replaces the arm duty: the phone drives the twin and the physical
+# arm takes no part, so the one confirmation says that instead.
+PHONE_CHECK_STATEMENT = ("I am driving the sim arm with the phone: the physical arm is not part "
+                         "of this session and nothing on this page moves it.")
 SIMULATION_CONFIRMATIONS = {"arm_checked": ARM_CHECK_STATEMENT}
 ISAAC_RECORD_HELP = ("Isaac record mode is not running. Press Start Isaac record mode above and "
                      "wait for Running; the checks then run by themselves.")

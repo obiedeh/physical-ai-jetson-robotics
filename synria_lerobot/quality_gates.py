@@ -91,6 +91,12 @@ class EpisodeQualityRecord:
     requested_rate_hz: float | None = None
     state_rate_measurement: dict[str, Any] | None = None
     state_source_provenance: dict[str, Any] | None = None
+    # What drove the action (phone teleop provenance), None for the leader arm. Records
+    # written before inputs were recorded read back as None, the leader arm.
+    input_provenance: dict[str, Any] | None = None
+    # Per-take counts of the input's safety rules (for the phone: ticks without a fresh
+    # pose, stale releases, clamps, IK holds), so a take where the phone dropped is visible.
+    input_stats: dict[str, Any] | None = None
     task_definition: TaskDefinition = field(kw_only=True)
     declared_recording_purpose: str | None = field(default=None, kw_only=True)
 
@@ -154,6 +160,8 @@ class EpisodeQualityRecord:
             requested_rate_hz=payload.get("requested_rate_hz"),
             state_rate_measurement=payload.get("state_rate_measurement"),
             state_source_provenance=payload.get("state_source_provenance"),
+            input_provenance=payload.get("input_provenance"),
+            input_stats=payload.get("input_stats"),
             frames=tuple(
                 FrameQualityRecord(
                     state=tuple(float(value) for value in frame["state"]),
@@ -401,6 +409,8 @@ def episode_quality_record(
             episode.state_source_provenance.as_dict()
             if episode.state_source_provenance is not None else None
         ),
+        input_provenance=episode.input_provenance,
+        input_stats=episode.input_stats,
         frames=tuple(
             FrameQualityRecord(
                 state=frame.state.observation_vector(),
@@ -942,6 +952,12 @@ def write_session_artifacts(
         "contract_version": provenance["contract_version"],
         "gripper_type": provenance["gripper_type"],
         "action_source": provenance["action_source"],
+        # What drove the action in these takes; phone and leader takes are never pooled
+        # unnoticed. Records written before inputs were recorded count as the leader arm.
+        "input_sources": sorted({
+            str((episode.input_provenance or {}).get("input_source", "leader_arm"))
+            for episode in episodes
+        }),
         **{name: provenance[name] for name in ACTION_TIMING_KEYS},
         **{name: provenance[name] for name in TASK_METADATA_KEYS},
         "limits_status": "verified" if limits.verified else UNVERIFIED_LIMITS_LINE,
@@ -1032,6 +1048,8 @@ def write_aggregate_summary(
         ),
         "session_count": len(session_summaries),
         "action_sources": action_sources,
+        "input_sources": sorted({str(source) for summary in session_summaries
+                                 for source in summary.get("input_sources", ["leader_arm"])}),
         "state_sources": [
             {"dataset_path": summary.get("dataset_path"),
              "provenance": summary.get("state_source_provenance")}

@@ -1,0 +1,45 @@
+{
+  "version": "synria_phone_teleop_v1",
+  "description": "Phone AR teleoperation of the Synria arm twin in Isaac Sim: the end-effector workspace box, speed limits, gripper speed, stream staleness and the camera offset of each phone model. Simulation lane only; nothing here is a physical-arm command limit.",
+  "rate_hz": 30.0,
+  "rate_note": "Targets are published at twice the 15 Hz dataset rate, the rate the Isaac record scene publishes its own topics at, so the newest target is never a whole dataset period older than the state sampled with it.",
+  "workspace_box_m": {
+    "min": [
+      -0.52,
+      -0.25,
+      -0.035
+    ],
+    "max": [
+      -0.05,
+      0.25,
+      0.45
+    ]
+  },
+  "workspace_note": "Arm base frame (equal to the scene's world frame, see config/synria_kinematics.json base_in_world). Chosen on 2026-12-15 to cover the gripper positions reached in recorded simulation cup takes, widened by a few centimetres; a chosen value, not a measured limit. The joint limits in config/synria_limits.yaml still bound every target through inverse kinematics.",
+  "linear_speed_m_s": 0.25,
+  "angular_speed_deg_s": 90.0,
+  "joint_speed_deg_s": 120.0,
+  "gripper_speed_m_s": 0.05,
+  "stale_after_s": 0.25,
+  "stale_note": "A phone pose older than this is treated as released: the twin holds the last target until a fresh pose arrives with the enable button held again.",
+  "ik_margin_deg": 3.0,
+  "camera_offsets_m": {
+    "iphone_14_pro": {
+      "offset": [
+        0.0,
+        -0.02,
+        0.04
+      ],
+      "source": "LeRobot PhoneConfig default (camera 2 cm off centre and 4 cm above centre on an iPhone 14 Pro); not measured here"
+    },
+    "generic": {
+      "offset": [
+        0.0,
+        -0.02,
+        0.04
+      ],
+      "source": "Same LeRobot default, used for a phone model not yet listed; not measured for any specific phone"
+    }
+  },
+  "axis_note": "Phone to robot axes follow LeRobot's documented phone mapping (calibrated phone top edge to robot +x, right edge to robot -y, screen normal to robot +z). Not yet verified on either phone; the first live session checks it, and --phone-forward-yaw-deg turns the forward direction."
+}
