@@ -144,6 +144,11 @@ def test_demo_http_records_reviews_curates_and_purges_real_dataset(tmp_path: Pat
         assert sum(event["kind"] == "episode_saved"
                    for event in service.catalog.events(identity)) == 2
         call(f"/api/session/{identity}/close", {})
+        # Leader takes name their input too; no phone is involved.
+        metadata = [json.loads(line) for line in
+                    (root / "physical_episode_metadata.jsonl").read_text().splitlines()]
+        assert [(row["input_source"], row["phone_os"]) for row in metadata] == [
+            ("leader_arm", None), ("leader_arm", None)]
         dataset = LeRobotDataset(session["repo_id"], root=root, video_backend="pyav")
         assert dataset.num_episodes == 2
         for episode in range(2):

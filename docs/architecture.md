@@ -9,7 +9,7 @@ Updated 2026-09-07. Active implementation; physical autonomous manipulation is n
 | Core utilities | `physical_ai_lab/`, CLI, telemetry, triage; `edge_ai/` ONNX runtime | Unit/static checks and report artifacts; mock outputs are not device measurements |
 | Ludo simulation | `isaac/scripts/ludo_turn_executor.py`, Isaac Lab task/MDP, game adapters | Default PPO/scripted executor; optional separate GR00T lane; kinematic attach and release-hold. [Frozen results](../reports/ludo_stats_frozen/) |
 | Thor inference | External Isaac-GR00T checkout, checkpoints and TensorRT engines | [Measured eager/TRT benchmark](../reports/thor_trt_benchmark/thor_trt_benchmark.json), not a real-arm deployment result |
-| Orin board I/O | `robots/lerobot_robot_rosmaster_m3pro/`: ROS hardware host, ZMQ client, keyboard recorder | [Device probes](../reports/jetson/yahboom_day_one/) and [verified recording-path notes](notes/yahboom_strategy_2026-08-20.md); human demonstrations pending in that record |
+| Orin board I/O | `robots/lerobot_robot_rosmaster_m3pro/`: ROS hardware host, ZMQ client, keyboard recorder | [Device probes](../reports/jetson/yahboom_day_one/) and [verified recording-path notes](notes/yahboom_strategy_2026-08-20.md); human demonstrations since recorded by joystick teleop (operator-reported, dataset not in this repository) |
 | Robot descriptions | First-party ROS xacro wrappers, mock-control and MoveIt configuration | Vendor inputs fetched locally; no geometry redistributed in current tree |
 
 ## Hardware Boundary

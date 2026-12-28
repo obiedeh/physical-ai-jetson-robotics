@@ -6,6 +6,14 @@ section 27. Section 28's raw GR00T 1/20 is corrected to **0/20** by the
 [corrected sidecar](../../reports/ludo_groot17_eval01/session_summary_corrected.json);
 the cup was never grasped. Do not use that raw result as goal-conditioned success.
 
+Record update, 2026-12-15: the joystick is working and human demonstrations
+have been recorded. Section 26's pending decision was resolved with option (a)
+(see the addendum there). Section 27's "joystick abandoned" status and its
+remaining step of a human driving the arm to record episodes are superseded:
+the operator recorded human demonstrations by joystick teleop and collected
+them as training data (operator-reported; no dataset, episode count or timing
+artifact is in this repository). Keyboard recording stays as a fallback.
+
 Decision memo. Supersedes the scope of `docs/YAHBOOM_ROBOT_CAR_PLAN.md`
 (bring-up is done: `oedeh@jetsonorin`, inventory + day-one smoke committed).
 
@@ -672,6 +680,13 @@ non-teleop data. Base teleop is fine with the current pad regardless.
 EVERYTHING ELSE READY: board up, wifi hotspot-autoconnect disabled (stability),
 recorder captures /arm_joint + reconstructs pose, ZMQ host/client + record.py
 validated, Leg A embodiment+scorer conformant, Leg C safety bridge verified.
+
+Addendum (2026-12-15): resolved with option (a). The bundled DragonRise pad
+was replaced with a standard USB gamepad. The rover arm was repaired: two
+servos and their wiring replaced, arm recalibrated. Joystick teleop now drives
+the arm and the base. The operator used it to record human demonstrations and
+collected them as training data (operator-reported; no dataset, episode count
+or timing artifact is in this repository). Keyboard recording (`record_kbd.py`) stays as a fallback.
 
 ---
 

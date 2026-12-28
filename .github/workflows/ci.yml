@@ -95,6 +95,7 @@ jobs:
           tests/test_synria_act_training_real.py
           tests/test_synria_roll_acceptance_real.py
           tests/test_console_acceptance_real.py
+          tests/test_console_phone_demo_real.py
           tests/test_console_isaac.py
           tests/test_console_readiness.py
           tests/test_console_service.py

@@ -1,5 +1,9 @@
 /** Isaac record mode panel for the simulation console: live state, one button, Stop, auto check.
  *
+ * A phone console (launched with --phone) shows no arm-driver button, names the scene
+ * "Isaac phone mode" (the state's mode_name) and words its sync line and re-sync button
+ * for the phone targets the sim arm follows.
+ *
  * Polls /api/isaac while the console runs in simulation mode. The button never sends text to
  * the server: start and stop are fixed actions. When the state turns to running, the setup
  * check runs by itself once.
@@ -47,7 +51,7 @@
     words.textContent = line.words;
     button.hidden = line.action !== "resync";
     button.disabled = busy;
-    if (line.action === "start-driver") {
+    if (line.action === "start-driver" && !(typeof state !== "undefined" && state && state.phone)) {
       const driverStart = document.getElementById("isaac-driver-start");
       if (driverStart) driverStart.hidden = Boolean(driver && driver.running);
     }
@@ -68,18 +72,26 @@
     const list = document.getElementById("isaac-instances"); list.replaceChildren();
     for (const item of isaac.instances || []) { const li = document.createElement("li"); li.textContent = instanceLine(item); list.append(li); }
     const driver = isaac.driver || {};
-    document.getElementById("isaac-driver").textContent = driver.running
+    const phoneConsole = Boolean(typeof state !== "undefined" && state && state.phone);
+    document.getElementById("isaac-driver").textContent = phoneConsole
+      ? "The phone drives the sim arm; this console needs no arm driver."
+      : driver.running
       ? `Arm driver is running (reused, never restarted by this page).`
       : `Arm driver is not running. The button starts only the read-only form: ${driver.read_only_command || ""}`;
     const driverStart = document.getElementById("isaac-driver-start");
-    driverStart.hidden = Boolean(driver.running); driverStart.disabled = busy || !driver.can_start;
+    driverStart.hidden = Boolean(driver.running) || phoneConsole; driverStart.disabled = busy || !driver.can_start;
+    const resync = document.getElementById("isaac-sync-action");
+    if (resync) resync.textContent = phoneConsole ? "Re-sync sim arm to the phone targets" : "Re-sync sim arm to leader";
     renderSync(isaac.sync || null, driver);
     const closes = document.getElementById("isaac-closes");
     const willClose = (isaac.button && isaac.button.closes) || [];
     closes.hidden = willClose.length === 0;
     closes.textContent = willClose.length ? "This will close: " + willClose.map(instanceLine).join("; ") + "." : "";
+    const modeName = isaac.mode_name || "record mode";
+    const heading = document.querySelector("#isaac-panel .section-head h3");
+    if (heading) heading.textContent = "Isaac " + modeName;
     const action = document.getElementById("isaac-action");
-    action.textContent = isaac.button ? isaac.button.label : "Start Isaac record mode";
+    action.textContent = isaac.button ? isaac.button.label : "Start Isaac " + modeName;
     action.disabled = !isaac.available || busy || !(isaac.button && isaac.button.action);
     const stop = document.getElementById("isaac-stop"); stop.hidden = !isaac.can_stop; stop.disabled = busy;
     const note = document.getElementById("isaac-note");
@@ -125,9 +137,9 @@
   if (typeof window !== "undefined" && typeof document !== "undefined") {
     window.addEventListener("console-ready", () => {
       document.getElementById("isaac-action").onclick = () => safe(() => act("start"));
-      document.getElementById("isaac-stop").onclick = () => safe(async () => { if (confirm("Stop Isaac record mode? Takes already saved are kept.")) await act("stop"); });
+      document.getElementById("isaac-stop").onclick = () => safe(async () => { if (confirm("Stop Isaac " + ((last && last.mode_name) || "record mode") + "? Takes already saved are kept.")) await act("stop"); });
       document.getElementById("isaac-driver-start").onclick = () => safe(() => act("start-driver"));
-      document.getElementById("isaac-sync-action").onclick = () => safe(async () => { if (confirm("Restart Isaac record mode so the sim arm follows the leader? Takes already saved are kept.")) await act("resync"); });
+      document.getElementById("isaac-sync-action").onclick = () => safe(async () => { if (confirm((last && last.mode_name === "phone mode") ? "Restart Isaac phone mode so the sim arm follows the phone targets? Takes already saved are kept." : "Restart Isaac record mode so the sim arm follows the leader? Takes already saved are kept.")) await act("resync"); });
       timer = setInterval(() => safe(poll), 2000); safe(poll);
     });
   }

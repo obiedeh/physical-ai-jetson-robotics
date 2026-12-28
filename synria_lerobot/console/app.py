@@ -1,4 +1,11 @@
-"""Own console sessions and launch a local browser without controlling the robot."""
+"""Own console sessions and launch a local browser without controlling the robot.
+
+The console records takes; it never commands the physical arm. Its simulation mode
+records the Isaac twin driven either by the leader arm or, with ``--phone``, by a
+handheld phone through :mod:`synria_lerobot.console.phone`, whose bridge publishes joint
+targets on the sim-only topic the scene mirrors. That bridge is the console's only
+publisher, and it can only address the twin.
+"""
 
 from __future__ import annotations
 
@@ -27,9 +34,27 @@ from physical_ai_lab.portable import board_label
 from synria_lerobot.console.catalog import Catalog
 from synria_lerobot.console.controller import RecordingController
 from synria_lerobot.console.isaac import (
+    PHONE_TARGET_TOPIC,
     IsaacSupervisor,
     launcher_from_config,
     sim_goal_channels,
+)
+from synria_lerobot.console.phone import (
+    DEMO_RATE_HZ,
+    DEMO_START_JOINTS_DEG,
+    INPUT_LEADER_ARM,
+    INPUT_PHONE,
+    PHONE_MODES,
+    SETTINGS_FILE,
+    FixedStateReader,
+    HebiPoseStream,
+    LatestTargetSink,
+    PhoneBridge,
+    PhoneTeleopSettings,
+    ScriptedPoseStream,
+    SimTargetPublisher,
+    WebXRPoseStream,
+    load_mapper,
 )
 from synria_lerobot.console.playback import EpisodePlayback, confined_file, encode_rgb
 from synria_lerobot.console.readiness import (
@@ -37,6 +62,7 @@ from synria_lerobot.console.readiness import (
     ARM_CHECK_STATEMENT,
     CONFIRMATIONS,
     ISAAC_RECORD_HELP,
+    PHONE_CHECK_STATEMENT,
     SIM_TOPICS,
     SIMULATION_CONFIRMATIONS,
     ReadinessReport,
@@ -223,8 +249,15 @@ class ConsoleService:
         timing_source_factory: Callable[[str], Any] | None = None,
         timing_poll_s: float = 0.02,
         scene_source: Callable[[str], Any] = _scene_preview_source,
+        phone: str | None = None, phone_model: str = "generic",
+        phone_forward_yaw_deg: float = 0.0, phone_gripper_type: str = "50mm",
+        phone_bridge_factory: Callable[[ConsoleService], PhoneBridge] | None = None,
     ) -> None:
         """Inject fake builders or clocks while retaining the production construction path.
+
+        ``phone`` makes the phone the input: ``ios`` or ``android`` in simulation, ``demo``
+        (a scripted phone) in the synthetic demo. The phone bridge runs for the console's
+        lifetime and is closed with it; ``phone_bridge_factory`` replaces it in tests.
 
         ``scene_source`` builds the simulation's preview-only side view subscriber; tests
         pass a fake so no ROS context is needed.
@@ -243,6 +276,21 @@ class ConsoleService:
             )
         if demo and simulation:
             raise ValueError("demo and simulation are distinct launch modes")
+        if phone is not None:
+            if phone not in PHONE_MODES:
+                raise ValueError(f"phone must be one of {', '.join(PHONE_MODES)}")
+            if phone == "demo" and not demo:
+                raise ValueError("the scripted phone runs in the synthetic demo only (--demo)")
+            if phone != "demo" and not simulation:
+                raise ValueError("a real phone drives the Isaac twin only (--simulation); the "
+                                 "console never moves the physical arm")
+        self.phone = phone
+        self.phone_model = phone_model
+        self.phone_forward_yaw_deg = float(phone_forward_yaw_deg)
+        self.phone_gripper_type = phone_gripper_type
+        self.input_source = INPUT_PHONE if phone else INPUT_LEADER_ARM
+        self.phone_bridge: PhoneBridge | None = None
+        self._phone_sink: LatestTargetSink | None = None
         self.workspace = resolved
         self.demo = demo
         self.simulation = simulation
@@ -261,7 +309,8 @@ class ConsoleService:
         self.isaac = isaac
         if self.isaac is None and simulation:
             self.isaac = IsaacSupervisor(resolved, resolved / "isaac-logs",
-                                         launcher=launcher_from_config(resolved))
+                                         launcher=launcher_from_config(resolved),
+                                         scene_input="phone" if phone else "leader")
         self._timing_source_factory = timing_source_factory or _joint_state_source
         self._timing_poll_s = timing_poll_s
         self._timing: TimingSession | None = None
@@ -292,6 +341,13 @@ class ConsoleService:
         self.token_required = True
         self._closed = False
         self.quit_requested = threading.Event()
+        if phone is not None:
+            try:
+                self.phone_bridge = (phone_bridge_factory or _production_phone_bridge)(self)
+            except BaseException:
+                self.catalog.close()
+                self._workspace_lock.close()
+                raise
 
     def _settings(
         self, payload: dict[str, Any], *, smoke: bool = False, diagnostic: bool = False,
@@ -340,6 +396,9 @@ class ConsoleService:
         if self.demo:
             settings.update(state_source="synthetic_demo", wrist_camera="synthetic:wrist",
                             front_camera="synthetic:front")
+            if self.phone_bridge is not None:
+                # The scripted phone's targets are the action, read as a leader-type source.
+                settings.update(action_source="leader", **self._phone_settings())
         elif self.simulation:
             # Sim sources are fixed by the launch mode: the Isaac record topics for state and
             # images, the real follower's /joint_states as the leader-type action.
@@ -347,12 +406,17 @@ class ConsoleService:
                             front_camera=SIM_TOPICS["front"], follower_topic=SIM_TOPICS["state"],
                             action_source="leader", leader_topic=SIM_TOPICS["action"],
                             goal_channel=sim_goal_channels(str(settings["task_id"])))
+            if self.phone_bridge is not None:
+                # The phone's targets on the sim-only topic are the leader-type action, so
+                # phone takes meet the same timing, freshness and limit gates.
+                settings.update(leader_topic=PHONE_TARGET_TOPIC, **self._phone_settings())
             if not diagnostic:
                 # The one operator duty in simulation: the real leader still moves the real
-                # follower. The statement and the time it was ticked go into the session.
+                # follower, or, with the phone, the physical arm takes no part. The statement
+                # and the time it was ticked go into the session.
                 if payload.get("arm_checked") is not True:
                     raise ValueError(ARM_CHECK_MISSING)
-                settings.update(arm_checked=True, arm_checked_statement=ARM_CHECK_STATEMENT,
+                settings.update(arm_checked=True, arm_checked_statement=self.arm_check_statement,
                                 arm_checked_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"))
         elif payload.get("follower_usb_id"):
             connection = payload["follower_usb_id"]
@@ -369,8 +433,59 @@ class ConsoleService:
                 payload.get("practice_seconds", DEFAULT_SMOKE_WINDOW_S))
         if not isinstance(settings["guard_command_topic"], list):
             raise ValueError("guarded topics must be a list of absolute topic names")
+        self._require_phone_compatible(settings)
         self._config(settings, "local/console-validation", self.workspace / "validation", smoke)
         return settings
+
+    @property
+    def arm_check_statement(self) -> str:
+        """The one simulation confirmation, worded for this console's input."""
+        return PHONE_CHECK_STATEMENT if self.phone_bridge is not None else ARM_CHECK_STATEMENT
+
+    def _require_phone_compatible(self, settings: dict[str, Any]) -> None:
+        """A phone session's gripper and rate must match what the bridge was launched for.
+
+        The bridge bounds the gripper target by the launch's gripper stroke, so a session
+        with the other gripper would fail the joint-limit gate on every take; and the
+        bridge must publish at least twice per dataset frame, as the sim topics do.
+        """
+        if self.phone_bridge is None:
+            return
+        if settings.get("gripper_type") != self.phone_gripper_type:
+            raise ValueError(f"This phone console was launched for the {self.phone_gripper_type} "
+                             f"gripper; choose it, or relaunch with --phone-gripper "
+                             f"{settings.get('gripper_type')}")
+        rate = float(self.phone_bridge.mapper.settings.rate_hz)
+        if float(settings["fps"]) > rate / 2:
+            raise ValueError(f"The phone publishes {rate:g} targets per second; record at "
+                             f"{rate / 2:g} fps or less")
+
+    def _phone_settings(self) -> dict[str, Any]:
+        """Session settings naming the phone input; its provenance goes into every take."""
+        assert self.phone_bridge is not None
+        provenance = self.phone_bridge.provenance()
+        return {"input_source": INPUT_PHONE, "phone_os": provenance["phone_os"],
+                "phone_model": provenance["phone_model"], "input_provenance": provenance}
+
+    def _phone_injection(self) -> dict[str, Any]:
+        """For the scripted-phone demo, the builder's action and arm state come from the bridge."""
+        if not (self.demo and self._phone_sink is not None):
+            return {}
+        from synria_lerobot.recorder import LeaderActionSource
+
+        return {"injected_action_source": LeaderActionSource(self._phone_sink.leader()),
+                "injected_follower": self._phone_sink.follower()}
+
+    def _require_current_input(self, settings: dict[str, Any]) -> None:
+        """Refuse to reopen a session recorded with another input than this launch's."""
+        stored = (settings.get("input_source", INPUT_LEADER_ARM), settings.get("phone_os"))
+        current = (self.input_source, self.phone)
+        if stored != current:
+            def words(item: tuple[str, Any]) -> str:
+                return f"the {item[1]} phone" if item[0] == INPUT_PHONE else "the leader arm"
+            raise ValueError(f"This session records {words(stored)}; this console was launched "
+                             f"for {words(current)}. Relaunch the console for that input or "
+                             "start a new session.")
 
     def _task_source(self, task_id: Any, version: int | None = None) -> Path:
         """The file the recorder reads a task from: the registry, or a library snapshot.
@@ -405,6 +520,8 @@ class ConsoleService:
         return argparse.Namespace(
             **settings, task_registry=task_source or self._task_source(settings.get("task_id")),
             repo_id=repo_id, dataset_path=dataset, smoke=smoke,
+            # The live phone bridge, whose counters each take saves; never stored.
+            input_monitor=self.phone_bridge,
         )
 
     def _config(
@@ -449,7 +566,7 @@ class ConsoleService:
             )
             report.check("operator_safety", confirmed,
                          "Synthetic only" if self.demo else
-                         ("Operator confirmed the arm check: " + ARM_CHECK_STATEMENT
+                         ("Operator confirmed the arm check: " + self.arm_check_statement
                           if confirmed and self.simulation else
                           "Operator confirmed the runbook safety and physical connection checklist"
                           if confirmed else
@@ -540,7 +657,8 @@ class ConsoleService:
                                   not self.demo)
                 report.launching("source_startup", "Opening read-only sources; no driver launch")
                 with self.builder(args, synthetic_demo=self.demo, simulation=self.simulation,
-                                  clock=self.clock, preflight=report.observe) as recorder:
+                                  clock=self.clock, preflight=report.observe,
+                                  **self._phone_injection()) as recorder:
                     report.check("source_startup", True, "Shared source preflight completed")
                     if self.simulation:
                         report.check("isaac_record_mode", True,
@@ -667,6 +785,8 @@ class ConsoleService:
                 raise ValueError("session source kind differs from this launch mode")
             if self.simulation:
                 self._require_current_sim_layout(session["settings"])
+            self._require_current_input(session["settings"])
+            self._require_phone_compatible(session["settings"])
             source = (Path(session["task_snapshot_path"]) if session.get("task_snapshot_path")
                       else self.registry)
             task = load_task_source(source)[session["task_id"]]
@@ -699,7 +819,7 @@ class ConsoleService:
 
         context = self.builder(
             args, synthetic_demo=self.demo, simulation=self.simulation, clock=self.clock,
-            preflight=observe_preflight,
+            preflight=observe_preflight, **self._phone_injection(),
         )
         try:
             recorder = context.__enter__()
@@ -871,6 +991,9 @@ class ConsoleService:
             "preflight": self._preflight,
             "free_disk_bytes": shutil.disk_usage(self.workspace).free,
             "min_free_bytes": self.min_free_bytes,
+            "input_source": self.input_source,
+            "arm_check_statement": self.arm_check_statement,
+            "phone": self.phone_bridge.status() if self.phone_bridge is not None else None,
         }
 
     def _session(self, session_id: str) -> dict[str, Any]:
@@ -1097,6 +1220,10 @@ class ConsoleService:
             }
         if route == ["state"]:
             return self.state()
+        if route == ["phone"]:
+            if self.phone_bridge is None:
+                return {"available": False, "label": "This console was not launched with a phone"}
+            return {"available": True, **self.phone_bridge.status()}
         if route == ["isaac"]:
             if not self.simulation or self.isaac is None:
                 return {"available": False, "status": "not_applicable",
@@ -1201,6 +1328,12 @@ class ConsoleService:
         with self._lock:
             if route == ["readiness"]:
                 return self.check_readiness(payload)
+            if route == ["phone", "recalibrate"]:
+                if self.phone_bridge is None:
+                    raise ValueError("This console was not launched with a phone")
+                if payload:
+                    raise ValueError("Recalibrate takes no parameters")
+                return self.phone_bridge.recalibrate()
             if len(route) == 2 and route[0] == "isaac":
                 if not self.simulation or self.isaac is None:
                     raise ValueError("Isaac supervision is only available in simulation mode")
@@ -1311,6 +1444,8 @@ class ConsoleService:
             if self.controller is not None:
                 raise
             cleanup_error = error
+        if self.phone_bridge is not None:
+            self.phone_bridge.close()
         try:
             self.catalog.close()
         finally:
@@ -1318,6 +1453,53 @@ class ConsoleService:
             self._closed = True
         if cleanup_error is not None:
             raise cleanup_error
+
+
+def _production_phone_bridge(service: ConsoleService) -> PhoneBridge:
+    """The real bridge: settings, mapper, the chosen phone stream, and its sink.
+
+    Simulation: the HEBI or WebXR stream, the sim-only target publisher, and the twin's
+    joint state as the starting pose. Demo: the scripted phone, an in-process sink the
+    demo recorder reads back, and a fixed starting pose.
+    """
+    import math as _math
+
+    settings = PhoneTeleopSettings.load(REPOSITORY / SETTINGS_FILE)
+    mapper = load_mapper(REPOSITORY, settings, service.phone_gripper_type,
+                         forward_yaw_rad=_math.radians(service.phone_forward_yaw_deg))
+    mode = service.phone
+    if mode == "demo":
+        # The demo keeps the strict 50 ms skew gate, and its synthetic cameras already
+        # stamp up to one 30 Hz tick late, so the scripted phone ticks at 60 Hz to keep the
+        # in-process action fresh enough; the rate is recorded with every demo take.
+        from dataclasses import replace as _replace
+
+        settings = _replace(settings, rate_hz=DEMO_RATE_HZ)
+        mapper = load_mapper(REPOSITORY, settings, service.phone_gripper_type,
+                             forward_yaw_rad=_math.radians(service.phone_forward_yaw_deg))
+        start = tuple(_math.radians(v) for v in DEMO_START_JOINTS_DEG)
+        sink = LatestTargetSink(start=(*start, 0.0))
+        service._phone_sink = sink
+        return PhoneBridge(ScriptedPoseStream(), mapper, sink, FixedStateReader(start, 0.0),
+                           phone_mode="demo", phone_model="scripted")
+    offset = settings.camera_offset(service.phone_model)
+    stream: Any = (HebiPoseStream(offset) if mode == "ios" else
+                   WebXRPoseStream(offset, service.workspace / "phone-certificate"))
+    try:
+        from synria_lerobot.recorder import RosJointStateSource
+
+        publisher = SimTargetPublisher()
+        try:
+            state = RosJointStateSource(SIM_TOPICS["state"], node_name="synria_phone_start_state",
+                                        first_sample_timeout_s=1.0)
+        except BaseException:
+            publisher.close()
+            raise
+    except BaseException:
+        stream.close()
+        raise
+    return PhoneBridge(stream, mapper, publisher, state, phone_mode=str(mode),
+                       phone_model=service.phone_model)
 
 
 def announce_url(url: str, *, demo: bool, stream: TextIO | None = None,
@@ -1330,6 +1512,21 @@ def announce_url(url: str, *, demo: bool, stream: TextIO | None = None,
     output = sys.stdout if stream is None else stream
     mode = "SYNTHETIC DEMO" if demo else "SIMULATION" if simulation else "read-only"
     print(f"Synria Teleop Console {mode}: {url}", file=output, flush=True)
+
+
+def announce_phone(status: dict[str, Any], stream: TextIO | None = None) -> None:
+    """Print what the operator does on the phone: open a link, or open the app."""
+    output = sys.stdout if stream is None else stream
+    phone = status.get("stream", {})
+    if phone.get("url"):
+        print(f"Phone teleop (Android): open {phone['url']} in Chrome on the phone; the "
+              f"certificate fingerprint is SHA-256 {phone.get('certificate_sha256')}",
+              file=output, flush=True)
+    elif status.get("phone_os") == "ios":
+        print("Phone teleop (iPhone): open HEBI Mobile I/O on the same Wi-Fi; it is found by "
+              "network lookup (family HEBI, name mobileIO)", file=output, flush=True)
+    else:
+        print("Phone teleop: scripted demo phone, no device or network", file=output, flush=True)
 
 
 def validate_lan_host(value: str) -> str:
@@ -1381,6 +1578,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--min-free-bytes", type=int, default=1_000_000_000)
     parser.add_argument("--reindex", action="store_true")
+    parser.add_argument("--phone", choices=PHONE_MODES, default=None,
+                        help="Drive the Isaac twin with a phone instead of the leader arm: ios "
+                             "(HEBI Mobile I/O) or android (WebXR) with --simulation, or demo "
+                             "(a scripted phone) with --demo")
+    parser.add_argument("--phone-model", default="generic",
+                        help="Phone model whose camera offset is listed in "
+                             "config/synria_phone_teleop.json")
+    parser.add_argument("--phone-forward-yaw-deg", type=float, default=0.0,
+                        help="Robot direction, degrees about the vertical, that the phone's top "
+                             "edge points along when calibrated; 0 is the robot's +x")
+    parser.add_argument("--phone-gripper", choices=("50mm", "100mm"), default="50mm",
+                        help="Gripper whose stroke bounds the phone's gripper target")
     args = parser.parse_args(argv)
     if args.demo:
         try:
@@ -1394,7 +1603,12 @@ def main(argv: list[str] | None = None) -> int:
               flush=True)
     planner = ExternalPlanner.from_environment(os.environ.get(ENVIRONMENT_VARIABLE))
     service = ConsoleService(args.workspace, demo=args.demo, simulation=args.simulation,
-                             min_free_bytes=args.min_free_bytes, planner=planner)
+                             min_free_bytes=args.min_free_bytes, planner=planner,
+                             phone=args.phone, phone_model=args.phone_model,
+                             phone_forward_yaw_deg=args.phone_forward_yaw_deg,
+                             phone_gripper_type=args.phone_gripper)
+    if service.phone_bridge is not None:
+        announce_phone(service.phone_bridge.status())
     if planner is not None:
         print("External task planner command is configured; the built-in planner answers "
               "when it fails.", flush=True)
