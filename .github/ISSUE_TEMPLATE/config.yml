@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/obiedeh/physical-ai-jetson-robotics/blob/main/CONTRIBUTING.md
+    about: Setup, checks, lanes and what is not accepted.
+  - name: What is not established
+    url: https://github.com/obiedeh/physical-ai-jetson-robotics/blob/main/reports/NOT_CLAIMED.md
+    about: Read this before reporting a result as missing or wrong.

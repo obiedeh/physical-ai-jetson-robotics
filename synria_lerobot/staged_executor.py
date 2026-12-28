@@ -224,7 +224,8 @@ def _unit(vector: np.ndarray) -> np.ndarray:
     norm = float(np.linalg.norm(vector))
     if norm == 0.0:
         raise ValueError("cannot normalize a zero vector")
-    return vector / norm
+    unit: np.ndarray = vector / norm
+    return unit
 
 
 class StagedExecutor:
