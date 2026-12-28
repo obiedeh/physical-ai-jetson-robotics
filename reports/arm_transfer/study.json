@@ -1,0 +1,88 @@
+{
+ "arm": "Universal Robots UR10e",
+ "arm_config_sha256": "2508e913df96c4a89f7efcb4fde711fbb5a1efea3e4cdfee7eec60476e7569f6",
+ "source_config_sha256": "8a41db34b99ff3424b467925c0cfe7067151601096e749fc44cb265686247172",
+ "task": "cup pick and place",
+ "takes": 25,
+ "stations_tried": 112,
+ "recommended": {
+  "scale": 2.0,
+  "distance_m": 0.9,
+  "yaw_deg": 180.0,
+  "takes": 25,
+  "fit": 25,
+  "reasons_not_fit": {},
+  "tool_speed_sets_the_pace": 24,
+  "median_recorded_s": 53.53,
+  "median_fastest_s": 27.26,
+  "median_peak_speed_share": 0.43
+ },
+ "by_scale": [
+  {
+   "scale": 1.0,
+   "distance_m": 0.5,
+   "yaw_deg": 0.0,
+   "takes": 25,
+   "fit": 25,
+   "reasons_not_fit": {},
+   "tool_speed_sets_the_pace": 5,
+   "median_recorded_s": 53.53,
+   "median_fastest_s": 18.56,
+   "median_peak_speed_share": 0.238
+  },
+  {
+   "scale": 2.0,
+   "distance_m": 0.9,
+   "yaw_deg": 180.0,
+   "takes": 25,
+   "fit": 25,
+   "reasons_not_fit": {},
+   "tool_speed_sets_the_pace": 24,
+   "median_recorded_s": 53.53,
+   "median_fastest_s": 27.26,
+   "median_peak_speed_share": 0.43
+  },
+  {
+   "scale": 3.0,
+   "distance_m": 1.0,
+   "yaw_deg": 180.0,
+   "takes": 25,
+   "fit": 17,
+   "reasons_not_fit": {
+    "work surface": 2,
+    "speed": 7
+   },
+   "tool_speed_sets_the_pace": 17,
+   "median_recorded_s": 44.0,
+   "median_fastest_s": 36.45,
+   "median_peak_speed_share": 0.609
+  },
+  {
+   "scale": 4.0,
+   "distance_m": 0.9,
+   "yaw_deg": 180.0,
+   "takes": 25,
+   "fit": 6,
+   "reasons_not_fit": {
+    "reach": 12,
+    "speed": 11,
+    "work surface": 1
+   },
+   "tool_speed_sets_the_pace": 4,
+   "median_recorded_s": 42.9,
+   "median_fastest_s": 39.58,
+   "median_peak_speed_share": 0.74
+  }
+ ],
+ "shown_takes": {
+  "typical": 12,
+  "hardest": 20
+ },
+ "shown_takes_rule": "At the recommended station, takes ranked by peak speed share: the middle one and the last one.",
+ "not_checked": [
+  "Weight of the part and the gripper",
+  "Whether the gripper holds the part",
+  "Collisions with the machine, guards and people",
+  "The safety assessment for the real cell"
+ ]
+}

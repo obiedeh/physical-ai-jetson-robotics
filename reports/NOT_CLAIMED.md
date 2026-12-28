@@ -1,6 +1,6 @@
 # What Is Not Established
 
-Updated 2026-11-03. Active work; these exclusions apply to the repository's
+Updated 2026-12-28. Active work; these exclusions apply to the repository's
 current public claims.
 
 - Autonomous real-arm pick and place.
@@ -18,6 +18,10 @@ current public claims.
   camera poses were not measured against the bench, the arm is the primitive
   URDF approximation, "in reach" is a radius band rather than an IK solve, and
   the overlap check uses bounding boxes ([report](omniverse_twin/README.md)).
+- That a physical UR10e, or any other larger arm, can do the Synria cup task.
+  The transfer covers reach, speed and the arm's own clearance in simulation;
+  grip, payload, cell collisions and safety are not covered
+  ([report](arm_transfer/README.md)).
 - Sustained thermal and safety validation. The committed Thor benchmark and Orin
   day-one probes are short runs, not thermal soak or safety qualification.
 

@@ -1,0 +1,83 @@
+# From the Synria arm to a larger arm
+
+**Status (2026-12-28, rtx-5090-workstation): measured in simulation.** No physical UR10e was used.
+
+A plant wants to know whether a robot could do a job before paying for one. Here an operator
+shows the task by hand on a small arm. The gripper's path is then carried over to a larger arm,
+which answers four questions: can it follow, where should it stand, how fast could it go, and
+where does it stop working. The example arm is a Universal Robots UR10e.
+
+The answer for the recorded cup task is the [fit card](fit_card.html).
+
+## Results
+
+25 takes of one cup pick and place session, 112 stations each (four sizes, seven distances,
+four directions):
+
+| Task size | Best distance | Task turned by | Takes that fit | Median shortest time | What stops the rest |
+|---|---|---|---|---|---|
+| 1x | 0.5 m | 0 deg | 25 of 25 | 19 s | |
+| 2x | 0.9 m | 180 deg | 25 of 25 | 27 s | |
+| 3x | 1.0 m | 180 deg | 17 of 25 | 36 s | speed, work surface |
+| 4x | 0.9 m | 180 deg | 6 of 25 | 40 s | reach, speed, work surface |
+
+The median hand-shown time was 54 s over all 25 takes. The shortest time covers only the takes
+that fit. At 2x, the hand's own top speed sets the pace in 24 of 25 takes, not a joint.
+
+Two of those takes were then played on the simulated UR10e at 2x, driven by the motors in its
+model with gravity on:
+
+| Take | Pace | Time | Largest tool error | Highest joint speed | Highest joint torque | Contacts |
+|---|---|---|---|---|---|---|
+| 12, the middle one | as shown | 62.4 s | 0.56 mm | 33% of limit | 28% of limit | 0 |
+| 12, the middle one | 1.86 times faster | 33.5 s | 0.73 mm | 61% | 37% | 0 |
+| 20, the hardest | as shown | 59.3 s | 0.64 mm | 59% | 31% | 0 |
+
+Contacts are the arm's links against each other and against the work surface. A control run with
+the surface raised 0.35 m into the path did record contacts, so the count of zero is not a
+detector that never fires.
+
+## Why the path and not the joint angles
+
+Both arms have six joints, but the links differ, so the same angles put the gripper somewhere
+else. The path of the gripper is what the operator showed, so that is what is kept.
+
+## How it is judged
+
+- The path is smoothed over nine samples, scaled about the middle of the task, and set down in
+  front of the arm level with its base. Orientation is kept.
+- A take fits when the arm stays within 2 mm and 1 degree of the path, uses at most 80% of every
+  speed limit at the recorded pace, and keeps its links 3 cm above the surface (7 cm link radius,
+  chosen).
+- Limits are the maker's: 120 and 180 degrees per second at the joints, and about 1 m/s for the
+  tool. The elbow range is held to 160 degrees.
+- The shortest time is the same motion played faster until one speed reaches 80%. A programmer
+  would also cut the operator's pauses, so a real cycle could be shorter.
+- Up to 40 random starts find the ways the arm can reach the first pose. A station that fails
+  here is a strong sign, not a proof, that it cannot work.
+
+## Run it
+
+```bash
+python scripts/transfer_synria_task.py study DATASET_DIR --out reports/arm_transfer   # 2 to 3 minutes
+python scripts/transfer_synria_task.py plan --take reports/arm_transfer/take_typical.json \
+    --scale 2 --distance 0.9 --yaw 180 --out plan.json
+ISAAC_SIM_PYTHON isaac/arm_transfer/play.py --plan plan.json \
+    --take reports/arm_transfer/take_typical.json --robot-usd PATH/ur10e.usd --out replay.json
+```
+
+The robot model is not in this repository; get it from the maker or the Isaac Sim asset pack.
+Another six-joint arm needs its own file like `config/ur10e_arm.json`.
+
+## Files
+
+- `study.json`, `study_rows.csv`: totals, and all 2,800 rows behind them.
+- `take_typical.json`, `take_hardest.json`: the two takes, ranked by speed used at the 2x station.
+- `replay_*.json`: the three physics runs, one row in four; each names the full recording's hash.
+
+## Not covered
+
+- The part, the grip and any weight. The part's position is the one recorded with the Synria arm.
+- Collisions with a machine, guards or people, and any safety assessment.
+- Joint acceleration limits, which the maker does not publish.
+- The takes come from a real leader arm driving a simulated Synria, not the physical follower.

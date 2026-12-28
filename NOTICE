@@ -64,4 +64,13 @@ Isaac assets consumed by the first-party diagnostic assembly scripts. Exact
 upstream revisions and redistribution terms are not recorded here. Obtain the
 assets through NVIDIA Isaac Sim under the applicable NVIDIA/vendor terms.
 
+## Universal Robots UR10e
+
+`config/ur10e_arm.json` holds joint origins, joint ranges and speed limits read from
+the UR10e model in NVIDIA's Isaac Sim 6.2 asset pack and checked against
+[Universal_Robots_ROS2_Description](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description).
+Both are BSD-3-Clause; the text is in [LICENSES/BSD-3-Clause.txt](LICENSES/BSD-3-Clause.txt).
+No model file, mesh or drawing from either is in this repository. Universal Robots
+has not reviewed or endorsed this work.
+
 Maintainer contact for attribution or removal concerns: obiedeh@gmail.com.

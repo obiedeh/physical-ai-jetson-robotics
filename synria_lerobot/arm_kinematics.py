@@ -128,6 +128,21 @@ class KinematicChain:
             matrix = matrix @ origin @ _rotation_about(axis, float(angle))
         return np.asarray(matrix @ self._tool)
 
+    def joint_frames(self, joints_rad: tuple[float, ...] | np.ndarray,
+                     lane: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """The tool transform, and each joint's world origin and unit axis as rows."""
+        joints = np.asarray(joints_rad, dtype=float)
+        if joints.shape != (6,) or not np.isfinite(joints).all():
+            raise ValueError("joint frames need six finite joint angles")
+        matrix = self._base.copy()
+        origins, axes = np.empty((6, 3)), np.empty((6, 3))
+        for index, ((origin, axis), angle) in enumerate(
+                zip(self._links, joints + self.offsets(lane), strict=True)):
+            matrix = matrix @ origin
+            origins[index], axes[index] = matrix[:3, 3], matrix[:3, :3] @ axis
+            matrix = matrix @ _rotation_about(axis, float(angle))
+        return np.asarray(matrix @ self._tool), origins, axes
+
     def position(self, joints_rad: tuple[float, ...] | np.ndarray, lane: str) -> np.ndarray:
         """The gripper centre's world position."""
         return np.array(self.forward(joints_rad, lane)[:3, 3], dtype=float)
