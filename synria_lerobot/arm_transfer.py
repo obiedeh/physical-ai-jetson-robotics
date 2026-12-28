@@ -88,6 +88,13 @@ class FitResult:
         return max(*self.joint_speed_share, self.tool_speed_share)
 
     @property
+    def busiest(self) -> str:
+        """What sets the pace: the tool's own top speed, or the numbered joint nearest its limit."""
+        if self.tool_speed_share >= max(self.joint_speed_share):
+            return "tool"
+        return f"joint {int(np.argmax(self.joint_speed_share)) + 1}"
+
+    @property
     def follows(self) -> bool:
         """True when the arm stays on the path, whatever the speed."""
         return (self.position_error_m <= POSITION_TOLERANCE_M

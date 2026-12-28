@@ -83,7 +83,7 @@ def _cell(job: tuple[dict[str, Any], Path, Station]) -> dict[str, Any]:
     return {**row, "fits": fit.fits, "problems": list(fit.problems),
             "peak_speed_share": round(fit.peak_share, 4), "recorded_s": round(fit.recorded_s, 2),
             "fastest_s": None if fit.fastest_s is None else round(fit.fastest_s, 2),
-            "busiest": int(np.argmax(fit.joint_speed_share)) + 1,
+            "busiest": fit.busiest,
             "surface_clearance_m": round(fit.surface_clearance_m, 4)}
 
 
@@ -105,6 +105,7 @@ def best_station(rows: list[dict[str, Any]], scale: float) -> dict[str, Any]:
             reasons[key] = reasons.get(key, 0) + 1
     return {"scale": scale, "distance_m": distance, "yaw_deg": yaw, "takes": len(chosen),
             "fit": len(fitting), "reasons_not_fit": reasons,
+            "tool_speed_sets_the_pace": sum(r["busiest"] == "tool" for r in fitting),
             "median_recorded_s": _median(fitting, "recorded_s"),
             "median_fastest_s": _median(fitting, "fastest_s"),
             "median_peak_speed_share": _median(fitting, "peak_speed_share")}
@@ -129,6 +130,9 @@ def fit_card(report: dict[str, Any]) -> str:
     fast = "" if pick["median_fastest_s"] is None else (
         f"<div><b>{pick['median_fastest_s']:.0f} s</b><span>shortest time for the same motion "
         f"(shown by hand in {pick['median_recorded_s']:.0f} s)</span></div>")
+    hand = pick["tool_speed_sets_the_pace"]
+    limit = "" if not pick["fit"] else (
+        f"In {hand} of {pick['fit']} demonstrations the hand's top speed sets the pace, not a joint.")
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Fit card</title><style>
 body{{font:17px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#141a17;background:#fff;max-width:820px;margin:40px auto;padding:0 24px}}
 h1{{font-size:34px;line-height:1.15;margin:0 0 6px}}h2{{font-size:19px;margin:32px 0 8px}}.q{{color:#4b5751;margin:0 0 20px}}
@@ -139,9 +143,10 @@ li{{margin:3px 0}}footer{{margin-top:28px;font-size:14px;color:#4b5751}}</style>
 <h1>{html.escape(answer)}</h1><p class="q">Could a {html.escape(report['arm'])} do this task, at {pick['scale']:g} times the size it was shown?</p>
 <div class="a"><div><b>{pick['fit']} of {pick['takes']}</b><span>demonstrations it can follow</span></div>
 <div><b>{pick['distance_m']:g} m</b><span>from the robot's base to the middle of the task</span></div>{fast}</div>
+<p>{limit}</p>
 <h2>Where it stops working</h2><table><tr><th>Task size</th><th>Best distance</th><th>Task turned by</th><th>Fits</th><th>Shortest time</th><th>What stops the rest</th></tr>{rows}</table>
 <h2>Check these before buying</h2><ul>{checks}</ul>
-<footer>Task shown by hand on a small arm driving its simulated twin, {html.escape(report['task'])}. Calculated, no robot was moved. Speeds held to {SPEED_SHARE * 100:.0f}% of the maker's limits.</footer></html>
+<footer>Task shown by hand on a small arm driving its simulated twin, {html.escape(report['task'])}. Calculated, no robot was moved. Speeds held to {SPEED_SHARE * 100:.0f}% of the maker's figures, including about 1 m/s for the hand.</footer></html>
 """
 
 
