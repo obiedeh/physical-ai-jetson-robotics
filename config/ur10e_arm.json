@@ -1,0 +1,27 @@
+{
+  "version": "synria_kinematics_v1",
+  "model": "Universal Robots UR10e",
+  "source": "Joint origins from the UR10e model in NVIDIA's Isaac Sim 6.2 asset pack (BSD-3-Clause); link lengths, speed and torque limits agree with config/ur10e in UniversalRobots/Universal_Robots_ROS2_Description (BSD-3-Clause), except wrist torque, 56 Nm in the model and 54 Nm in the ROS description. Numbers only; no maker's file is in this repository.",
+  "joint_names": ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint", "wrist_1_joint", "wrist_2_joint", "wrist_3_joint"],
+  "chain": [
+    {"xyz": [0.0, 0.0, 0.1807], "rpy": [0.0, 0.0, 3.14159265358979], "axis": [0.0, 0.0, 1.0]},
+    {"xyz": [0.0, 0.0, 0.0], "rpy": [1.5707963267949, 0.0, 0.0], "axis": [0.0, 0.0, 1.0]},
+    {"xyz": [-0.6127, 0.0, 0.0], "rpy": [0.0, 0.0, 0.0], "axis": [0.0, 0.0, 1.0]},
+    {"xyz": [-0.57155, 0.0, 0.17415], "rpy": [0.0, 0.0, 0.0], "axis": [0.0, 0.0, 1.0]},
+    {"xyz": [0.0, -0.11985, 0.0], "rpy": [1.5707963267949, 0.0, 0.0], "axis": [0.0, 0.0, 1.0]},
+    {"xyz": [0.0, 0.11655, 0.0], "rpy": [-1.5707963267949, 0.0, 0.0], "axis": [0.0, 0.0, 1.0]}
+  ],
+  "tool": {
+    "frame": "example_gripper_tip",
+    "xyz": [0.0, 0.0, 0.17],
+    "rpy": [0.0, 0.0, 0.0],
+    "note": "An example gripper 17 cm long, straight out from the flange. Set this to the real gripper."
+  },
+  "calibration_offsets_deg": {"simulation": {}},
+  "speed_limits_deg_s": [120.0, 120.0, 180.0, 180.0, 180.0, 180.0],
+  "position_limits_deg": [[-360.0, 360.0], [-360.0, 360.0], [-160.0, 160.0], [-360.0, 360.0], [-360.0, 360.0], [-360.0, 360.0]],
+  "position_limits_note": "The elbow uses the 160 degrees in the maker's user manual, tighter than the 180 in the model file.",
+  "tool_speed_limit_m_s": 1.0,
+  "tool_speed_note": "The maker's specification page gives about 1 m/s for the tool.",
+  "acceleration_note": "The maker does not publish joint acceleration limits, so none is assumed here. The physics run checks the pace against the model's torque limits."
+}

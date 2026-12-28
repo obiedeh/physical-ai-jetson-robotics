@@ -1,0 +1,132 @@
+"""The task transfer: pose solving, the fit verdict, and the recorded evidence it is quoted from."""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from synria_lerobot.arm_kinematics import KinematicChain
+from synria_lerobot.arm_transfer import (
+    SPEED_SHARE,
+    Station,
+    TargetArm,
+    fit_take,
+    gripper_path,
+    place_path,
+    smooth,
+    solve_pose,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+ARM = ROOT / "config" / "ur10e_arm.json"
+REPORT = ROOT / "reports" / "arm_transfer"
+
+
+def _arm() -> TargetArm:
+    return TargetArm.load(ARM)
+
+
+def _take(name: str) -> dict:
+    return json.loads((REPORT / f"take_{name}.json").read_text(encoding="utf-8"))
+
+
+def _path(take: dict, count: int) -> np.ndarray:
+    chain = KinematicChain.load(ROOT / "config" / "synria_kinematics.json")
+    return gripper_path(chain, smooth(np.asarray(take["joints_rad"][:count])))
+
+
+def test_forward_kinematics_match_the_published_link_lengths() -> None:
+    """At zero the arm lies straight along -X; the offsets are the maker's published lengths."""
+    tool = _arm().chain.forward(np.zeros(6), "simulation")
+    np.testing.assert_allclose(
+        tool[:3, 3], [1.18425, 0.17415 + 0.11655 + 0.17, 0.1807 - 0.11985], atol=1e-6)
+
+
+def test_joint_frames_agree_with_forward_kinematics() -> None:
+    joints = np.array([0.3, -1.1, 1.4, -0.7, 1.2, 0.4])
+    chain = _arm().chain
+    tool, origins, axes = chain.joint_frames(joints, "simulation")
+    np.testing.assert_allclose(tool, chain.forward(joints, "simulation"), atol=1e-12)
+    for index in range(6):
+        bumped = joints.copy()
+        bumped[index] += 1e-6
+        slope = (chain.position(bumped, "simulation") - tool[:3, 3]) / 1e-6
+        np.testing.assert_allclose(np.cross(axes[index], tool[:3, 3] - origins[index]), slope,
+                                   atol=1e-5)
+
+
+def test_solve_pose_returns_to_a_known_pose() -> None:
+    joints = np.array([0.3, -1.1, 1.4, -0.7, 1.2, 0.4])
+    arm = _arm()
+    target = arm.chain.forward(joints, "simulation")
+    solved, miss, tilt = solve_pose(arm, target, joints + 0.2)
+    assert miss < 1e-4 and tilt < 1e-4
+    np.testing.assert_allclose(arm.chain.forward(solved, "simulation"), target, atol=1e-4)
+
+
+def test_place_path_scales_distances_and_keeps_shape() -> None:
+    path = np.tile(np.eye(4), (3, 1, 1))
+    path[:, :3, 3] = [[0.1, 0.0, 0.05], [0.2, 0.0, 0.05], [0.2, 0.1, 0.10]]
+    placed = place_path(path, (0.1, 0.0), Station(2.0, 0.9, 90.0))
+    np.testing.assert_allclose(placed[:, :3, 3], [[0.9, 0, 0.1], [0.9, 0.2, 0.1], [0.7, 0.2, 0.2]],
+                               atol=1e-12)
+
+
+def test_smoothing_keeps_a_curve_and_removes_sensor_steps() -> None:
+    t = np.linspace(0.0, 1.0, 40)[:, None]
+    np.testing.assert_allclose(smooth(t**2 - t), t**2 - t, atol=1e-10)
+    stepped = np.round(t * 20) / 20
+    assert np.abs(np.diff(smooth(stepped), axis=0)).max() < np.abs(np.diff(stepped, axis=0)).max()
+
+
+def test_a_short_piece_of_a_real_take_fits_and_a_station_out_of_reach_does_not() -> None:
+    take = _take("typical")
+    path = _path(take, 60)
+    centre = (np.asarray(take["object_xyz_m"][0][:2]) + np.asarray(take["target_xy_m"])) / 2
+    fit = fit_take(_arm(), path, centre, Station(2.0, 0.9, 180.0), take["rate_hz"])
+    assert fit is not None and fit.fits and fit.position_error_m < 1e-3
+    assert fit.fastest_s == pytest.approx(fit.recorded_s * fit.peak_share / SPEED_SHARE)
+    assert fit_take(_arm(), path, centre, Station(2.0, 2.5, 180.0), take["rate_hz"]) is None
+
+
+def test_study_totals_come_from_its_rows() -> None:
+    study = json.loads((REPORT / "study.json").read_text(encoding="utf-8"))
+    assert study["arm_config_sha256"] == hashlib.sha256(ARM.read_bytes()).hexdigest()
+    with (REPORT / "study_rows.csv").open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == study["takes"] * study["stations_tried"]
+    for best in study["by_scale"]:
+        here = [r for r in rows if (float(r["scale"]), float(r["distance_m"]), float(r["yaw_deg"]))
+                == (best["scale"], best["distance_m"], best["yaw_deg"])]
+        assert sum(r["fits"] == "True" for r in here) == best["fit"]
+
+
+@pytest.mark.parametrize("path", sorted(REPORT.glob("replay_*.json")), ids=lambda p: p.stem)
+def test_replay_is_complete_and_its_links_match_the_arm(path: Path) -> None:
+    replay = json.loads(path.read_text(encoding="utf-8"))
+    steps, joints = replay["steps"], np.asarray(replay["joints"]["positions"])
+    assert path.stat().st_size < 1_000_000 and joints.shape == (steps, 6)
+    provenance = replay["provenance"]
+    assert provenance["git_commit"] and provenance["git_dirty"] is False
+    assert provenance["config_sha256"] == hashlib.sha256(ARM.read_bytes()).hexdigest()
+    limits = np.asarray(replay["joints"]["limits"])
+    assert (joints >= limits[:, 0]).all() and (joints <= limits[:, 1]).all()
+    chain = _arm().chain
+    flange = np.asarray(replay["bodies"]["wrist_3_link"]["position"])
+    assert len(flange) == steps == len(replay["state"]["part_position"])
+    turns = np.asarray(replay["bodies"]["wrist_3_link"]["orientation"])
+    np.testing.assert_allclose(np.linalg.norm(turns, axis=1), 1.0, atol=1e-3)
+    miss = []
+    for index in range(0, steps, 10):
+        tool, origins, _ = chain.joint_frames(joints[index], "simulation")
+        np.testing.assert_allclose(origins[5], flange[index], atol=1e-3)
+        goal = chain.position(replay["joints"]["targets"][index], "simulation")
+        miss.append(math.dist(tool[:3, 3], goal) * 1000)
+    assert max(miss) <= replay["outcome"]["tool_error_mm_max"] + 0.01
+    assert replay["outcome"]["contact_pairs"] == len(replay["events"])
