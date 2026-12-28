@@ -874,6 +874,10 @@ class RosSimPublisher:
             self._last = values
             self.sent += 1
 
+    def publisher_count(self) -> int:
+        """Publishers on the target topic seen by discovery, this one included."""
+        return int(self._node.count_publishers(self.target_topic))
+
     def hold(self) -> None:
         """Repeat the last target, or send nothing when none has been sent."""
         with self._lock:

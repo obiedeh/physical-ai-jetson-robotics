@@ -14,6 +14,9 @@ extra episodes renumbered, and each final still is copied under its new episode 
 with the logs pointing at the copy. The exclusion logs beside the two datasets are joined
 the same way, so a take excluded in either source stays excluded. The two contracts must
 be identical and the output must not exist; nothing in either source is changed.
+The two datasets must also have been driven by the same input (leader arm or phone, as
+each take's metadata records; a take recorded before inputs were recorded counts as the
+leader arm), unless ``--allow-mixed-inputs`` says the mix is intended.
 Simulation lane only.
 """
 
@@ -76,6 +79,12 @@ def merge_rows(base: list[dict[str, Any]], extra: list[dict[str, Any]], offset: 
     return merged
 
 
+def input_sources(root: Path) -> set[str]:
+    """The inputs that drove a dataset's takes; unrecorded counts as the leader arm."""
+    return {str(row.get("input_source", "leader_arm"))
+            for row in read_jsonl(root / "physical_episode_metadata.jsonl")}
+
+
 def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
     """Write rows once; an existing file is never overwritten."""
     with path.open("x", encoding="utf-8") as stream:
@@ -90,6 +99,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--extra", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repo-id", required=True)
+    parser.add_argument("--allow-mixed-inputs", action="store_true",
+                        help="Merge datasets whose takes were driven by different inputs")
     args = parser.parse_args(argv)
     base, extra, output = args.base.resolve(), args.extra.resolve(), args.output.resolve()
     if output.exists() or exclusion_path(output).exists():
@@ -100,6 +111,10 @@ def main(argv: list[str] | None = None) -> int:
                  for root in (base, extra)]
     if contracts[0] != contracts[1]:
         raise SystemExit("the two datasets' contracts differ; refusing to merge")
+    inputs = [input_sources(root) for root in (base, extra)]
+    if inputs[0] != inputs[1] and not args.allow_mixed_inputs:
+        raise SystemExit(f"the datasets were driven by different inputs ({sorted(inputs[0])} "
+                         f"and {sorted(inputs[1])}); pass --allow-mixed-inputs to merge them")
     offset = len(read_episode_metadata(base))
     extra_count = len(read_episode_metadata(extra))
 

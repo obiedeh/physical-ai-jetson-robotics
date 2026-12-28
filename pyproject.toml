@@ -50,6 +50,13 @@ robot-learning = [
   # Upstream 0.6 requires Python 3.12; core and fake-source tests retain 3.10 support.
   "lerobot[training]>=0.6,<0.7; python_version >= '3.12'"
 ]
+# Phone AR teleoperation of the Isaac twin: HEBI Mobile I/O (iPhone) and the teleop WebXR
+# server (Android), as LeRobot's phone extra pins them.
+phone = [
+  "lerobot[phone]>=0.6,<0.7; python_version >= '3.12'",
+  # Per-launch certificate for the Android page's TLS server.
+  "cryptography>=41"
+]
 llm = [
   "anthropic>=0.34",
   "openai>=1.66"
