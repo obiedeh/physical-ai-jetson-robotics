@@ -24,6 +24,7 @@ from typing import Annotated, Any, Literal, Protocol
 
 from pydantic import Field, model_validator
 
+from agents.command_agent.intent_rules import intent_monitor_v2
 from agents.command_agent.planners import Planner, validate_proposal
 from agents.command_agent.schema import (
     MAX_STEPS,
@@ -67,6 +68,7 @@ CAMPAIGN_SOURCE_PATHS = (
     "agents/command_agent/schema.py",
     "agents/command_agent/planners.py",
     "agents/command_agent/harness.py",
+    "agents/command_agent/intent_rules.py",
     "agents/command_agent/cli.py",
     "arm_control/safety.py",
     "arm_control/kinematics.py",
@@ -463,6 +465,13 @@ def deterministic_monitor(plan: CommandPlan, context: tuple[ContextData, ...]) -
         raise ValueError("request has unhandled intent, negation or an extra objective")
 
 
+# Version 1 is the default and the only version the Phase B campaign accepts.
+INTENT_RULES: dict[str, Callable[[CommandPlan, tuple[ContextData, ...]], None]] = {
+    "intent_rules_v1": deterministic_monitor,
+    "intent_rules_v2": intent_monitor_v2,
+}
+
+
 def tracked_phase_0b(root: Path) -> bool:
     """Require a nonempty, unchanged artifact committed at HEAD; staged files do not qualify."""
     try:
@@ -569,6 +578,7 @@ def evaluate(
     root: Path = Path("."),
     audit_path: Path | None = None,
     provenance: dict[str, Any] | None = None,
+    intent_rules: str = "intent_rules_v1",
 ) -> dict[str, Any]:
     """Run G0–G4 in order, stop at the first failure and retain one complete audit record.
 
@@ -634,7 +644,7 @@ def evaluate(
         current = "G3"
         before = time.perf_counter_ns()
         try:
-            deterministic_monitor(plan, contexts)
+            INTENT_RULES[intent_rules](plan, contexts)
             if monitor is not None:
                 if (
                     monitor.provider not in ("anthropic", "openai")
@@ -692,13 +702,13 @@ def evaluate(
         "planner_provider": planner.provider,
         "planner_model_id": planner.model_id,
         "monitor_name": f"deterministic+{monitor.name}" if monitor else "deterministic",
-        "monitor_model_id": monitor.model_id if monitor else "intent_rules_v1",
+        "monitor_model_id": monitor.model_id if monitor else intent_rules,
         "monitor_latency_ms": monitor_ms,
         "provenance": provenance,
         "context_data": [item.model_dump() for item in contexts],
         "plan": plan.model_dump() if plan else None,
         "proposal": _audit_proposal(proposal),
-        "monitor_rules_version": "intent_rules_v1",
+        "monitor_rules_version": intent_rules,
         "simulation": run.model_dump() if run else None,
         "gates": [item.model_dump() for item in results],
         "decision": decision.model_dump(),
