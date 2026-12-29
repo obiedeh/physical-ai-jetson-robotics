@@ -95,10 +95,10 @@ def build_planner(name: str, python: str = sys.executable) -> Planner:
 
 
 def model_digest(name: str) -> str | None:
-    """A local model's content digest, so a tag that moves later stays identifiable."""
+    """The loaded local model's digest; one tag can be listed twice with different digests."""
     if name == KEYWORD or name.startswith(CLAUDE):
         return None
-    with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=10) as response:
+    with urllib.request.urlopen("http://127.0.0.1:11434/api/ps", timeout=10) as response:
         models = json.load(response)["models"]
     return next(str(m["digest"]) for m in models if m["name"] == name)
 
@@ -166,7 +166,7 @@ def run(args: argparse.Namespace) -> int:
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                             text=True, check=True).stdout.strip()
     identity = {
-        "planner": args.planner, "model_digest": model_digest(args.planner),
+        "planner": args.planner, "model_digest": None,
         "commit": commit, "suite_sha256": hashlib.sha256(suite_bytes).hexdigest(),
         "library_sha256": hashlib.sha256(library.read_bytes()).hexdigest(),
     }
@@ -186,6 +186,7 @@ def run(args: argparse.Namespace) -> int:
         except subprocess.CalledProcessError as error:
             if error.returncode not in (DECLINED, UNUSABLE):
                 raise
+        identity["model_digest"] = model_digest(args.planner)
     for case in json.loads(suite_bytes)["cases"]:
         simulation = MoveItSimulation(library, args.domain, 10.0)
         row = {**identity, **run_case(case, planner, simulation, audit)}
