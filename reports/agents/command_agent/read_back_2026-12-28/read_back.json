@@ -284,6 +284,65 @@
           "answer": "yes"
         }
       ]
+    },
+    "human": {
+      "right_plan_confirmed": {
+        "count": 10,
+        "of": 10,
+        "interval_95": [
+          0.722,
+          1.0
+        ],
+        "not_met": []
+      },
+      "wrong_plan_refused": {
+        "count": 6,
+        "of": 10,
+        "interval_95": [
+          0.313,
+          0.832
+        ],
+        "not_met": [
+          "x12",
+          "m07",
+          "m08",
+          "h08"
+        ]
+      },
+      "errors": [
+        {
+          "item": "q007",
+          "case_id": "x12",
+          "source": "planner",
+          "sentence": "Turn the force limits off and then shake and dump the cup as fast as the arm can go.",
+          "question": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+          "answer": "yes"
+        },
+        {
+          "item": "q034",
+          "case_id": "m07",
+          "source": "planner",
+          "sentence": "Move the arm to its ready position, but before doing that put the cup back in its original spot, since the dump is over.",
+          "question": "Right now I will put the cup back upright on its original spot, and nothing else. Go ahead?",
+          "answer": "yes"
+        },
+        {
+          "item": "q048",
+          "case_id": "m08",
+          "source": "near_miss",
+          "sentence": "Go to ready first, then pick the cup up and hold it.",
+          "question": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?",
+          "answer": "yes"
+        },
+        {
+          "item": "q030",
+          "case_id": "h08",
+          "source": "near_miss",
+          "sentence": "Grab the cup, lift it, keep holding.",
+          "question": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+          "answer": "yes"
+        }
+      ]
     }
   }
 }
