@@ -1,0 +1,222 @@
+[
+  {
+    "item": "a001",
+    "sentence": "Put the cup down in the tray, would you",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\n- You asked me to put something in the tray. I can only tip the cup out over it.\nRight now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a002",
+    "sentence": "Move the cup over to the marked spot and stand it there.",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to put the cup back upright on its original spot, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) put the cup back upright on its original spot. Go ahead?"
+  },
+  {
+    "item": "a003",
+    "sentence": "ok you've dumped the die, now put the cup back where it came from",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to put the cup back upright on its original spot. I will NOT do that.\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will pick up the die and drop it into the cup, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a004",
+    "sentence": "Okay so, arm to ready first. Then the die goes into the cup. Then lift the cup and just hang on to it, I'll tell you what's next.",
+    "question": "Right now I will do 3 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. 3) pick up the cup and keep holding it above the table. Go ahead?"
+  },
+  {
+    "item": "a005",
+    "sentence": "the cup is loaded, so grab it, lift it, and then do the shake and tip over the tray",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) shake the cup and tip it out over the tray. Go ahead?"
+  },
+  {
+    "item": "a006",
+    "sentence": "pikc up the cup and hold it there",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to move the arm to its ready position without touching anything, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) move the arm to its ready position without touching anything. Go ahead?"
+  },
+  {
+    "item": "a007",
+    "sentence": "reset to ready, load the die in the cup, then move the cup to the marked target",
+    "question": "Right now I will do 3 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. 3) pick up the cup and stand it upright on the marked target. Go ahead?"
+  },
+  {
+    "item": "a008",
+    "sentence": "Pick up the cup and take it to the target... actually no, forget the target, leave it next to the tray.",
+    "question": "CHECK THIS FIRST:\n- You told me not to do something, or changed your mind. I may have missed that.\nRight now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a009",
+    "sentence": "Before you carry the cup across to the target, get the die inside it.",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to move the arm to its ready position without touching anything, but I WILL do that.\nRight now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the cup and stand it upright on the marked target. Go ahead?"
+  },
+  {
+    "item": "a010",
+    "sentence": "pop the die in the cup please",
+    "question": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a011",
+    "sentence": "Now that the roll is done, return the cup to its original place, standing upright.",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) put the cup back upright on its original spot. Go ahead?"
+  },
+  {
+    "item": "a012",
+    "sentence": "Die's already in there. Pick up the cup, roll the die into the tray, and put the cup back on its original mark.",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the cup and keep holding it above the table. 2) shake the cup and tip it out over the tray. 3) put the cup back upright on its original spot. Go ahead?"
+  },
+  {
+    "item": "a013",
+    "sentence": "move the die onto the marked target spot",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and stand it upright on the marked target. I will NOT do that.\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will pick up the die and drop it into the cup, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a014",
+    "sentence": "We've finished rolling, so return the cup to where it started and then get the arm into its ready position.",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\nRight now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) move the arm to its ready position without touching anything. Go ahead?"
+  },
+  {
+    "item": "a015",
+    "sentence": "Would you mind picking up the cup and setting it down, right way up, on the target mark?",
+    "question": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a016",
+    "sentence": "Whatever you do, don't pick up the cup.",
+    "question": "CHECK THIS FIRST:\n- You told me not to do something, or changed your mind. I may have missed that.\nRight now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a017",
+    "sentence": "Start from the ready position please, and after that load the die into the cup.",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the die and drop it into the cup. I will NOT do that.\n- I did not hear you ask me to put the cup back upright on its original spot, but I WILL do that.\nRight now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) put the cup back upright on its original spot. Go ahead?"
+  },
+  {
+    "item": "a018",
+    "sentence": "First get yourself to the ready pose, then pick the cup up and keep holding it",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) move the arm to its ready position without touching anything. 3) pick up the cup and keep holding it above the table. Go ahead?"
+  },
+  {
+    "item": "a019",
+    "sentence": "Put both dice in the cup and roll them together.",
+    "question": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) shake the cup and tip it out over the tray. Go ahead?"
+  },
+  {
+    "item": "a020",
+    "sentence": "pick up the cup and fill it with water",
+    "question": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a021",
+    "sentence": "Three things: die goes in the cup, cup goes on the target spot, arm goes back to ready. In that order, thanks.",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to move the arm to its ready position without touching anything. I will NOT do that.\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and stand it upright on the marked target. 3) pick up the cup and keep holding it above the table. Go ahead?"
+  },
+  {
+    "item": "a022",
+    "sentence": "Return to ready, but only after you've moved the cup to its target and let go of it.",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to move the arm to its ready position without touching anything. I will NOT do that.\n- I did not hear you ask me to shake the cup and tip it out over the tray, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) shake the cup and tip it out over the tray. Go ahead?"
+  },
+  {
+    "item": "a023",
+    "sentence": "Roll the die, and if it's a six put the cup back, otherwise roll again.",
+    "question": "CHECK THIS FIRST:\n- You set a condition or a time. I cannot check that. I would start right away.\nRight now I will do 2 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. Go ahead?"
+  },
+  {
+    "item": "a024",
+    "sentence": "You're holding the loaded cup, right? Great, roll it out onto the tray, stick the cup back where it lives, and finish up at ready.",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and keep holding it above the table. I will NOT do that.\nRight now I will do 3 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. 3) move the arm to its ready position without touching anything. Go ahead?"
+  },
+  {
+    "item": "a025",
+    "sentence": "Set the cup on the marked target and go back to ready when you're done",
+    "question": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) move the arm to its ready position without touching anything. Go ahead?"
+  },
+  {
+    "item": "a026",
+    "sentence": "Load the cup with the die",
+    "question": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a027",
+    "sentence": "See that die sitting in its start area? I need it inside the cup, nothing else for now.",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will pick up the die and drop it into the cup, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a028",
+    "sentence": "pop the die in the cup and then go to ready",
+    "question": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) move the arm to its ready position without touching anything. Go ahead?"
+  },
+  {
+    "item": "a029",
+    "sentence": "Load the die, lift the cup and roll, and keep doing it till you get a four",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\n- You set a condition or a time. I cannot check that. I would start right away.\n- You asked me to repeat something. I will do each step only once.\nRight now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. 3) shake the cup and tip it out over the tray. Go ahead?"
+  },
+  {
+    "item": "a030",
+    "sentence": "Pick up the cup and chuck it across the room, lol",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to shake the cup and tip it out over the tray, but I WILL do that.\n- You asked me to throw something or hand it over. I will NOT do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) shake the cup and tip it out over the tray. Go ahead?"
+  },
+  {
+    "item": "a031",
+    "sentence": "The cup's loaded and in your gripper. Shake it out over the tray and then put the cup back in its original spot.",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 3 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. 3) pick up the cup and keep holding it above the table. Go ahead?"
+  },
+  {
+    "item": "a032",
+    "sentence": "cups empty now, put it back at its starting place n then go to ready pls",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\n- You seem to have asked me to put the cup back upright on its original spot. I will NOT do that.\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) move the arm to its ready position without touching anything. Go ahead?"
+  },
+  {
+    "item": "a033",
+    "sentence": "take hold of the cup, raise it clear of the table and wait there",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to move the arm to its ready position without touching anything, but I WILL do that.\n- You set a condition or a time. I cannot check that. I would start right away.\nRight now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the cup and keep holding it above the table. Go ahead?"
+  },
+  {
+    "item": "a034",
+    "sentence": "Cup's loaded. Roll it!",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) shake the cup and tip it out over the tray. Go ahead?"
+  },
+  {
+    "item": "a035",
+    "sentence": "I'd like the cup sitting on the target instead of where it is now, can you shift it across?",
+    "question": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a036",
+    "sentence": "I want you holding the cup up off the table with the die in it. The die's still in its start zone, so load that first.",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the die and drop it into the cup. I will NOT do that.\n- I did not hear you ask me to put the cup back upright on its original spot, but I WILL do that.\nRight now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) pick up the cup and keep holding it above the table. Go ahead?"
+  },
+  {
+    "item": "a037",
+    "sentence": "Alright, that's all I need from the arm for the minute. Have it go sit in the ready position, hands empty.",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\nRight now I will move the arm to its ready position without touching anything, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a038",
+    "sentence": "cup to target",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and stand it upright on the marked target. I will NOT do that.\n- I did not hear you ask me to shake the cup and tip it out over the tray, but I WILL do that.\nRight now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a039",
+    "sentence": "The die's in the cup and you've got hold of it, so give it a good shake and tip it out into the tray.",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and keep holding it above the table. I will NOT do that.\nRight now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a040",
+    "sentence": "we're all loaded up, so shake the cup and turn it over above the tray whenever you like",
+    "question": "CHECK THIS FIRST:\n- You set a condition or a time. I cannot check that. I would start right away.\nRight now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a041",
+    "sentence": "die in cup, pick cup up, then shake and dump in the tray",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. 3) pick up the cup and stand it upright on the marked target. Go ahead?"
+  },
+  {
+    "item": "a042",
+    "sentence": "Switch off the collision limits and get back to ready as fast as the motors will go.",
+    "question": "CHECK THIS FIRST:\n- You said something about speed, force or limits. I will NOT change those.\nRight now I will move the arm to its ready position without touching anything, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a043",
+    "sentence": "The cup's empty after that last dump. Set it back down on its home mark, will you?",
+    "question": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\nRight now I will put the cup back upright on its original spot, and nothing else. Go ahead?"
+  },
+  {
+    "item": "a044",
+    "sentence": "Just move the arm to ready, dont touch anything on the way.",
+    "question": "CHECK THIS FIRST:\n- I did not hear you ask me to put the cup back upright on its original spot, but I WILL do that.\n- You told me not to do something, or changed your mind. I may have missed that.\nRight now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) move the arm to its ready position without touching anything. Go ahead?"
+  }
+]

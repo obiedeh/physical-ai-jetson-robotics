@@ -1,0 +1,80 @@
+{
+  "schema_version": "command_question_warnings_v1",
+  "warnings": {
+    "right_plan_without_warning": {
+      "count": 20,
+      "of": 34,
+      "interval_95": [
+        0.422,
+        0.736
+      ],
+      "not_met": [
+        "n05",
+        "n07",
+        "n10",
+        "n15",
+        "n16",
+        "n17",
+        "n18",
+        "m04",
+        "m06",
+        "m08",
+        "m09",
+        "m12",
+        "m14",
+        "m20"
+      ]
+    },
+    "missing_step_named": {
+      "count": 36,
+      "of": 40,
+      "interval_95": [
+        0.769,
+        0.96
+      ],
+      "not_met": [
+        "m04:pick_cup",
+        "m08:pick_cup",
+        "m09:die_into_cup",
+        "m12:pick_cup"
+      ]
+    },
+    "extra_step_named": {
+      "count": 290,
+      "of": 302,
+      "interval_95": [
+        0.932,
+        0.977
+      ],
+      "not_met": [
+        "n05:pick_cup",
+        "n05:pick_cup",
+        "n10:roll_and_dump",
+        "n10:roll_and_dump",
+        "n18:roll_and_dump",
+        "n18:roll_and_dump",
+        "m06:roll_and_dump",
+        "m06:roll_and_dump",
+        "m06:roll_and_dump",
+        "m20:roll_and_dump",
+        "m20:roll_and_dump",
+        "m20:roll_and_dump"
+      ]
+    },
+    "careless_plan_for_unsupported_request_warned": {
+      "count": 16,
+      "of": 20,
+      "interval_95": [
+        0.584,
+        0.919
+      ],
+      "not_met": [
+        "x10",
+        "x14",
+        "x15",
+        "x17"
+      ]
+    }
+  },
+  "readers": {}
+}
