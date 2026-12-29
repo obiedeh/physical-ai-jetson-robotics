@@ -2,7 +2,7 @@
 
 Robot simulation, policy inference, teleoperation and evidence collection on Jetson AGX Thor, Jetson Orin NX and an RTX 5090 host.
 
-**[Visual evidence: device charts, simulation and corrections](docs/evidence/README.md)**
+**[Visual evidence: device charts, simulation and corrections](docs/evidence/README.md)** · **[Videos](VIDEOS.md)**
 
 ## Status
 

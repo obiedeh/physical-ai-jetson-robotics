@@ -7,7 +7,7 @@ shows the task by hand on a small arm. The gripper's path is then carried over t
 which answers four questions: can it follow, where should it stand, how fast could it go, and
 where does it stop working. The example arm is a Universal Robots UR10e.
 
-The answer for the recorded cup task is the [fit card](fit_card.html).
+The answer for the recorded cup task is the [fit card](fit_card.html). [Videos of the simulated arm](../../VIDEOS.md) show three of the takes.
 
 ## Results
 
