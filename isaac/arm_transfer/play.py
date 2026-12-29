@@ -5,9 +5,10 @@
 
 The arm is an articulation driven to joint targets by the drives in its own model, with that
 model's torque and speed limits, gravity on, its own links checked against each other and against
-the work surface. ``--pace 2`` plays the same motion in half the time. The part is not
-simulated: its recorded position from the Synria take is carried along for drawing. The robot
-model is not in this repository; pass a copy from the maker or from the Isaac Sim asset pack.
+the work surface. ``--pace 2`` plays the same motion in half the time. With ``--grip`` a plain
+two-finger gripper, built here from boxes, closes when the operator closed, and the part is a
+solid body held by friction alone; without it the part's recorded position is only carried along
+for drawing. The robot model is not in this repository; pass a copy from the maker or from the Isaac Sim asset pack.
 The output follows the owner's simulation replay format, one row per control step.
 """
 
@@ -28,6 +29,11 @@ parser.add_argument("--robot-usd", type=Path, required=True)
 parser.add_argument("--pace", type=float, default=1.0)
 parser.add_argument("--raise-surface", type=float, default=0.0,
                     help="lift the work surface (m) to prove that a contact would be recorded")
+parser.add_argument("--grip", action="store_true", help="simulate the gripper and the part")
+parser.add_argument("--grip-force", type=float, default=125.0, help="most force per finger (N)")
+parser.add_argument("--opening", type=float, default=0.14, help="jaw opening (m)")
+parser.add_argument("--part-mass", type=float, default=0.5, help="kg")
+parser.add_argument("--friction", type=float, default=0.6)
 parser.add_argument("--out", type=Path, required=True)
 args = parser.parse_args()
 
@@ -38,9 +44,10 @@ import numpy as np
 import omni.timeline
 import omni.usd
 from isaacsim.core.api import World
-from isaacsim.core.prims import Articulation, RigidPrim
+from isaacsim.core.prims import Articulation
+from isaacsim.core.simulation_manager import SimulationManager
 from omni.physx import get_physx_simulation_interface
-from pxr import Gf, PhysicsSchemaTools, PhysxSchema, Usd, UsdGeom, UsdPhysics
+from pxr import Gf, PhysicsSchemaTools, PhysxSchema, Usd, UsdGeom, UsdPhysics, UsdShade
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -48,6 +55,15 @@ from physical_ai_lab.portable import board_label
 from synria_lerobot.arm_transfer import TargetArm
 
 PHYSICS_HZ, CONTROL_HZ = 240, 60
+# The cup in the scene the takes were recorded in, before scaling (m).
+PART_DIAMETER_M, PART_HEIGHT_M = 0.0413, 0.0699
+FINGER_STIFFNESS = 20000.0  # N/m
+COMMAND_STROKE_M = 0.025  # the operator's full finger command, per finger
+CLOSED_COMMAND_M = 0.005  # a command past this is a grip
+LIFTED_M = 0.02  # a part carried less than this was pushed, not picked
+SETTLE_S = 1.0  # when a set-down is measured, after the fingers open
+MARK_RADIUS_M = 0.03  # config/synria_placement_tolerances.json, the cup mark
+UPRIGHT_DEG = 10.0
 
 
 def sha256(path: Path) -> str:
@@ -93,7 +109,99 @@ box = UsdGeom.XformCommonAPI(surface)
 box.SetTranslate(Gf.Vec3d(plan["distance_m"] + 0.05, 0, args.raise_surface - 0.025))
 box.SetScale(Gf.Vec3f(1.1, 1.4, 0.05))
 UsdPhysics.CollisionAPI.Apply(surface.GetPrim())
+scale = plan["scale"]
+half_open = args.opening / 2
+fingers = ("finger_left", "finger_right")
+
+
+def solid(prim: Usd.Prim, mass: float) -> None:
+    UsdPhysics.RigidBodyAPI.Apply(prim)
+    UsdPhysics.MassAPI.Apply(prim).CreateMassAttr(mass)
+
+
+def block(path: str, centre: tuple, size: tuple) -> None:
+    cube = UsdGeom.Cube.Define(stage, path)
+    cube.CreateSizeAttr(1.0)
+    form = UsdGeom.XformCommonAPI(cube)
+    form.SetTranslate(Gf.Vec3d(*centre))
+    form.SetScale(Gf.Vec3f(*size))
+    UsdPhysics.CollisionAPI.Apply(cube.GetPrim())
+
+
+def add_gripper_and_part() -> None:
+    """A palm on the flange, two sliding fingers along the tool's Y axis, and the part.
+
+    The gripper is a mechanism of its own, bolted to the arm. Solved as extra joints of the arm,
+    the light fingers settled up to 17 mm from their target beside the arm's stiff drives.
+    """
+    rubber = UsdShade.Material.Define(stage, "/World/Grip")
+    contact = UsdPhysics.MaterialAPI.Apply(rubber.GetPrim())
+    contact.CreateStaticFrictionAttr(args.friction)
+    contact.CreateDynamicFrictionAttr(args.friction)
+    contact.CreateRestitutionAttr(0.0)
+    flange = next(p for p in Usd.PrimRange(robot) if p.GetName() == "wrist_3_link")
+    pose = UsdGeom.XformCache().GetLocalToWorldTransform(flange)
+    for name, mass in (("palm", 0.8), (fingers[0], 0.15), (fingers[1], 0.15)):
+        body = UsdGeom.Xform.Define(stage, f"/World/Gripper/{name}")
+        body.AddTransformOp().Set(pose)
+        solid(body.GetPrim(), mass)
+    # Shallow and no wider than the fingers, so a tall part tilted into the jaws clears it.
+    block("/World/Gripper/palm/shape", (0, 0, 0.01), (0.03, 2 * half_open + 0.028, 0.02))
+    UsdPhysics.ArticulationRootAPI.Apply(stage.GetPrimAtPath("/World/Gripper/palm"))
+    PhysxSchema.PhysxArticulationAPI.Apply(stage.GetPrimAtPath("/World/Gripper/palm"))
+    fixed = UsdPhysics.FixedJoint.Define(stage, "/World/Gripper/palm/mount")
+    fixed.CreateExcludeFromArticulationAttr(True)
+    fixed.CreateBody0Rel().SetTargets([flange.GetPath()])
+    fixed.CreateBody1Rel().SetTargets(["/World/Gripper/palm"])
+    for name, side in zip(fingers, (1, -1), strict=True):
+        block(f"/World/Gripper/{name}/shape", (0, side * (half_open + 0.007), 0.095),
+              (0.03, 0.014, 0.15))
+        slide = UsdPhysics.PrismaticJoint.Define(stage, f"/World/Gripper/{name}/{name}_joint")
+        slide.CreateAxisAttr("Y")
+        slide.CreateBody0Rel().SetTargets(["/World/Gripper/palm"])
+        slide.CreateBody1Rel().SetTargets([f"/World/Gripper/{name}"])
+        slide.CreateLowerLimitAttr(-half_open if side > 0 else 0.0)
+        slide.CreateUpperLimitAttr(0.0 if side > 0 else half_open)
+        drive = UsdPhysics.DriveAPI.Apply(slide.GetPrim(), "linear")
+        drive.CreateStiffnessAttr(FINGER_STIFFNESS)
+        drive.CreateDampingAttr(400.0)
+        drive.CreateMaxForceAttr(4 * args.grip_force)
+    x, y, z = part[0]
+    body = UsdGeom.Xform.Define(stage, "/World/Part")
+    body.AddTranslateOp().Set(Gf.Vec3d(float(x), float(y), max(float(z), 0.0) + 0.001))
+    solid(body.GetPrim(), args.part_mass)
+    can = UsdGeom.Cylinder.Define(stage, "/World/Part/shape")
+    can.CreateRadiusAttr(PART_DIAMETER_M * scale / 2)
+    can.CreateHeightAttr(PART_HEIGHT_M * scale)
+    UsdGeom.XformCommonAPI(can).SetTranslate(Gf.Vec3d(0, 0, PART_HEIGHT_M * scale / 2))
+    UsdPhysics.CollisionAPI.Apply(can.GetPrim())
+    for prim in (can.GetPrim(), surface.GetPrim(),
+                 *(stage.GetPrimAtPath(f"/World/Gripper/{n}/shape") for n in fingers)):
+        UsdShade.MaterialBindingAPI.Apply(prim).Bind(
+            rubber, UsdShade.Tokens.weakerThanDescendants, "physics")
+
+
+part = np.asarray(take["object_xyz_m"])
+angle = math.radians(plan["yaw_deg"])
+turn = np.array([[math.cos(angle), -math.sin(angle), 0], [math.sin(angle), math.cos(angle), 0],
+                 [0, 0, 1]])
+
+
+def place(points: np.ndarray) -> np.ndarray:
+    """Points from the Synria's table to this station, scaled the way the plan was."""
+    return scale * (points - [*plan["task_centre_xy_m"], 0.0]) @ turn.T + [plan["distance_m"], 0, 0]
+
+
+part = place(part)
+mark = place(np.array([*take["target_xy_m"], 0.0]))
+if args.grip:
+    add_gripper_and_part()
 links = []
+if args.grip:
+    for name in ("palm", *fingers):
+        links.append(f"/World/Gripper/{name}")
+        PhysxSchema.PhysxContactReportAPI.Apply(
+            stage.GetPrimAtPath(links[-1])).CreateThresholdAttr().Set(0.0)
 for prim in Usd.PrimRange(robot):
     if prim.HasAPI(UsdPhysics.ArticulationRootAPI):
         root = str(prim.GetPath())
@@ -116,31 +224,87 @@ subscription = get_physx_simulation_interface().subscribe_contact_report_events(
 world.reset()
 arm = Articulation(root)
 arm.initialize()
-bodies = RigidPrim(links)
-bodies.initialize()
+if args.grip:
+    links.append("/World/Part")
+engine = SimulationManager.get_physics_sim_view()
+views = [engine.create_rigid_body_view(link) for link in links]
+
+
+def link_poses() -> tuple[np.ndarray, np.ndarray]:
+    """Every link's position and wxyz orientation, in the order of ``links``."""
+    rows = np.concatenate([np.asarray(view.get_transforms()) for view in views])
+    return rows[:, :3], rows[:, [6, 3, 4, 5]]
+
+
 target_arm = TargetArm.load(ROOT / "config" / "ur10e_arm.json")
-if tuple(arm.dof_names) != target_arm.chain.joint_names:
+names = list(target_arm.chain.joint_names)
+if list(arm.dof_names) != names:
     raise SystemExit(f"joint order differs: {arm.dof_names}")
+gripper = None
+if args.grip:
+    gripper = Articulation("/World/Gripper/palm")
+    gripper.initialize()
+    if list(gripper.dof_names) != [f"{name}_joint" for name in fingers]:
+        raise SystemExit(f"finger order differs: {gripper.dof_names}")
+command = np.asarray(take["gripper_command_m"]) if args.grip else np.zeros(1)
+
+
+def drive_fingers(t: float) -> None:
+    """Close as the operator commanded, never pushing harder than the set force.
+
+    The command is used, not the recorded finger position: that one dips when the part shifts
+    in the fingers and would let go. Both fingers aim for the same travel, as the linkage in a
+    parallel gripper makes them, so a part that sits off centre is pulled to the middle.
+    """
+    if gripper is None:
+        return
+    asked = command[min(int(round(t * plan["rate_hz"] * args.pace)), len(command) - 1)]
+    together = float(np.abs(np.asarray(gripper.get_joint_positions())[0]).mean())
+    goal = min(asked / COMMAND_STROKE_M * half_open, together + args.grip_force / FINGER_STIFFNESS)
+    gripper.set_joint_position_targets(np.array([[-goal, goal]]))
+
+
 start = target(0.0)
 arm.set_joint_positions(start[None])
 arm.set_joint_velocities(np.zeros((1, 6)))
 arm.set_joint_position_targets(start[None])
+if gripper is not None:  # the arm was just moved to its first pose; bring the gripper along
+    hand = target_arm.chain.forward(start, "simulation")
+    length = json.loads((ROOT / "config" / "ur10e_arm.json").read_text())["tool"]["xyz"][2]
+    facing = Gf.Matrix3d(*hand[:3, :3].T.flatten().tolist()).ExtractRotation().GetQuat()
+    gripper.set_world_poses((hand[:3, 3] - length * hand[:3, 2])[None],
+                            np.array([[facing.GetReal(), *facing.GetImaginary()]]))
+    gripper.set_joint_positions(np.zeros((1, 2)))
+    gripper.set_velocities(np.zeros((1, 6)))
+drive_fingers(0.0)
 for _ in range(PHYSICS_HZ):  # let the arm settle under gravity before the clock starts
     world.step(render=False)
+if args.grip:
+    # The model loads with the arm stretched over the table and knocks the part, so the part is
+    # stood in its recorded place only now, and the run stops if it does not stay there.
+    stand = views[-1]
+    spot = np.array([*part[0][:2], max(part[0][2], 0.0) + 0.0005])
+    one = np.arange(1, dtype=np.int32)
+    stand.set_transforms(np.array([[*spot, 0, 0, 0, 1]], dtype=np.float32), one)
+    stand.set_velocities(np.zeros((1, 6), dtype=np.float32), one)
+    for _ in range(PHYSICS_HZ // 2):
+        world.step(render=False)
+    row = np.asarray(stand.get_transforms())[0]
+    if np.linalg.norm(row[:2] - spot[:2]) > 0.002 or math.hypot(row[3], row[4]) > 0.01:
+        raise SystemExit(f"the part is not standing at its recorded place: {row.tolist()}")
 touches.clear()
 
-measured, wanted, velocity, effort = [], [], [], []
+measured, wanted, velocity, effort, finger = [], [], [], [], []
 tracks = {link.rsplit("/", 1)[-1]: {"position": [], "orientation": []} for link in links}
-part = np.asarray(take["object_xyz_m"])
-angle = math.radians(plan["yaw_deg"])
-turn = np.array([[math.cos(angle), -math.sin(angle), 0], [math.sin(angle), math.cos(angle), 0], [0, 0, 1]])
-part = plan["scale"] * (part - [*plan["task_centre_xy_m"], 0.0]) @ turn.T + [plan["distance_m"], 0, 0]
 part_row = []
 sub = PHYSICS_HZ // CONTROL_HZ
 for step in range(steps):
     now = step / CONTROL_HZ
     q = np.asarray(arm.get_joint_positions())[0]
-    where, facing = bodies.get_world_poses()
+    if gripper is not None:
+        finger.append([round(float(abs(v)), 5)
+                       for v in np.asarray(gripper.get_joint_positions())[0]])
+    where, facing = link_poses()
     for index, link in enumerate(tracks.values()):
         link["position"].append([round(float(v), 5) for v in where[index]])
         link["orientation"].append([round(float(v), 5) for v in facing[index]])
@@ -153,6 +317,7 @@ for step in range(steps):
     for k in range(sub):
         t = now + (k + 1) / PHYSICS_HZ
         arm.set_joint_position_targets(target(t)[None])
+        drive_fingers(t)
         arm.set_joint_velocity_targets(((target(t + 1e-3) - target(t - 1e-3)) / 2e-3)[None])
         world.step(render=False)
 
@@ -167,11 +332,49 @@ report = {
     "tool_error_mm_max": round(float(miss.max()), 3),
     "joint_speed_share_max": round(float((np.abs(velocity) / target_arm.speed_rad_s).max()), 4),
     "joint_torque_share_max": round(float((np.abs(effort) / limits).max()), 4),
-    "contact_pairs": len(touches),
+    # The arm or gripper against the surface or each other; gripping the part is not counted.
+    "contact_pairs": len([pair for pair in touches if "Part" not in pair
+                          and not all(name.startswith("Gripper") for name in pair)]),
 }
+grips: list[dict] = []
+if args.grip:
+    where, facing = (np.asarray(tracks["Part"][key]) for key in ("position", "orientation"))
+    lean = np.degrees(np.arccos(np.clip(1 - 2 * (facing[:, 1] ** 2 + facing[:, 2] ** 2), -1, 1)))
+    shown = np.asarray(part_row)
+    closed = np.concatenate([[0], (command > CLOSED_COMMAND_M).astype(int), [0]])
+    per_sample = CONTROL_HZ / plan["rate_hz"] / args.pace
+    for first, last in zip(np.flatnonzero(np.diff(closed) == 1),
+                           np.flatnonzero(np.diff(closed) == -1), strict=True):
+        a = min(int(first * per_sample), steps - 1)
+        b = min(int(last * per_sample), steps - 1)
+        after = min(b + int(SETTLE_S * CONTROL_HZ), steps - 1)
+        off = where[after, :2] - shown[after, :2]
+        grips.append({
+            "close_s": round(a / CONTROL_HZ, 2), "open_s": round(b / CONTROL_HZ, 2),
+            "released": bool(last < len(command)),
+            "shown_lifted": bool(shown[a:b + 1, 2].max() >= LIFTED_M),
+            "lifted": bool(where[a:b + 1, 2].max() >= LIFTED_M),
+            "off_shown_mm": round(float(np.linalg.norm(off)) * 1000, 1),
+            "lean_deg": round(float(lean[after]), 1)})
+
+    def placed(spot: np.ndarray, lifted: str, tilt: float) -> bool:
+        return bool(np.linalg.norm(spot[:2] - mark[:2]) <= MARK_RADIUS_M * scale
+                    and tilt <= UPRIGHT_DEG and grips and grips[-1]["released"]
+                    and any(grip[lifted] for grip in grips))
+
+    report |= {
+        "grips": len(grips),
+        "first_grip_lifted": bool(grips and grips[0]["lifted"]),
+        "first_set_down_off_shown_mm": grips[0]["off_shown_mm"] if grips else None,
+        "first_set_down_lean_deg": grips[0]["lean_deg"] if grips else None,
+        "part_off_mark_mm": round(float(np.linalg.norm(where[-1, :2] - mark[:2])) * 1000, 1),
+        "part_lean_deg": round(float(lean[-1]), 1),
+        "placed": placed(where[-1], "lifted", float(lean[-1])),
+        "shown_placed": placed(shown[-1], "shown_lifted", 0.0),
+    }
 replay = {
     "schema": "simulation_replay_v1",
-    "run_id": f"arm_transfer_ep{plan['episode']:03d}_x{plan['scale']:g}_pace{args.pace:g}",
+    "run_id": f"arm_transfer_ep{plan['episode']:03d}_x{plan['scale']:g}_pace{args.pace:g}{'_grip' if args.grip else ''}",
     "lane": "simulation", "task": "cup pick and place, scaled",
     "policy": "human demonstration on the Synria leader arm, joint path solved by inverse kinematics",
     "seed": 0, "episode": plan["episode"],
@@ -185,11 +388,12 @@ replay = {
                     "origin": "robot base, level with the work surface", "quaternion_order": "wxyz",
                     "dt": 1 / CONTROL_HZ},
     "steps": steps, "bodies": tracks,
-    "joints": {"names": list(arm.dof_names), "positions": measured.round(6).tolist(),
+    "joints": {"names": names, "positions": measured.round(6).tolist(),
                "targets": wanted.round(6).tolist(),
                "description": {"path": "config/ur10e_arm.json", "sha256": plan["arm_config_sha256"]},
                "limits": np.column_stack([target_arm.lower_rad, target_arm.upper_rad]).tolist()},
-    "state": {"part_position": part_row},
+    "grips": grips,
+    "state": {"part_position": part_row, **({"finger_travel": finger} if args.grip else {})},
     "events": [{"type": "contact", "start": min(v), "end": max(v), "body": " and ".join(k),
                 "outcome": "touched"} for k, v in touches.items()],
     "scene": {"objects": ["work surface, 1.1 x 1.4 m, level with the robot base"],
@@ -198,10 +402,17 @@ replay = {
               "assets": [{"path": "UniversalRobots/ur10e/ur10e.usd (Isaac Sim 6.2 asset pack)",
                           "sha256": sha256(args.robot_usd), "licence": "BSD-3-Clause"}]},
     "outcome": report,
-    "recorded": ["joint angles and link poses of the simulated arm at every control step",
+    **({"grip": {"force_n": args.grip_force, "part_mass_kg": args.part_mass,
+                 "friction": args.friction, "opening_m": 2 * half_open}} if args.grip else {}),
+    "recorded": [*(["fingers and part, held by friction"] if args.grip else []),
+                 "joint angles and link poses of the simulated arm at every control step",
                  "contacts between the arm's links and with the work surface"],
-    "not_simulated": ["the part: its position is the one recorded with the Synria arm, scaled",
-                      "the gripper: 17 cm of tool length with no weight or shape",
+    "not_simulated": [*(["any maker's gripper: this one is plain boxes with a set force",
+                         "the hollow of the cup: the part is a solid cylinder of the cup's size",
+                         "state.part_position is where the part was in the Synria take, scaled"]
+                        if args.grip else
+                        ["the part: its position is the one recorded with the Synria arm, scaled",
+                         "the gripper: 17 cm of tool length with no weight or shape"]),
                       "the seed is unused: nothing in the run is random"],
 }
 args.out.parent.mkdir(parents=True, exist_ok=True)

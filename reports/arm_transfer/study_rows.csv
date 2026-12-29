@@ -113,116 +113,116 @@ episode,scale,distance_m,yaw_deg,fits,peak_speed_share,recorded_s,fastest_s,busi
 0,4.0,1.1,270.0,False,,,,,,cannot reach the start of the task
 1,1.0,0.5,0.0,True,0.2201,52.53,14.46,tool,0.104,
 1,1.0,0.5,90.0,True,0.2201,52.53,14.46,tool,0.104,
-1,1.0,0.5,180.0,True,0.281,52.53,18.45,joint 2,0.104,
-1,1.0,0.5,270.0,True,0.2534,52.53,16.64,joint 4,0.104,
+1,1.0,0.5,180.0,True,0.4187,52.53,27.49,joint 1,0.104,
+1,1.0,0.5,270.0,True,0.2492,52.53,16.37,joint 4,0.104,
 1,1.0,0.6,0.0,True,0.2201,52.53,14.46,tool,0.104,
 1,1.0,0.6,90.0,True,0.2201,52.53,14.46,tool,0.104,
-1,1.0,0.6,180.0,True,0.2292,52.53,15.05,joint 4,0.104,
-1,1.0,0.6,270.0,True,0.2626,52.53,17.24,joint 4,0.0989,
+1,1.0,0.6,180.0,True,0.241,52.53,15.83,joint 2,0.104,
+1,1.0,0.6,270.0,True,0.2637,52.53,17.31,joint 6,0.0909,
 1,1.0,0.7,0.0,True,0.2201,52.53,14.46,tool,0.104,
-1,1.0,0.7,90.0,True,0.2201,52.53,14.46,tool,0.0411,
+1,1.0,0.7,90.0,True,0.2201,52.53,14.46,tool,0.104,
 1,1.0,0.7,180.0,True,0.2201,52.53,14.46,tool,0.104,
-1,1.0,0.7,270.0,True,0.2528,52.53,16.6,joint 4,0.0984,
+1,1.0,0.7,270.0,True,0.2508,52.53,16.47,joint 6,0.0916,
 1,1.0,0.8,0.0,True,0.2201,52.53,14.46,tool,0.104,
-1,1.0,0.8,90.0,True,0.2201,52.53,14.46,tool,0.0469,
+1,1.0,0.8,90.0,True,0.2201,52.53,14.46,tool,0.0421,
 1,1.0,0.8,180.0,True,0.2201,52.53,14.46,tool,0.104,
-1,1.0,0.8,270.0,True,0.2492,52.53,16.37,joint 6,0.0318,
-1,1.0,0.9,0.0,True,0.2205,52.53,14.48,joint 3,0.104,
-1,1.0,0.9,90.0,True,0.2201,52.53,14.46,tool,0.0519,
+1,1.0,0.8,270.0,True,0.2453,52.53,16.11,joint 6,0.031,
+1,1.0,0.9,0.0,True,0.2777,52.53,18.24,joint 3,0.104,
+1,1.0,0.9,90.0,True,0.2201,52.53,14.46,tool,0.0473,
 1,1.0,0.9,180.0,True,0.2201,52.53,14.46,tool,0.104,
-1,1.0,0.9,270.0,True,0.2515,52.53,16.52,joint 6,0.0366,
-1,1.0,1.0,0.0,False,0.2794,52.53,,joint 3,0.231,misses the path by up to 2 mm
-1,1.0,1.0,90.0,True,0.2648,52.53,17.39,joint 4,0.104,
+1,1.0,0.9,270.0,True,0.2482,52.53,16.3,joint 6,0.0356,
+1,1.0,1.0,0.0,False,,,,,,cannot reach the start of the task
+1,1.0,1.0,90.0,True,0.2201,52.53,14.46,tool,0.052,
 1,1.0,1.0,180.0,True,0.2201,52.53,14.46,tool,0.104,
-1,1.0,1.0,270.0,True,0.2514,52.53,16.51,joint 6,0.0409,
+1,1.0,1.0,270.0,True,0.2487,52.53,16.33,joint 6,0.0397,
 1,1.0,1.1,0.0,False,,,,,,cannot reach the start of the task
-1,1.0,1.1,90.0,True,0.2787,52.53,18.3,joint 4,0.104,
+1,1.0,1.1,90.0,True,0.2722,52.53,17.87,joint 4,0.104,
 1,1.0,1.1,180.0,True,0.2201,52.53,14.46,tool,0.104,
-1,1.0,1.1,270.0,True,0.2611,52.53,17.14,joint 4,0.104,
+1,1.0,1.1,270.0,True,0.2605,52.53,17.11,joint 4,0.104,
 1,2.0,0.5,0.0,True,0.4403,52.53,28.91,tool,0.117,
-1,2.0,0.5,90.0,True,0.4403,52.53,28.91,tool,0.117,
-1,2.0,0.5,180.0,False,0.5073,52.53,,joint 4,0.2645,misses the path by up to 2 mm
-1,2.0,0.5,270.0,True,0.4403,52.53,28.91,tool,0.0339,
+1,2.0,0.5,90.0,True,0.4403,52.53,28.91,tool,0.1154,
+1,2.0,0.5,180.0,False,,,,,,cannot reach the start of the task
+1,2.0,0.5,270.0,True,0.4403,52.53,28.91,tool,0.035,
 1,2.0,0.6,0.0,True,0.4403,52.53,28.91,tool,0.117,
-1,2.0,0.6,90.0,True,0.4403,52.53,28.91,tool,0.117,
-1,2.0,0.6,180.0,True,0.4403,52.53,28.91,tool,0.117,
+1,2.0,0.6,90.0,True,0.4403,52.53,28.91,tool,0.1154,
+1,2.0,0.6,180.0,False,0.2877,52.53,,joint 4,0.2723,misses the path by up to 3 mm
 1,2.0,0.6,270.0,True,0.4403,52.53,28.91,tool,0.0417,
-1,2.0,0.7,0.0,True,0.4403,52.53,28.91,tool,0.117,
-1,2.0,0.7,90.0,True,0.4403,52.53,28.91,tool,0.117,
+1,2.0,0.7,0.0,True,0.4534,52.53,29.77,joint 3,0.117,
+1,2.0,0.7,90.0,True,0.4403,52.53,28.91,tool,0.1154,
 1,2.0,0.7,180.0,True,0.4403,52.53,28.91,tool,0.117,
-1,2.0,0.7,270.0,True,0.4403,52.53,28.91,tool,0.0488,
-1,2.0,0.8,0.0,False,1.0988,52.53,,joint 3,0.117,misses the path by up to 3 mm; needs 110% of a speed limit at the recorded pace
-1,2.0,0.8,90.0,True,0.4403,52.53,28.91,tool,0.117,
+1,2.0,0.7,270.0,True,0.4403,52.53,28.91,tool,0.0478,
+1,2.0,0.8,0.0,False,1.6024,52.53,,joint 3,0.117,misses the path by up to 5 mm; needs 160% of a speed limit at the recorded pace
+1,2.0,0.8,90.0,True,0.4403,52.53,28.91,tool,0.1153,
 1,2.0,0.8,180.0,True,0.4403,52.53,28.91,tool,0.117,
-1,2.0,0.8,270.0,True,0.4403,52.53,28.91,tool,0.055,
+1,2.0,0.8,270.0,True,0.4403,52.53,28.91,tool,0.0532,
 1,2.0,0.9,0.0,False,,,,,,cannot reach the start of the task
 1,2.0,0.9,90.0,True,0.4403,52.53,28.91,tool,0.117,
 1,2.0,0.9,180.0,True,0.4403,52.53,28.91,tool,0.117,
-1,2.0,0.9,270.0,True,0.4403,52.53,28.91,tool,0.0602,
+1,2.0,0.9,270.0,True,0.4403,52.53,28.91,tool,0.0579,
 1,2.0,1.0,0.0,False,,,,,,cannot reach the start of the task
 1,2.0,1.0,90.0,True,0.4403,52.53,28.91,tool,0.117,
 1,2.0,1.0,180.0,True,0.4403,52.53,28.91,tool,0.117,
-1,2.0,1.0,270.0,True,0.4403,52.53,28.91,tool,0.0647,
+1,2.0,1.0,270.0,True,0.4403,52.53,28.91,tool,0.1112,
 1,2.0,1.1,0.0,False,,,,,,cannot reach the start of the task
-1,2.0,1.1,90.0,False,1.1264,52.53,,joint 3,0.1037,misses the path by up to 8 mm; needs 113% of a speed limit at the recorded pace
-1,2.0,1.1,180.0,False,0.4403,52.53,28.91,tool,-0.334,brings the arm too close to the work surface
-1,2.0,1.1,270.0,True,0.4403,52.53,28.91,tool,0.0643,
-1,3.0,0.5,0.0,False,0.2633,52.53,,tool,0.1233,misses the path by up to 7 mm
+1,2.0,1.1,90.0,True,0.6603,52.53,43.36,joint 3,0.0431,
+1,2.0,1.1,180.0,False,0.4403,52.53,28.91,tool,-0.36,brings the arm too close to the work surface
+1,2.0,1.1,270.0,True,0.4403,52.53,28.91,tool,0.0689,
+1,3.0,0.5,0.0,False,0.8815,52.53,57.88,joint 3,0.0064,needs 88% of a speed limit at the recorded pace; brings the arm too close to the work surface
 1,3.0,0.5,90.0,True,0.6604,52.53,43.37,tool,0.1233,
-1,3.0,0.5,180.0,False,0.472,52.53,,joint 1,0.1735,misses the path by up to 4 mm
-1,3.0,0.5,270.0,True,0.6604,52.53,43.37,tool,0.0381,
-1,3.0,0.6,0.0,False,1.4228,52.53,,joint 3,0.1233,misses the path by up to 9 mm; needs 142% of a speed limit at the recorded pace
+1,3.0,0.5,180.0,False,,,,,,cannot reach the start of the task
+1,3.0,0.5,270.0,True,0.6604,52.53,43.37,tool,0.0407,
+1,3.0,0.6,0.0,False,1.7595,52.53,,joint 3,0.1233,misses the path by up to 26 mm; needs 176% of a speed limit at the recorded pace
 1,3.0,0.6,90.0,True,0.6604,52.53,43.37,tool,0.1233,
-1,3.0,0.6,180.0,True,0.6604,52.53,43.37,tool,0.1233,
-1,3.0,0.6,270.0,True,0.6604,52.53,43.37,tool,0.0481,
-1,3.0,0.7,0.0,False,1.6728,52.53,,joint 3,0.1233,misses the path by up to 35 mm; needs 167% of a speed limit at the recorded pace
+1,3.0,0.6,180.0,False,,,,,,cannot reach the start of the task
+1,3.0,0.6,270.0,True,0.6604,52.53,43.37,tool,0.048,
+1,3.0,0.7,0.0,False,,,,,,cannot reach the start of the task
 1,3.0,0.7,90.0,True,0.6604,52.53,43.37,tool,0.1233,
 1,3.0,0.7,180.0,True,0.6604,52.53,43.37,tool,0.1233,
-1,3.0,0.7,270.0,True,0.6604,52.53,43.37,tool,0.0567,
+1,3.0,0.7,270.0,True,0.6604,52.53,43.37,tool,0.0546,
 1,3.0,0.8,0.0,False,,,,,,cannot reach the start of the task
-1,3.0,0.8,90.0,True,0.6604,52.53,43.37,tool,0.1006,
+1,3.0,0.8,90.0,True,0.6604,52.53,43.37,tool,0.1233,
 1,3.0,0.8,180.0,True,0.6604,52.53,43.37,tool,0.1233,
-1,3.0,0.8,270.0,True,0.6604,52.53,43.37,tool,0.0638,
+1,3.0,0.8,270.0,True,0.6604,52.53,43.37,tool,0.0604,
 1,3.0,0.9,0.0,False,,,,,,cannot reach the start of the task
-1,3.0,0.9,90.0,False,1.1547,52.53,,joint 3,0.1031,misses the path by up to 11 mm; needs 115% of a speed limit at the recorded pace
-1,3.0,0.9,180.0,True,0.6604,52.53,43.37,tool,0.0314,
-1,3.0,0.9,270.0,True,0.6604,52.53,43.37,tool,0.0696,
+1,3.0,0.9,90.0,False,0.9896,52.53,,joint 3,0.1122,misses the path by up to 10 mm; needs 99% of a speed limit at the recorded pace
+1,3.0,0.9,180.0,True,0.6604,52.53,43.37,tool,0.1233,
+1,3.0,0.9,270.0,True,0.6604,52.53,43.37,tool,0.0655,
 1,3.0,1.0,0.0,False,,,,,,cannot reach the start of the task
-1,3.0,1.0,90.0,False,,,,,,cannot reach the start of the task
-1,3.0,1.0,180.0,True,0.6604,52.53,43.37,tool,0.0307,
-1,3.0,1.0,270.0,True,0.6604,52.53,43.37,tool,0.0883,
+1,3.0,1.0,90.0,False,1.1876,52.53,,joint 3,0.1131,misses the path by up to 14 mm; needs 119% of a speed limit at the recorded pace
+1,3.0,1.0,180.0,False,0.6604,52.53,43.37,tool,-0.3938,brings the arm too close to the work surface
+1,3.0,1.0,270.0,True,0.6604,52.53,43.37,tool,0.0661,
 1,3.0,1.1,0.0,False,,,,,,cannot reach the start of the task
 1,3.0,1.1,90.0,False,,,,,,cannot reach the start of the task
-1,3.0,1.1,180.0,False,0.6098,52.53,,joint 3,0.1233,misses the path by up to 6 mm
-1,3.0,1.1,270.0,True,0.6604,52.53,43.37,tool,0.0619,
-1,4.0,0.5,0.0,False,0.3691,52.53,,joint 2,0.1296,misses the path by up to 3 mm
-1,4.0,0.5,90.0,False,1.3271,52.53,,joint 3,0.061,misses the path by up to 9 mm; needs 133% of a speed limit at the recorded pace
-1,4.0,0.5,180.0,False,0.8806,52.53,57.82,tool,0.1296,needs 88% of a speed limit at the recorded pace
-1,4.0,0.5,270.0,False,0.8806,52.53,57.82,tool,0.0407,needs 88% of a speed limit at the recorded pace
+1,3.0,1.1,180.0,False,0.6329,52.53,,joint 3,0.0294,misses the path by up to 4 mm; brings the arm too close to the work surface
+1,3.0,1.1,270.0,False,1.4114,52.53,,joint 3,0.0958,misses the path by up to 13 mm; needs 141% of a speed limit at the recorded pace
+1,4.0,0.5,0.0,False,0.4998,52.53,,joint 4,0.1296,misses the path by up to 7 mm
+1,4.0,0.5,90.0,False,0.4447,52.53,,joint 1,0.054,misses the path by up to 7 mm
+1,4.0,0.5,180.0,False,0.9588,52.53,,joint 1,0.4618,misses the path by up to 4 mm; needs 96% of a speed limit at the recorded pace
+1,4.0,0.5,270.0,False,0.8806,52.53,57.82,tool,0.046,needs 88% of a speed limit at the recorded pace
 1,4.0,0.6,0.0,False,,,,,,cannot reach the start of the task
-1,4.0,0.6,90.0,False,1.8889,52.53,,joint 3,0.0695,misses the path by up to 24 mm; needs 189% of a speed limit at the recorded pace
-1,4.0,0.6,180.0,False,0.8806,52.53,57.82,tool,0.1296,needs 88% of a speed limit at the recorded pace
-1,4.0,0.6,270.0,False,0.8806,52.53,57.82,tool,0.054,needs 88% of a speed limit at the recorded pace
+1,4.0,0.6,90.0,False,1.5614,52.53,,joint 3,0.0643,misses the path by up to 18 mm; needs 156% of a speed limit at the recorded pace
+1,4.0,0.6,180.0,False,,,,,,cannot reach the start of the task
+1,4.0,0.6,270.0,False,0.8806,52.53,57.82,tool,0.0541,needs 88% of a speed limit at the recorded pace
 1,4.0,0.7,0.0,False,,,,,,cannot reach the start of the task
-1,4.0,0.7,90.0,False,1.4846,52.53,,joint 3,0.0781,misses the path by up to 19 mm; needs 148% of a speed limit at the recorded pace
-1,4.0,0.7,180.0,False,0.8806,52.53,57.82,tool,0.0348,needs 88% of a speed limit at the recorded pace
-1,4.0,0.7,270.0,False,0.8806,52.53,57.82,tool,0.0648,needs 88% of a speed limit at the recorded pace
+1,4.0,0.7,90.0,False,1.8935,52.53,,joint 3,0.1296,misses the path by up to 17 mm; needs 189% of a speed limit at the recorded pace
+1,4.0,0.7,180.0,False,,,,,,cannot reach the start of the task
+1,4.0,0.7,270.0,False,0.8806,52.53,57.82,tool,0.0614,needs 88% of a speed limit at the recorded pace
 1,4.0,0.8,0.0,False,,,,,,cannot reach the start of the task
-1,4.0,0.8,90.0,False,1.8756,52.53,,joint 3,0.0863,misses the path by up to 24 mm; needs 188% of a speed limit at the recorded pace
-1,4.0,0.8,180.0,False,0.8806,52.53,57.82,tool,0.0347,needs 88% of a speed limit at the recorded pace
-1,4.0,0.8,270.0,False,0.8806,52.53,57.82,tool,0.0732,needs 88% of a speed limit at the recorded pace
+1,4.0,0.8,90.0,False,1.9486,52.53,,joint 3,0.0855,misses the path by up to 37 mm; needs 195% of a speed limit at the recorded pace
+1,4.0,0.8,180.0,False,0.8807,52.53,57.83,joint 1,0.0347,needs 88% of a speed limit at the recorded pace
+1,4.0,0.8,270.0,False,0.7417,52.53,,joint 3,0.0676,misses the path by up to 4 mm
 1,4.0,0.9,0.0,False,,,,,,cannot reach the start of the task
 1,4.0,0.9,90.0,False,,,,,,cannot reach the start of the task
-1,4.0,0.9,180.0,False,0.575,52.53,,joint 3,0.0385,misses the path by up to 3 mm
-1,4.0,0.9,270.0,False,0.8806,52.53,57.82,tool,0.0796,needs 88% of a speed limit at the recorded pace
+1,4.0,0.9,180.0,False,0.8806,52.53,57.82,tool,0.037,needs 88% of a speed limit at the recorded pace
+1,4.0,0.9,270.0,False,0.96,52.53,,joint 3,0.073,misses the path by up to 10 mm; needs 96% of a speed limit at the recorded pace
 1,4.0,1.0,0.0,False,,,,,,cannot reach the start of the task
 1,4.0,1.0,90.0,False,,,,,,cannot reach the start of the task
-1,4.0,1.0,180.0,False,0.6398,52.53,,joint 3,0.0346,misses the path by up to 3 mm
-1,4.0,1.0,270.0,False,1.1561,52.53,,joint 3,0.0597,misses the path by up to 10 mm; needs 116% of a speed limit at the recorded pace
+1,4.0,1.0,180.0,False,0.8035,52.53,,joint 3,0.0346,misses the path by up to 4 mm; needs 80% of a speed limit at the recorded pace
+1,4.0,1.0,270.0,False,1.92,52.53,,joint 3,0.0664,misses the path by up to 18 mm; needs 192% of a speed limit at the recorded pace
 1,4.0,1.1,0.0,False,,,,,,cannot reach the start of the task
 1,4.0,1.1,90.0,False,,,,,,cannot reach the start of the task
-1,4.0,1.1,180.0,False,0.6806,52.53,,joint 3,0.1296,misses the path by up to 7 mm
-1,4.0,1.1,270.0,False,0.9917,52.53,,joint 3,0.089,misses the path by up to 13 mm; needs 99% of a speed limit at the recorded pace
+1,4.0,1.1,180.0,False,0.8229,52.53,,joint 3,0.0346,misses the path by up to 4 mm; needs 82% of a speed limit at the recorded pace
+1,4.0,1.1,270.0,False,0.9834,52.53,,joint 3,0.1198,misses the path by up to 6 mm; needs 98% of a speed limit at the recorded pace
 2,1.0,0.5,0.0,True,0.1799,43.8,9.85,joint 6,0.0345,
 2,1.0,0.5,90.0,True,0.1699,43.8,9.3,joint 4,0.0302,
 2,1.0,0.5,180.0,True,0.229,43.8,12.54,joint 4,0.125,
@@ -1455,117 +1455,117 @@ episode,scale,distance_m,yaw_deg,fits,peak_speed_share,recorded_s,fastest_s,busi
 12,4.0,1.1,90.0,False,,,,,,cannot reach the start of the task
 12,4.0,1.1,180.0,False,0.5675,62.4,,joint 3,0.1269,misses the path by up to 2 mm
 12,4.0,1.1,270.0,False,,,,,,cannot reach the start of the task
-13,1.0,0.5,0.0,True,0.3877,59.2,28.69,joint 4,0.1193,
-13,1.0,0.5,90.0,True,0.259,59.2,19.16,joint 6,0.0714,
+13,1.0,0.5,0.0,True,0.3881,59.2,28.72,joint 4,0.1193,
+13,1.0,0.5,90.0,True,0.2607,59.2,19.29,joint 4,0.033,
 13,1.0,0.5,180.0,False,,,,,,cannot reach the start of the task
-13,1.0,0.5,270.0,True,0.3395,59.2,25.12,joint 6,0.0308,
-13,1.0,0.6,0.0,True,0.3941,59.2,29.17,joint 4,0.1193,
-13,1.0,0.6,90.0,True,0.2541,59.2,18.8,joint 4,0.0367,
-13,1.0,0.6,180.0,False,0.9581,59.2,,joint 1,0.2137,misses the path by up to 4 mm; needs 96% of a speed limit at the recorded pace
-13,1.0,0.6,270.0,True,0.3324,59.2,24.6,joint 6,0.0368,
-13,1.0,0.7,0.0,True,0.4009,59.2,29.66,joint 4,0.1193,
-13,1.0,0.7,90.0,True,0.2474,59.2,18.3,joint 6,0.0778,
-13,1.0,0.7,180.0,True,0.2908,59.2,21.52,joint 2,0.1193,
-13,1.0,0.7,270.0,True,0.3318,59.2,24.55,joint 6,0.0432,
-13,1.0,0.8,0.0,False,0.44,59.2,,joint 3,0.2132,misses the path by up to 5 mm
-13,1.0,0.8,90.0,True,0.2428,59.2,17.97,tool,0.0802,
-13,1.0,0.8,180.0,True,0.2678,59.2,19.82,joint 4,0.1193,
-13,1.0,0.8,270.0,True,0.3142,59.2,23.25,joint 6,0.1166,
+13,1.0,0.5,270.0,True,0.351,59.2,25.97,joint 6,0.0357,
+13,1.0,0.6,0.0,True,0.3931,59.2,29.09,joint 4,0.1193,
+13,1.0,0.6,90.0,True,0.2491,59.2,18.44,joint 4,0.0372,
+13,1.0,0.6,180.0,True,0.3476,59.2,25.72,joint 2,0.1193,
+13,1.0,0.6,270.0,True,0.3472,59.2,25.69,joint 6,0.0427,
+13,1.0,0.7,0.0,True,0.3984,59.2,29.48,joint 4,0.1193,
+13,1.0,0.7,90.0,True,0.2428,59.2,17.97,tool,0.0413,
+13,1.0,0.7,180.0,True,0.2789,59.2,20.64,joint 2,0.1193,
+13,1.0,0.7,270.0,True,0.3198,59.2,23.67,joint 6,0.1081,
+13,1.0,0.8,0.0,True,0.4243,59.2,31.4,joint 3,0.1193,
+13,1.0,0.8,90.0,True,0.2428,59.2,17.97,tool,0.086,
+13,1.0,0.8,180.0,True,0.2814,59.2,20.82,joint 4,0.1193,
+13,1.0,0.8,270.0,True,0.2991,59.2,22.14,joint 6,0.1088,
 13,1.0,0.9,0.0,False,,,,,,cannot reach the start of the task
-13,1.0,0.9,90.0,True,0.2504,59.2,18.53,joint 4,0.1193,
-13,1.0,0.9,180.0,True,0.2805,59.2,20.76,joint 4,0.1193,
-13,1.0,0.9,270.0,True,0.295,59.2,21.83,joint 6,0.1162,
+13,1.0,0.9,90.0,True,0.2428,59.2,17.97,tool,0.0876,
+13,1.0,0.9,180.0,True,0.2856,59.2,21.13,joint 4,0.1193,
+13,1.0,0.9,270.0,True,0.2829,59.2,20.93,joint 6,0.1093,
 13,1.0,1.0,0.0,False,,,,,,cannot reach the start of the task
-13,1.0,1.0,90.0,True,0.2666,59.2,19.73,joint 4,0.1193,
-13,1.0,1.0,180.0,True,0.2838,59.2,21.0,joint 4,0.1193,
-13,1.0,1.0,270.0,True,0.2804,59.2,20.75,joint 6,0.1159,
+13,1.0,1.0,90.0,True,0.2616,59.2,19.36,joint 4,0.1193,
+13,1.0,1.0,180.0,True,0.2864,59.2,21.19,joint 4,0.1193,
+13,1.0,1.0,270.0,True,0.2698,59.2,19.96,joint 6,0.1098,
 13,1.0,1.1,0.0,False,,,,,,cannot reach the start of the task
-13,1.0,1.1,90.0,True,0.5344,59.2,39.55,joint 3,0.0773,
-13,1.0,1.1,180.0,True,0.2856,59.2,21.14,joint 4,0.1193,
-13,1.0,1.1,270.0,True,0.2686,59.2,19.88,joint 6,0.1157,
-13,2.0,0.5,0.0,False,0.8393,59.2,,joint 3,0.3094,misses the path by up to 8 mm; needs 84% of a speed limit at the recorded pace
-13,2.0,0.5,90.0,True,0.4856,59.2,35.93,tool,0.0848,
-13,2.0,0.5,180.0,False,1.6024,59.2,118.58,joint 1,0.1328,needs 160% of a speed limit at the recorded pace
-13,2.0,0.5,270.0,True,0.4856,59.2,35.93,tool,0.0478,
-13,2.0,0.6,0.0,False,,,,,,cannot reach the start of the task
-13,2.0,0.6,90.0,True,0.4856,59.2,35.93,tool,0.0885,
-13,2.0,0.6,180.0,False,0.8142,59.2,60.25,joint 1,0.1328,needs 81% of a speed limit at the recorded pace
-13,2.0,0.6,270.0,True,0.4856,59.2,35.93,tool,0.052,
+13,1.0,1.1,90.0,True,0.2854,59.2,21.12,joint 4,0.1193,
+13,1.0,1.1,180.0,False,0.2675,59.2,19.8,joint 4,-0.4009,brings the arm too close to the work surface
+13,1.0,1.1,270.0,True,0.262,59.2,19.39,joint 4,0.1101,
+13,2.0,0.5,0.0,True,0.4856,59.2,35.93,tool,0.0449,
+13,2.0,0.5,90.0,True,0.4856,59.2,35.93,tool,0.0951,
+13,2.0,0.5,180.0,False,,,,,,cannot reach the start of the task
+13,2.0,0.5,270.0,True,0.4856,59.2,35.93,tool,0.0544,
+13,2.0,0.6,0.0,False,1.0254,59.2,,joint 3,0.3035,misses the path by up to 10 mm; needs 103% of a speed limit at the recorded pace
+13,2.0,0.6,90.0,True,0.4856,59.2,35.93,tool,0.0987,
+13,2.0,0.6,180.0,False,,,,,,cannot reach the start of the task
+13,2.0,0.6,270.0,True,0.4856,59.2,35.93,tool,0.0607,
 13,2.0,0.7,0.0,False,,,,,,cannot reach the start of the task
-13,2.0,0.7,90.0,True,0.4856,59.2,35.93,tool,0.1328,
-13,2.0,0.7,180.0,True,0.4856,59.2,35.93,tool,0.1328,
-13,2.0,0.7,270.0,True,0.4856,59.2,35.93,tool,0.0569,
+13,2.0,0.7,90.0,True,0.4856,59.2,35.93,tool,0.1015,
+13,2.0,0.7,180.0,False,,,,,,cannot reach the start of the task
+13,2.0,0.7,270.0,True,0.4856,59.2,35.93,tool,0.0673,
 13,2.0,0.8,0.0,False,,,,,,cannot reach the start of the task
-13,2.0,0.8,90.0,True,0.4856,59.2,35.93,tool,0.1328,
+13,2.0,0.8,90.0,True,0.4856,59.2,35.93,tool,0.1248,
 13,2.0,0.8,180.0,True,0.4856,59.2,35.93,tool,0.1328,
-13,2.0,0.8,270.0,True,0.4856,59.2,35.93,tool,0.0622,
+13,2.0,0.8,270.0,True,0.4856,59.2,35.93,tool,0.0737,
 13,2.0,0.9,0.0,False,,,,,,cannot reach the start of the task
-13,2.0,0.9,90.0,False,,,,,,cannot reach the start of the task
+13,2.0,0.9,90.0,True,0.4856,59.2,35.93,tool,0.1266,
 13,2.0,0.9,180.0,True,0.4856,59.2,35.93,tool,0.1328,
-13,2.0,0.9,270.0,True,0.4856,59.2,35.93,tool,0.0677,
+13,2.0,0.9,270.0,True,0.4856,59.2,35.93,tool,0.0797,
 13,2.0,1.0,0.0,False,,,,,,cannot reach the start of the task
-13,2.0,1.0,90.0,False,,,,,,cannot reach the start of the task
+13,2.0,1.0,90.0,False,0.5244,59.2,,joint 3,0.1861,misses the path by up to 6 mm
 13,2.0,1.0,180.0,True,0.4856,59.2,35.93,tool,0.1328,
-13,2.0,1.0,270.0,True,0.4856,59.2,35.93,tool,0.1328,
+13,2.0,1.0,270.0,True,0.4856,59.2,35.93,tool,0.1074,
 13,2.0,1.1,0.0,False,,,,,,cannot reach the start of the task
 13,2.0,1.1,90.0,False,,,,,,cannot reach the start of the task
-13,2.0,1.1,180.0,True,0.4856,59.2,35.93,tool,0.1328,
-13,2.0,1.1,270.0,True,0.4856,59.2,35.93,tool,0.1328,
+13,2.0,1.1,180.0,True,0.4856,59.2,35.93,tool,0.0457,
+13,2.0,1.1,270.0,True,0.4856,59.2,35.93,tool,0.1086,
 13,3.0,0.5,0.0,False,,,,,,cannot reach the start of the task
-13,3.0,0.5,90.0,False,0.7325,59.2,,joint 3,0.1911,misses the path by up to 11 mm
-13,3.0,0.5,180.0,False,1.743,59.2,128.98,joint 1,0.0819,needs 174% of a speed limit at the recorded pace
-13,3.0,0.5,270.0,True,0.7284,59.2,53.9,tool,0.0871,
+13,3.0,0.5,90.0,True,0.7284,59.2,53.9,tool,0.1381,
+13,3.0,0.5,180.0,False,0.5901,59.2,,joint 1,0.1931,misses the path by up to 9 mm
+13,3.0,0.5,270.0,True,0.7284,59.2,53.9,tool,0.0732,
 13,3.0,0.6,0.0,False,,,,,,cannot reach the start of the task
-13,3.0,0.6,90.0,False,,,,,,cannot reach the start of the task
-13,3.0,0.6,180.0,False,1.2549,59.2,92.86,joint 1,0.1158,needs 125% of a speed limit at the recorded pace
-13,3.0,0.6,270.0,True,0.7284,59.2,53.9,tool,0.0675,
+13,3.0,0.6,90.0,True,0.7284,59.2,53.9,tool,0.1202,
+13,3.0,0.6,180.0,False,0.5546,59.2,,tool,0.2212,misses the path by up to 5 mm
+13,3.0,0.6,270.0,True,0.7284,59.2,53.9,tool,0.0788,
 13,3.0,0.7,0.0,False,,,,,,cannot reach the start of the task
-13,3.0,0.7,90.0,False,,,,,,cannot reach the start of the task
-13,3.0,0.7,180.0,False,1.0538,59.2,77.98,joint 1,0.1381,needs 105% of a speed limit at the recorded pace
-13,3.0,0.7,270.0,True,0.7284,59.2,53.9,tool,0.0728,
+13,3.0,0.7,90.0,False,0.9573,59.2,,joint 3,0.3957,misses the path by up to 7 mm; needs 96% of a speed limit at the recorded pace
+13,3.0,0.7,180.0,False,,,,,,cannot reach the start of the task
+13,3.0,0.7,270.0,True,0.7284,59.2,53.9,tool,0.0848,
 13,3.0,0.8,0.0,False,,,,,,cannot reach the start of the task
-13,3.0,0.8,90.0,False,,,,,,cannot reach the start of the task
-13,3.0,0.8,180.0,False,0.8104,59.2,59.97,joint 1,0.0498,needs 81% of a speed limit at the recorded pace
-13,3.0,0.8,270.0,True,0.7284,59.2,53.9,tool,0.077,
+13,3.0,0.8,90.0,False,0.6908,59.2,,joint 3,0.3353,misses the path by up to 9 mm
+13,3.0,0.8,180.0,False,,,,,,cannot reach the start of the task
+13,3.0,0.8,270.0,True,0.7284,59.2,53.9,tool,0.0909,
 13,3.0,0.9,0.0,False,,,,,,cannot reach the start of the task
 13,3.0,0.9,90.0,False,,,,,,cannot reach the start of the task
 13,3.0,0.9,180.0,True,0.7284,59.2,53.9,tool,0.1381,
 13,3.0,0.9,270.0,True,0.7284,59.2,53.9,tool,0.1381,
 13,3.0,1.0,0.0,False,,,,,,cannot reach the start of the task
 13,3.0,1.0,90.0,False,,,,,,cannot reach the start of the task
-13,3.0,1.0,180.0,True,0.7284,59.2,53.9,tool,0.1381,
-13,3.0,1.0,270.0,False,1.4646,59.2,,joint 3,0.3882,misses the path by up to 3 mm; needs 146% of a speed limit at the recorded pace
+13,3.0,1.0,180.0,True,0.7284,59.2,53.9,tool,0.0519,
+13,3.0,1.0,270.0,False,0.9949,59.2,,joint 3,0.3942,misses the path by up to 6 mm; needs 99% of a speed limit at the recorded pace
 13,3.0,1.1,0.0,False,,,,,,cannot reach the start of the task
 13,3.0,1.1,90.0,False,,,,,,cannot reach the start of the task
-13,3.0,1.1,180.0,True,0.7284,59.2,53.9,tool,0.0547,
-13,3.0,1.1,270.0,False,0.7799,59.2,,joint 3,0.2241,misses the path by up to 8 mm
+13,3.0,1.1,180.0,True,0.7284,59.2,53.9,tool,0.0516,
+13,3.0,1.1,270.0,False,0.8491,59.2,,joint 3,0.3383,misses the path by up to 5 mm; needs 85% of a speed limit at the recorded pace
 13,4.0,0.5,0.0,False,,,,,,cannot reach the start of the task
-13,4.0,0.5,90.0,False,,,,,,cannot reach the start of the task
-13,4.0,0.5,180.0,False,0.7394,59.2,,tool,0.152,misses the path by up to 10 mm
-13,4.0,0.5,270.0,False,1.1759,59.2,,joint 3,0.4139,misses the path by up to 10 mm; needs 118% of a speed limit at the recorded pace
+13,4.0,0.5,90.0,False,0.3979,59.2,,joint 3,0.3791,misses the path by up to 5 mm
+13,4.0,0.5,180.0,False,0.7394,59.2,,tool,0.1734,misses the path by up to 9 mm
+13,4.0,0.5,270.0,False,0.7394,59.2,,tool,0.4346,misses the path by up to 4 mm
 13,4.0,0.6,0.0,False,,,,,,cannot reach the start of the task
 13,4.0,0.6,90.0,False,,,,,,cannot reach the start of the task
-13,4.0,0.6,180.0,False,1.3552,59.2,100.29,joint 1,0.1026,needs 136% of a speed limit at the recorded pace
-13,4.0,0.6,270.0,False,0.8775,59.2,,joint 3,0.3006,misses the path by up to 5 mm; needs 88% of a speed limit at the recorded pace
+13,4.0,0.6,180.0,False,0.7394,59.2,,tool,0.2399,misses the path by up to 14 mm
+13,4.0,0.6,270.0,False,1.0289,59.2,,joint 3,0.3826,misses the path by up to 11 mm; needs 103% of a speed limit at the recorded pace
 13,4.0,0.7,0.0,False,,,,,,cannot reach the start of the task
 13,4.0,0.7,90.0,False,,,,,,cannot reach the start of the task
-13,4.0,0.7,180.0,False,1.1679,59.2,86.43,joint 1,0.1294,needs 117% of a speed limit at the recorded pace
-13,4.0,0.7,270.0,False,,,,,,cannot reach the start of the task
+13,4.0,0.7,180.0,False,2.5683,59.2,190.06,joint 1,0.1423,needs 257% of a speed limit at the recorded pace
+13,4.0,0.7,270.0,False,0.6898,59.2,,joint 3,0.2308,misses the path by up to 8 mm
 13,4.0,0.8,0.0,False,,,,,,cannot reach the start of the task
 13,4.0,0.8,90.0,False,,,,,,cannot reach the start of the task
-13,4.0,0.8,180.0,False,1.1578,59.2,85.68,joint 1,0.0561,needs 116% of a speed limit at the recorded pace
-13,4.0,0.8,270.0,False,,,,,,cannot reach the start of the task
+13,4.0,0.8,180.0,False,1.5379,59.2,113.8,joint 1,0.1423,needs 154% of a speed limit at the recorded pace
+13,4.0,0.8,270.0,False,1.386,59.2,,joint 3,0.4263,misses the path by up to 14 mm; needs 139% of a speed limit at the recorded pace
 13,4.0,0.9,0.0,False,,,,,,cannot reach the start of the task
 13,4.0,0.9,90.0,False,,,,,,cannot reach the start of the task
-13,4.0,0.9,180.0,False,0.9712,59.2,71.87,tool,0.1423,needs 97% of a speed limit at the recorded pace
+13,4.0,0.9,180.0,False,0.9712,59.2,71.87,tool,0.0547,needs 97% of a speed limit at the recorded pace
 13,4.0,0.9,270.0,False,,,,,,cannot reach the start of the task
 13,4.0,1.0,0.0,False,,,,,,cannot reach the start of the task
 13,4.0,1.0,90.0,False,,,,,,cannot reach the start of the task
-13,4.0,1.0,180.0,False,0.9712,59.2,71.87,tool,0.0557,needs 97% of a speed limit at the recorded pace
+13,4.0,1.0,180.0,False,0.9712,59.2,71.87,tool,0.0547,needs 97% of a speed limit at the recorded pace
 13,4.0,1.0,270.0,False,,,,,,cannot reach the start of the task
 13,4.0,1.1,0.0,False,,,,,,cannot reach the start of the task
 13,4.0,1.1,90.0,False,,,,,,cannot reach the start of the task
-13,4.0,1.1,180.0,False,0.9712,59.2,71.87,tool,0.0616,needs 97% of a speed limit at the recorded pace
+13,4.0,1.1,180.0,False,0.7394,59.2,,tool,0.0571,misses the path by up to 2 mm
 13,4.0,1.1,270.0,False,,,,,,cannot reach the start of the task
 14,1.0,0.5,0.0,True,0.4101,40.73,20.88,joint 4,0.0506,
 14,1.0,0.5,90.0,True,0.485,40.73,24.69,joint 6,0.0506,
@@ -2127,117 +2127,117 @@ episode,scale,distance_m,yaw_deg,fits,peak_speed_share,recorded_s,fastest_s,busi
 18,4.0,1.1,90.0,False,,,,,,cannot reach the start of the task
 18,4.0,1.1,180.0,False,0.5666,24.0,,joint 3,0.0833,misses the path by up to 5 mm
 18,4.0,1.1,270.0,False,,,,,,cannot reach the start of the task
-19,1.0,0.5,0.0,True,0.5569,57.93,40.33,joint 4,0.1087,
-19,1.0,0.5,90.0,True,0.3604,57.93,26.1,tool,0.0758,
+19,1.0,0.5,0.0,True,0.5623,57.93,40.72,joint 4,0.1087,
+19,1.0,0.5,90.0,True,0.3604,57.93,26.1,tool,0.0674,
 19,1.0,0.5,180.0,False,,,,,,cannot reach the start of the task
-19,1.0,0.5,270.0,True,0.5143,57.93,37.25,joint 6,0.0986,
-19,1.0,0.6,0.0,True,0.5833,57.93,42.24,joint 4,0.1087,
-19,1.0,0.6,90.0,True,0.3605,57.93,26.11,joint 5,0.0958,
-19,1.0,0.6,180.0,True,0.4532,57.93,32.82,joint 2,0.1087,
-19,1.0,0.6,270.0,True,0.4675,57.93,33.86,joint 6,0.0934,
-19,1.0,0.7,0.0,True,0.6074,57.93,43.98,joint 4,0.1087,
-19,1.0,0.7,90.0,True,0.3658,57.93,26.49,joint 5,0.0976,
-19,1.0,0.7,180.0,True,0.4112,57.93,29.78,joint 2,0.1087,
-19,1.0,0.7,270.0,True,0.4339,57.93,31.42,joint 6,0.0961,
-19,1.0,0.8,0.0,True,0.6336,57.93,45.88,joint 4,0.1087,
-19,1.0,0.8,90.0,True,0.3604,57.93,26.1,tool,0.1087,
-19,1.0,0.8,180.0,True,0.4025,57.93,29.15,joint 4,0.1087,
-19,1.0,0.8,270.0,True,0.427,57.93,30.92,joint 5,0.0982,
-19,1.0,0.9,0.0,False,0.1728,57.93,,joint 3,0.2004,misses the path by up to 3 mm
+19,1.0,0.5,270.0,True,0.5403,57.93,39.13,joint 6,0.1087,
+19,1.0,0.6,0.0,True,0.5889,57.93,42.65,joint 4,0.1087,
+19,1.0,0.6,90.0,True,0.3604,57.93,26.1,tool,0.0724,
+19,1.0,0.6,180.0,True,0.7388,57.93,53.5,joint 1,0.1087,
+19,1.0,0.6,270.0,True,0.4896,57.93,35.46,joint 6,0.1087,
+19,1.0,0.7,0.0,True,0.6133,57.93,44.42,joint 4,0.1087,
+19,1.0,0.7,90.0,True,0.3659,57.93,26.5,joint 5,0.1053,
+19,1.0,0.7,180.0,True,0.4196,57.93,30.39,joint 2,0.1087,
+19,1.0,0.7,270.0,True,0.4529,57.93,32.79,joint 6,0.0889,
+19,1.0,0.8,0.0,True,0.6424,57.93,46.52,joint 4,0.1087,
+19,1.0,0.8,90.0,True,0.3604,57.93,26.1,tool,0.0322,
+19,1.0,0.8,180.0,True,0.3957,57.93,28.66,joint 4,0.1087,
+19,1.0,0.8,270.0,True,0.4251,57.93,30.78,joint 6,0.0918,
+19,1.0,0.9,0.0,False,,,,,,cannot reach the start of the task
 19,1.0,0.9,90.0,True,0.3604,57.93,26.1,tool,0.1087,
-19,1.0,0.9,180.0,True,0.4178,57.93,30.26,joint 4,0.1087,
-19,1.0,0.9,270.0,True,0.4237,57.93,30.69,joint 5,0.0999,
+19,1.0,0.9,180.0,True,0.4149,57.93,30.05,joint 4,0.1087,
+19,1.0,0.9,270.0,True,0.4195,57.93,30.38,joint 5,0.0942,
 19,1.0,1.0,0.0,False,,,,,,cannot reach the start of the task
 19,1.0,1.0,90.0,True,0.3604,57.93,26.1,tool,0.1087,
-19,1.0,1.0,180.0,True,0.4271,57.93,30.93,joint 4,0.1087,
-19,1.0,1.0,270.0,True,0.4211,57.93,30.5,joint 5,0.1052,
+19,1.0,1.0,180.0,True,0.4249,57.93,30.77,joint 4,0.1087,
+19,1.0,1.0,270.0,True,0.4175,57.93,30.23,joint 5,0.1087,
 19,1.0,1.1,0.0,False,,,,,,cannot reach the start of the task
-19,1.0,1.1,90.0,True,0.364,57.93,26.36,joint 5,0.1087,
-19,1.0,1.1,180.0,False,0.3615,57.93,26.18,joint 2,-0.3918,brings the arm too close to the work surface
-19,1.0,1.1,270.0,True,0.419,57.93,30.34,joint 5,0.1059,
-19,2.0,0.5,0.0,True,0.732,57.93,53.01,joint 4,0.1209,
-19,2.0,0.5,90.0,True,0.7207,57.93,52.19,tool,0.0825,
+19,1.0,1.1,90.0,True,0.362,57.93,26.22,joint 5,0.1087,
+19,1.0,1.1,180.0,True,0.455,57.93,32.95,joint 2,0.1087,
+19,1.0,1.1,270.0,True,0.4158,57.93,30.11,joint 5,0.1087,
+19,2.0,0.5,0.0,True,0.7434,57.93,53.84,joint 4,0.1209,
+19,2.0,0.5,90.0,True,0.7207,57.93,52.19,tool,0.0694,
 19,2.0,0.5,180.0,False,,,,,,cannot reach the start of the task
-19,2.0,0.5,270.0,True,0.7207,57.93,52.19,tool,0.0395,
-19,2.0,0.6,0.0,True,0.7624,57.93,55.21,joint 4,0.1209,
-19,2.0,0.6,90.0,True,0.7207,57.93,52.19,tool,0.0874,
+19,2.0,0.5,270.0,True,0.7207,57.93,52.19,tool,0.035,
+19,2.0,0.6,0.0,False,0.8258,57.93,,joint 3,0.3152,misses the path by up to 4 mm; needs 83% of a speed limit at the recorded pace
+19,2.0,0.6,90.0,True,0.7207,57.93,52.19,tool,0.0751,
 19,2.0,0.6,180.0,False,,,,,,cannot reach the start of the task
-19,2.0,0.6,270.0,True,0.7207,57.93,52.19,tool,0.0453,
-19,2.0,0.7,0.0,False,1.1584,57.93,,joint 3,0.1367,misses the path by up to 5 mm; needs 116% of a speed limit at the recorded pace
-19,2.0,0.7,90.0,True,0.7207,57.93,52.19,tool,0.0912,
-19,2.0,0.7,180.0,False,1.1295,57.93,81.8,joint 1,0.1209,needs 113% of a speed limit at the recorded pace
-19,2.0,0.7,270.0,True,0.7207,57.93,52.19,tool,0.0508,
+19,2.0,0.6,270.0,True,0.7207,57.93,52.19,tool,0.04,
+19,2.0,0.7,0.0,False,,,,,,cannot reach the start of the task
+19,2.0,0.7,90.0,True,0.7207,57.93,52.19,tool,0.0798,
+19,2.0,0.7,180.0,False,,,,,,cannot reach the start of the task
+19,2.0,0.7,270.0,True,0.7207,57.93,52.19,tool,0.045,
 19,2.0,0.8,0.0,False,,,,,,cannot reach the start of the task
-19,2.0,0.8,90.0,True,0.7207,57.93,52.19,tool,0.0941,
+19,2.0,0.8,90.0,True,0.7207,57.93,52.19,tool,0.0835,
 19,2.0,0.8,180.0,True,0.7207,57.93,52.19,tool,0.1209,
-19,2.0,0.8,270.0,True,0.7207,57.93,52.19,tool,0.056,
+19,2.0,0.8,270.0,True,0.7207,57.93,52.19,tool,0.0499,
 19,2.0,0.9,0.0,False,,,,,,cannot reach the start of the task
 19,2.0,0.9,90.0,True,0.7207,57.93,52.19,tool,0.1209,
 19,2.0,0.9,180.0,True,0.7207,57.93,52.19,tool,0.1209,
-19,2.0,0.9,270.0,True,0.7207,57.93,52.19,tool,0.1017,
+19,2.0,0.9,270.0,True,0.7207,57.93,52.19,tool,0.1122,
 19,2.0,1.0,0.0,False,,,,,,cannot reach the start of the task
-19,2.0,1.0,90.0,True,0.7207,57.93,52.19,tool,0.1209,
+19,2.0,1.0,90.0,True,0.7207,57.93,52.19,tool,0.1088,
 19,2.0,1.0,180.0,True,0.7207,57.93,52.19,tool,0.1209,
-19,2.0,1.0,270.0,True,0.7207,57.93,52.19,tool,0.104,
+19,2.0,1.0,270.0,True,0.7207,57.93,52.19,tool,0.1136,
 19,2.0,1.1,0.0,False,,,,,,cannot reach the start of the task
-19,2.0,1.1,90.0,False,0.9961,57.93,,joint 3,0.1003,misses the path by up to 3 mm; needs 100% of a speed limit at the recorded pace
-19,2.0,1.1,180.0,False,0.7207,57.93,52.19,tool,-0.412,brings the arm too close to the work surface
-19,2.0,1.1,270.0,False,0.473,57.93,,joint 3,0.1059,misses the path by up to 3 mm
-19,3.0,0.5,0.0,False,1.4223,57.93,,joint 3,0.3771,misses the path by up to 22 mm; needs 142% of a speed limit at the recorded pace
-19,3.0,0.5,90.0,False,1.0811,57.93,78.29,tool,0.0796,needs 108% of a speed limit at the recorded pace
-19,3.0,0.5,180.0,False,,,,,,cannot reach the start of the task
-19,3.0,0.5,270.0,False,1.0811,57.93,78.29,tool,0.0502,needs 108% of a speed limit at the recorded pace
+19,2.0,1.1,90.0,False,0.6889,57.93,,joint 3,0.2827,misses the path by up to 9 mm
+19,2.0,1.1,180.0,True,0.7207,57.93,52.19,tool,0.1209,
+19,2.0,1.1,270.0,False,0.8938,57.93,,joint 3,0.3152,misses the path by up to 3 mm; needs 89% of a speed limit at the recorded pace
+19,3.0,0.5,0.0,False,,,,,,cannot reach the start of the task
+19,3.0,0.5,90.0,False,1.0811,57.93,78.29,tool,0.0676,needs 108% of a speed limit at the recorded pace
+19,3.0,0.5,180.0,False,2.5133,57.93,,joint 1,0.3393,misses the path by up to 17 mm; tilts the tool by up to 4 degrees; needs 251% of a speed limit at the recorded pace
+19,3.0,0.5,270.0,False,1.0811,57.93,78.29,tool,0.0449,needs 108% of a speed limit at the recorded pace
 19,3.0,0.6,0.0,False,,,,,,cannot reach the start of the task
-19,3.0,0.6,90.0,False,1.0811,57.93,78.29,tool,0.0855,needs 108% of a speed limit at the recorded pace
+19,3.0,0.6,90.0,False,1.0811,57.93,78.29,tool,0.0976,needs 108% of a speed limit at the recorded pace
 19,3.0,0.6,180.0,False,,,,,,cannot reach the start of the task
-19,3.0,0.6,270.0,False,1.0811,57.93,78.29,tool,0.0554,needs 108% of a speed limit at the recorded pace
+19,3.0,0.6,270.0,False,1.0811,57.93,78.29,tool,0.0491,needs 108% of a speed limit at the recorded pace
 19,3.0,0.7,0.0,False,,,,,,cannot reach the start of the task
-19,3.0,0.7,90.0,False,1.0811,57.93,78.29,tool,0.1291,needs 108% of a speed limit at the recorded pace
+19,3.0,0.7,90.0,False,0.7081,57.93,,joint 2,0.0406,misses the path by up to 3 mm
 19,3.0,0.7,180.0,False,,,,,,cannot reach the start of the task
-19,3.0,0.7,270.0,False,1.0811,57.93,78.29,tool,0.0923,needs 108% of a speed limit at the recorded pace
+19,3.0,0.7,270.0,False,0.831,57.93,,joint 3,0.3338,misses the path by up to 9 mm; needs 83% of a speed limit at the recorded pace
 19,3.0,0.8,0.0,False,,,,,,cannot reach the start of the task
-19,3.0,0.8,90.0,False,1.317,57.93,,joint 3,0.3474,misses the path by up to 9 mm; needs 132% of a speed limit at the recorded pace
+19,3.0,0.8,90.0,False,1.0579,57.93,,joint 3,0.0708,misses the path by up to 7 mm; needs 106% of a speed limit at the recorded pace
 19,3.0,0.8,180.0,False,,,,,,cannot reach the start of the task
-19,3.0,0.8,270.0,False,0.8523,57.93,,joint 3,0.1308,misses the path by up to 5 mm; needs 85% of a speed limit at the recorded pace
+19,3.0,0.8,270.0,False,1.0381,57.93,,joint 3,0.0634,misses the path by up to 4 mm; needs 104% of a speed limit at the recorded pace
 19,3.0,0.9,0.0,False,,,,,,cannot reach the start of the task
-19,3.0,0.9,90.0,False,2.1618,57.93,,joint 3,0.0936,misses the path by up to 10 mm; needs 216% of a speed limit at the recorded pace
-19,3.0,0.9,180.0,False,1.0811,57.93,78.29,tool,0.1291,needs 108% of a speed limit at the recorded pace
-19,3.0,0.9,270.0,False,0.9337,57.93,,joint 3,0.0578,misses the path by up to 5 mm; needs 93% of a speed limit at the recorded pace
+19,3.0,0.9,90.0,False,1.3085,57.93,,joint 3,0.3754,misses the path by up to 20 mm; needs 131% of a speed limit at the recorded pace
+19,3.0,0.9,180.0,False,,,,,,cannot reach the start of the task
+19,3.0,0.9,270.0,False,1.0544,57.93,,joint 3,0.1394,misses the path by up to 17 mm; needs 105% of a speed limit at the recorded pace
 19,3.0,1.0,0.0,False,,,,,,cannot reach the start of the task
-19,3.0,1.0,90.0,False,1.2532,57.93,,joint 3,0.3841,misses the path by up to 11 mm; needs 125% of a speed limit at the recorded pace
-19,3.0,1.0,180.0,False,1.0811,57.93,78.29,tool,0.0356,needs 108% of a speed limit at the recorded pace
-19,3.0,1.0,270.0,False,0.7874,57.93,,joint 3,0.3195,misses the path by up to 13 mm
+19,3.0,1.0,90.0,False,,,,,,cannot reach the start of the task
+19,3.0,1.0,180.0,False,1.0811,57.93,78.29,tool,0.1291,needs 108% of a speed limit at the recorded pace
+19,3.0,1.0,270.0,False,,,,,,cannot reach the start of the task
 19,3.0,1.1,0.0,False,,,,,,cannot reach the start of the task
 19,3.0,1.1,90.0,False,,,,,,cannot reach the start of the task
-19,3.0,1.1,180.0,False,1.0811,57.93,78.29,tool,0.0355,needs 108% of a speed limit at the recorded pace
+19,3.0,1.1,180.0,False,1.0811,57.93,78.29,tool,0.0359,needs 108% of a speed limit at the recorded pace
 19,3.0,1.1,270.0,False,,,,,,cannot reach the start of the task
 19,4.0,0.5,0.0,False,,,,,,cannot reach the start of the task
-19,4.0,0.5,90.0,False,0.9381,57.93,,tool,0.0469,misses the path by up to 3 mm; needs 94% of a speed limit at the recorded pace
-19,4.0,0.5,180.0,False,4.0308,57.93,,joint 1,0.5063,misses the path by up to 5 mm; needs 403% of a speed limit at the recorded pace
-19,4.0,0.5,270.0,False,1.4809,57.93,,joint 3,0.5063,misses the path by up to 6 mm; needs 148% of a speed limit at the recorded pace
+19,4.0,0.5,90.0,False,0.7018,57.93,,tool,0.3107,misses the path by up to 6 mm
+19,4.0,0.5,180.0,False,3.6745,57.93,,joint 1,0.1,misses the path by up to 5 mm; needs 367% of a speed limit at the recorded pace
+19,4.0,0.5,270.0,False,0.7018,57.93,,tool,0.307,misses the path by up to 6 mm
 19,4.0,0.6,0.0,False,,,,,,cannot reach the start of the task
-19,4.0,0.6,90.0,False,1.2153,57.93,,joint 3,0.406,misses the path by up to 16 mm; needs 122% of a speed limit at the recorded pace
-19,4.0,0.6,180.0,False,1.4429,57.93,,joint 1,0.4273,misses the path by up to 21 mm; tilts the tool by up to 3 degrees; needs 144% of a speed limit at the recorded pace
-19,4.0,0.6,270.0,False,1.0392,57.93,,joint 3,0.3176,misses the path by up to 17 mm; needs 104% of a speed limit at the recorded pace
+19,4.0,0.6,90.0,False,1.7643,57.93,,joint 3,0.4524,misses the path by up to 35 mm; needs 176% of a speed limit at the recorded pace
+19,4.0,0.6,180.0,False,2.2578,57.93,,joint 1,0.4272,misses the path by up to 17 mm; tilts the tool by up to 4 degrees; needs 226% of a speed limit at the recorded pace
+19,4.0,0.6,270.0,False,1.7101,57.93,,joint 3,0.4542,misses the path by up to 35 mm; needs 171% of a speed limit at the recorded pace
 19,4.0,0.7,0.0,False,,,,,,cannot reach the start of the task
-19,4.0,0.7,90.0,False,0.9058,57.93,,tool,0.354,misses the path by up to 11 mm; needs 91% of a speed limit at the recorded pace
-19,4.0,0.7,180.0,False,,,,,,cannot reach the start of the task
-19,4.0,0.7,270.0,False,1.4583,57.93,,joint 3,0.4775,misses the path by up to 35 mm; needs 146% of a speed limit at the recorded pace
+19,4.0,0.7,90.0,False,0.9104,57.93,,joint 3,0.3927,misses the path by up to 15 mm; needs 91% of a speed limit at the recorded pace
+19,4.0,0.7,180.0,False,3.8877,57.93,,joint 1,0.4776,misses the path by up to 38 mm; needs 389% of a speed limit at the recorded pace
+19,4.0,0.7,270.0,False,0.6792,57.93,,joint 3,0.3792,misses the path by up to 8 mm
 19,4.0,0.8,0.0,False,,,,,,cannot reach the start of the task
-19,4.0,0.8,90.0,False,1.629,57.93,,joint 3,0.4443,misses the path by up to 19 mm; needs 163% of a speed limit at the recorded pace
+19,4.0,0.8,90.0,False,,,,,,cannot reach the start of the task
 19,4.0,0.8,180.0,False,,,,,,cannot reach the start of the task
-19,4.0,0.8,270.0,False,1.278,57.93,,joint 3,0.3752,misses the path by up to 22 mm; needs 128% of a speed limit at the recorded pace
+19,4.0,0.8,270.0,False,,,,,,cannot reach the start of the task
 19,4.0,0.9,0.0,False,,,,,,cannot reach the start of the task
-19,4.0,0.9,90.0,False,0.5929,57.93,,joint 3,0.378,misses the path by up to 9 mm
+19,4.0,0.9,90.0,False,,,,,,cannot reach the start of the task
 19,4.0,0.9,180.0,False,,,,,,cannot reach the start of the task
 19,4.0,0.9,270.0,False,,,,,,cannot reach the start of the task
 19,4.0,1.0,0.0,False,,,,,,cannot reach the start of the task
 19,4.0,1.0,90.0,False,,,,,,cannot reach the start of the task
-19,4.0,1.0,180.0,False,1.3111,57.93,,joint 3,0.5063,misses the path by up to 3 mm; needs 131% of a speed limit at the recorded pace
+19,4.0,1.0,180.0,False,,,,,,cannot reach the start of the task
 19,4.0,1.0,270.0,False,,,,,,cannot reach the start of the task
 19,4.0,1.1,0.0,False,,,,,,cannot reach the start of the task
 19,4.0,1.1,90.0,False,,,,,,cannot reach the start of the task
-19,4.0,1.1,180.0,False,0.9381,57.93,,tool,0.5063,misses the path by up to 9 mm; needs 94% of a speed limit at the recorded pace
+19,4.0,1.1,180.0,False,,,,,,cannot reach the start of the task
 19,4.0,1.1,270.0,False,,,,,,cannot reach the start of the task
 20,1.0,0.5,0.0,True,0.5126,59.33,38.02,joint 4,0.0695,
 20,1.0,0.5,90.0,True,0.6845,59.33,50.76,joint 4,0.0695,
@@ -2687,115 +2687,115 @@ episode,scale,distance_m,yaw_deg,fits,peak_speed_share,recorded_s,fastest_s,busi
 23,4.0,1.1,90.0,False,,,,,,cannot reach the start of the task
 23,4.0,1.1,180.0,False,1.3109,71.13,116.56,tool,-0.3797,needs 131% of a speed limit at the recorded pace; brings the arm too close to the work surface
 23,4.0,1.1,270.0,False,,,,,,cannot reach the start of the task
-24,1.0,0.5,0.0,True,0.4546,119.6,67.96,joint 4,0.0956,
-24,1.0,0.5,90.0,False,0.265,119.6,39.62,joint 4,-0.0073,brings the arm too close to the work surface
-24,1.0,0.5,180.0,False,,,,,,cannot reach the start of the task
-24,1.0,0.5,270.0,True,0.3319,119.6,49.62,joint 4,0.0479,
-24,1.0,0.6,0.0,True,0.4695,119.6,70.2,joint 4,0.0956,
-24,1.0,0.6,90.0,True,0.4138,119.6,61.86,joint 4,0.0956,
-24,1.0,0.6,180.0,False,0.4192,119.6,62.66,joint 1,-0.3727,brings the arm too close to the work surface
-24,1.0,0.6,270.0,True,0.352,119.6,52.62,joint 4,0.0607,
-24,1.0,0.7,0.0,True,0.4958,119.6,74.12,joint 4,0.0956,
-24,1.0,0.7,90.0,True,0.4396,119.6,65.71,joint 4,0.0956,
-24,1.0,0.7,180.0,True,0.3824,119.6,57.17,joint 4,0.0956,
-24,1.0,0.7,270.0,True,0.3635,119.6,54.34,joint 4,0.0621,
-24,1.0,0.8,0.0,False,0.5539,119.6,,joint 4,0.1768,misses the path by up to 3 mm
-24,1.0,0.8,90.0,True,0.4416,119.6,66.02,joint 4,0.0956,
-24,1.0,0.8,180.0,True,0.3924,119.6,58.66,joint 4,0.0956,
-24,1.0,0.8,270.0,True,0.5483,119.6,81.97,joint 4,0.0645,
-24,1.0,0.9,0.0,False,,,,,,cannot reach the start of the task
-24,1.0,0.9,90.0,True,0.437,119.6,65.34,joint 4,0.0956,
-24,1.0,0.9,180.0,True,0.4094,119.6,61.2,joint 4,0.0956,
-24,1.0,0.9,270.0,True,0.5533,119.6,82.72,joint 4,0.0629,
+24,1.0,0.5,0.0,True,0.4117,119.6,61.55,joint 4,0.0956,
+24,1.0,0.5,90.0,True,0.4624,119.6,69.13,joint 4,0.0956,
+24,1.0,0.5,180.0,True,0.5208,119.6,77.85,joint 6,0.0956,
+24,1.0,0.5,270.0,True,0.2889,119.6,43.18,joint 2,0.0332,
+24,1.0,0.6,0.0,True,0.4303,119.6,64.33,joint 4,0.0956,
+24,1.0,0.6,90.0,True,0.4683,119.6,70.02,joint 4,0.0956,
+24,1.0,0.6,180.0,True,0.3469,119.6,51.87,joint 4,0.073,
+24,1.0,0.6,270.0,True,0.3184,119.6,47.61,joint 4,0.0538,
+24,1.0,0.7,0.0,True,0.4551,119.6,68.04,joint 4,0.0956,
+24,1.0,0.7,90.0,True,0.4589,119.6,68.61,joint 4,0.0956,
+24,1.0,0.7,180.0,True,0.4056,119.6,60.63,joint 4,0.0956,
+24,1.0,0.7,270.0,True,0.3438,119.6,51.39,joint 4,0.0608,
+24,1.0,0.8,0.0,True,0.4896,119.6,73.19,joint 4,0.0956,
+24,1.0,0.8,90.0,True,0.448,119.6,66.97,joint 4,0.0956,
+24,1.0,0.8,180.0,True,0.4228,119.6,63.21,joint 4,0.0956,
+24,1.0,0.8,270.0,True,0.3577,119.6,53.47,joint 4,0.0625,
+24,1.0,0.9,0.0,False,1.2832,119.6,,joint 3,0.06,misses the path by up to 3 mm; needs 128% of a speed limit at the recorded pace
+24,1.0,0.9,90.0,True,0.4412,119.6,65.96,joint 4,0.0956,
+24,1.0,0.9,180.0,True,0.4355,119.6,65.1,joint 4,0.0956,
+24,1.0,0.9,270.0,True,0.3651,119.6,54.59,joint 5,0.0956,
 24,1.0,1.0,0.0,False,,,,,,cannot reach the start of the task
-24,1.0,1.0,90.0,True,0.4334,119.6,64.79,joint 4,0.0956,
-24,1.0,1.0,180.0,True,0.4243,119.6,63.44,joint 4,0.0956,
-24,1.0,1.0,270.0,False,0.633,119.6,,joint 3,0.0617,misses the path by up to 2 mm
+24,1.0,1.0,90.0,False,0.7253,119.6,,joint 3,0.0956,misses the path by up to 9 mm
+24,1.0,1.0,180.0,True,0.4468,119.6,66.8,joint 4,0.0956,
+24,1.0,1.0,270.0,True,0.548,119.6,81.93,joint 4,0.0619,
 24,1.0,1.1,0.0,False,,,,,,cannot reach the start of the task
-24,1.0,1.1,90.0,False,1.1754,119.6,,joint 3,0.0956,misses the path by up to 3 mm; needs 118% of a speed limit at the recorded pace
-24,1.0,1.1,180.0,True,0.4374,119.6,65.39,joint 4,0.0956,
-24,1.0,1.1,270.0,False,0.7092,119.6,,joint 3,0.0608,misses the path by up to 3 mm
-24,2.0,0.5,0.0,True,0.5241,119.6,78.35,joint 4,0.1156,
-24,2.0,0.5,90.0,True,0.4598,119.6,68.73,joint 4,0.1156,
-24,2.0,0.5,180.0,False,,,,,,cannot reach the start of the task
-24,2.0,0.5,270.0,True,0.5485,119.6,82.0,joint 4,0.0984,
-24,2.0,0.6,0.0,True,0.5698,119.6,85.18,joint 4,0.1156,
-24,2.0,0.6,90.0,True,0.4985,119.6,74.52,joint 4,0.1156,
-24,2.0,0.6,180.0,False,,,,,,cannot reach the start of the task
-24,2.0,0.6,270.0,True,0.5671,119.6,84.78,joint 4,0.0946,
-24,2.0,0.7,0.0,False,,,,,,cannot reach the start of the task
-24,2.0,0.7,90.0,True,0.4751,119.6,71.03,joint 4,0.1156,
-24,2.0,0.7,180.0,False,,,,,,cannot reach the start of the task
-24,2.0,0.7,270.0,False,0.3934,119.6,,tool,0.1134,misses the path by up to 4 mm
+24,1.0,1.1,90.0,False,,,,,,cannot reach the start of the task
+24,1.0,1.1,180.0,True,0.4594,119.6,68.69,joint 4,0.0956,
+24,1.0,1.1,270.0,True,0.538,119.6,80.43,joint 4,0.0608,
+24,2.0,0.5,0.0,True,0.4864,119.6,72.71,joint 4,0.1156,
+24,2.0,0.5,90.0,True,0.4259,119.6,63.68,joint 4,0.0452,
+24,2.0,0.5,180.0,False,0.4758,119.6,,joint 6,0.266,misses the path by up to 2 mm
+24,2.0,0.5,270.0,True,0.406,119.6,60.69,tool,0.0687,
+24,2.0,0.6,0.0,True,0.5043,119.6,75.39,joint 4,0.1156,
+24,2.0,0.6,90.0,True,0.4284,119.6,64.04,joint 4,0.0442,
+24,2.0,0.6,180.0,False,0.4032,119.6,,joint 6,0.1833,misses the path by up to 2 mm
+24,2.0,0.6,270.0,True,0.406,119.6,60.69,tool,0.0913,
+24,2.0,0.7,0.0,True,0.7842,119.6,117.23,joint 4,0.1156,
+24,2.0,0.7,90.0,True,0.4859,119.6,72.64,joint 4,0.1156,
+24,2.0,0.7,180.0,True,0.7799,119.6,116.59,joint 1,0.1156,
+24,2.0,0.7,270.0,True,0.406,119.6,60.69,tool,0.109,
 24,2.0,0.8,0.0,False,,,,,,cannot reach the start of the task
-24,2.0,0.8,90.0,True,0.4725,119.6,70.64,joint 4,0.1156,
-24,2.0,0.8,180.0,True,0.4248,119.6,63.51,joint 2,0.1156,
-24,2.0,0.8,270.0,False,0.3934,119.6,,tool,0.2402,misses the path by up to 3 mm
+24,2.0,0.8,90.0,True,0.5541,119.6,82.84,joint 4,0.1156,
+24,2.0,0.8,180.0,True,0.4712,119.6,70.45,joint 1,0.1156,
+24,2.0,0.8,270.0,True,0.5614,119.6,83.94,joint 4,0.0355,
 24,2.0,0.9,0.0,False,,,,,,cannot reach the start of the task
-24,2.0,0.9,90.0,True,0.406,119.6,60.69,tool,0.0305,
+24,2.0,0.9,90.0,False,,,,,,cannot reach the start of the task
 24,2.0,0.9,180.0,True,0.406,119.6,60.69,tool,0.1156,
-24,2.0,0.9,270.0,False,0.5356,119.6,,joint 3,0.0463,misses the path by up to 2 mm
+24,2.0,0.9,270.0,True,0.506,119.6,75.65,joint 4,0.0359,
 24,2.0,1.0,0.0,False,,,,,,cannot reach the start of the task
-24,2.0,1.0,90.0,True,0.5213,119.6,77.93,joint 4,0.1156,
-24,2.0,1.0,180.0,True,0.406,119.6,60.69,tool,0.1156,
-24,2.0,1.0,270.0,False,0.5115,119.6,,joint 3,0.0457,misses the path by up to 4 mm
+24,2.0,1.0,90.0,False,,,,,,cannot reach the start of the task
+24,2.0,1.0,180.0,True,0.4121,119.6,61.61,joint 4,0.1156,
+24,2.0,1.0,270.0,False,0.4274,119.6,,joint 3,0.1156,misses the path by up to 3 mm
 24,2.0,1.1,0.0,False,,,,,,cannot reach the start of the task
-24,2.0,1.1,90.0,False,0.8911,119.6,,joint 3,0.1624,misses the path by up to 3 mm; needs 89% of a speed limit at the recorded pace
-24,2.0,1.1,180.0,True,0.406,119.6,60.69,tool,0.1156,
-24,2.0,1.1,270.0,False,0.4365,119.6,,joint 4,0.2409,misses the path by up to 3 mm
-24,3.0,0.5,0.0,False,,,,,,cannot reach the start of the task
-24,3.0,0.5,90.0,False,0.5901,119.6,,tool,0.135,misses the path by up to 4 mm
-24,3.0,0.5,180.0,False,2.6951,119.6,,joint 6,0.2759,misses the path by up to 5 mm; needs 270% of a speed limit at the recorded pace
-24,3.0,0.5,270.0,False,0.7761,119.6,,joint 3,0.135,misses the path by up to 5 mm
+24,2.0,1.1,90.0,False,,,,,,cannot reach the start of the task
+24,2.0,1.1,180.0,True,0.4228,119.6,63.2,joint 4,0.1156,
+24,2.0,1.1,270.0,False,0.8176,119.6,,joint 3,0.0366,misses the path by up to 4 mm; needs 82% of a speed limit at the recorded pace
+24,3.0,0.5,0.0,False,0.5901,119.6,,tool,0.3872,misses the path by up to 3 mm
+24,3.0,0.5,90.0,True,0.6089,119.6,91.04,tool,0.135,
+24,3.0,0.5,180.0,False,0.5901,119.6,,tool,0.2636,misses the path by up to 8 mm
+24,3.0,0.5,270.0,False,0.8079,119.6,120.78,joint 2,0.135,needs 81% of a speed limit at the recorded pace
 24,3.0,0.6,0.0,False,,,,,,cannot reach the start of the task
-24,3.0,0.6,90.0,True,0.6298,119.6,94.16,joint 4,0.135,
-24,3.0,0.6,180.0,False,,,,,,cannot reach the start of the task
-24,3.0,0.6,270.0,False,0.7195,119.6,,joint 3,0.1216,misses the path by up to 4 mm
+24,3.0,0.6,90.0,False,0.5901,119.6,,tool,0.094,misses the path by up to 4 mm
+24,3.0,0.6,180.0,False,0.5901,119.6,,tool,0.2656,misses the path by up to 4 mm
+24,3.0,0.6,270.0,True,0.6544,119.6,97.83,joint 2,0.1272,
 24,3.0,0.7,0.0,False,,,,,,cannot reach the start of the task
-24,3.0,0.7,90.0,True,0.6089,119.6,91.04,tool,0.135,
-24,3.0,0.7,180.0,False,,,,,,cannot reach the start of the task
-24,3.0,0.7,270.0,False,0.7617,119.6,,joint 3,0.3166,misses the path by up to 6 mm
+24,3.0,0.7,90.0,False,,,,,,cannot reach the start of the task
+24,3.0,0.7,180.0,False,1.2553,119.6,,joint 1,0.0331,misses the path by up to 9 mm; needs 126% of a speed limit at the recorded pace
+24,3.0,0.7,270.0,True,0.6089,119.6,91.04,tool,0.1139,
 24,3.0,0.8,0.0,False,,,,,,cannot reach the start of the task
-24,3.0,0.8,90.0,True,0.6264,119.6,93.65,joint 4,0.135,
-24,3.0,0.8,180.0,False,,,,,,cannot reach the start of the task
-24,3.0,0.8,270.0,False,0.977,119.6,,joint 3,0.1081,misses the path by up to 4 mm; needs 98% of a speed limit at the recorded pace
+24,3.0,0.8,90.0,False,,,,,,cannot reach the start of the task
+24,3.0,0.8,180.0,False,0.5901,119.6,,tool,0.0334,misses the path by up to 14 mm
+24,3.0,0.8,270.0,False,0.5901,119.6,,tool,0.135,misses the path by up to 2 mm
 24,3.0,0.9,0.0,False,,,,,,cannot reach the start of the task
-24,3.0,0.9,90.0,False,0.7435,119.6,,joint 3,0.3679,misses the path by up to 6 mm
-24,3.0,0.9,180.0,False,,,,,,cannot reach the start of the task
-24,3.0,0.9,270.0,False,0.5901,119.6,,tool,0.0854,misses the path by up to 3 mm
+24,3.0,0.9,90.0,False,,,,,,cannot reach the start of the task
+24,3.0,0.9,180.0,False,0.5901,119.6,,tool,0.0337,misses the path by up to 5 mm
+24,3.0,0.9,270.0,False,0.7432,119.6,,joint 3,0.135,misses the path by up to 4 mm
 24,3.0,1.0,0.0,False,,,,,,cannot reach the start of the task
-24,3.0,1.0,90.0,False,0.2874,119.6,,joint 3,0.3018,misses the path by up to 2 mm
-24,3.0,1.0,180.0,True,0.6089,119.6,91.04,tool,0.135,
-24,3.0,1.0,270.0,False,0.54,119.6,,tool,0.2169,misses the path by up to 6 mm
+24,3.0,1.0,90.0,False,,,,,,cannot reach the start of the task
+24,3.0,1.0,180.0,True,0.6871,119.6,102.72,joint 1,0.135,
+24,3.0,1.0,270.0,False,0.6382,119.6,,joint 4,0.0918,misses the path by up to 2 mm
 24,3.0,1.1,0.0,False,,,,,,cannot reach the start of the task
 24,3.0,1.1,90.0,False,,,,,,cannot reach the start of the task
 24,3.0,1.1,180.0,True,0.6089,119.6,91.04,tool,0.135,
-24,3.0,1.1,270.0,False,,,,,,cannot reach the start of the task
+24,3.0,1.1,270.0,False,0.5936,119.6,,joint 4,0.0536,misses the path by up to 3 mm
 24,4.0,0.5,0.0,False,,,,,,cannot reach the start of the task
-24,4.0,0.5,90.0,False,0.7868,119.6,,tool,0.1545,misses the path by up to 7 mm
-24,4.0,0.5,180.0,False,1.821,119.6,,joint 6,0.0931,misses the path by up to 4 mm; needs 182% of a speed limit at the recorded pace
-24,4.0,0.5,270.0,False,0.7868,119.6,,tool,0.341,misses the path by up to 9 mm
+24,4.0,0.5,90.0,False,,,,,,cannot reach the start of the task
+24,4.0,0.5,180.0,False,0.7868,119.6,,tool,0.2658,misses the path by up to 3 mm
+24,4.0,0.5,270.0,False,1.0828,119.6,,joint 1,0.1545,misses the path by up to 5 mm; needs 108% of a speed limit at the recorded pace
 24,4.0,0.6,0.0,False,,,,,,cannot reach the start of the task
-24,4.0,0.6,90.0,False,0.7868,119.6,,tool,0.1317,misses the path by up to 3 mm
-24,4.0,0.6,180.0,False,3.9029,119.6,,joint 6,0.4099,misses the path by up to 12 mm; needs 390% of a speed limit at the recorded pace
-24,4.0,0.6,270.0,False,0.7868,119.6,,tool,0.4583,misses the path by up to 5 mm
+24,4.0,0.6,90.0,False,,,,,,cannot reach the start of the task
+24,4.0,0.6,180.0,False,0.7868,119.6,,tool,0.2936,misses the path by up to 7 mm
+24,4.0,0.6,270.0,False,0.9157,119.6,,joint 3,0.1309,misses the path by up to 8 mm; needs 92% of a speed limit at the recorded pace
 24,4.0,0.7,0.0,False,,,,,,cannot reach the start of the task
-24,4.0,0.7,90.0,False,0.8945,119.6,,joint 3,0.2024,misses the path by up to 12 mm; needs 89% of a speed limit at the recorded pace
-24,4.0,0.7,180.0,False,1.6822,119.6,,joint 1,0.3444,misses the path by up to 7 mm; needs 168% of a speed limit at the recorded pace
-24,4.0,0.7,270.0,False,1.1288,119.6,,joint 3,0.4028,misses the path by up to 10 mm; needs 113% of a speed limit at the recorded pace
+24,4.0,0.7,90.0,False,,,,,,cannot reach the start of the task
+24,4.0,0.7,180.0,False,0.7868,119.6,,tool,0.1983,misses the path by up to 3 mm
+24,4.0,0.7,270.0,False,0.7868,119.6,,tool,0.1205,misses the path by up to 7 mm
 24,4.0,0.8,0.0,False,,,,,,cannot reach the start of the task
 24,4.0,0.8,90.0,False,,,,,,cannot reach the start of the task
-24,4.0,0.8,180.0,False,,,,,,cannot reach the start of the task
-24,4.0,0.8,270.0,False,,,,,,cannot reach the start of the task
+24,4.0,0.8,180.0,False,1.4334,119.6,,joint 1,0.1545,misses the path by up to 9 mm; needs 143% of a speed limit at the recorded pace
+24,4.0,0.8,270.0,False,0.7868,119.6,,tool,0.1133,misses the path by up to 2 mm
 24,4.0,0.9,0.0,False,,,,,,cannot reach the start of the task
 24,4.0,0.9,90.0,False,,,,,,cannot reach the start of the task
-24,4.0,0.9,180.0,False,,,,,,cannot reach the start of the task
-24,4.0,0.9,270.0,False,,,,,,cannot reach the start of the task
+24,4.0,0.9,180.0,False,1.5269,119.6,,joint 1,0.1545,misses the path by up to 4 mm; needs 153% of a speed limit at the recorded pace
+24,4.0,0.9,270.0,False,0.7868,119.6,,tool,0.1081,misses the path by up to 5 mm
 24,4.0,1.0,0.0,False,,,,,,cannot reach the start of the task
 24,4.0,1.0,90.0,False,,,,,,cannot reach the start of the task
-24,4.0,1.0,180.0,False,,,,,,cannot reach the start of the task
-24,4.0,1.0,270.0,False,,,,,,cannot reach the start of the task
+24,4.0,1.0,180.0,False,0.7868,119.6,,tool,0.0531,misses the path by up to 12 mm
+24,4.0,1.0,270.0,False,0.8033,119.6,,joint 3,0.0702,misses the path by up to 4 mm; needs 80% of a speed limit at the recorded pace
 24,4.0,1.1,0.0,False,,,,,,cannot reach the start of the task
 24,4.0,1.1,90.0,False,,,,,,cannot reach the start of the task
-24,4.0,1.1,180.0,False,0.8818,119.6,131.83,joint 4,0.0528,needs 88% of a speed limit at the recorded pace
-24,4.0,1.1,270.0,False,,,,,,cannot reach the start of the task
+24,4.0,1.1,180.0,False,0.7868,119.6,,tool,0.0532,misses the path by up to 5 mm
+24,4.0,1.1,270.0,False,0.7868,119.6,,tool,0.3825,misses the path by up to 3 mm

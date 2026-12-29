@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -129,4 +130,53 @@ def test_replay_is_complete_and_its_links_match_the_arm(path: Path) -> None:
         goal = chain.position(replay["joints"]["targets"][index], "simulation")
         miss.append(math.dist(tool[:3, 3], goal) * 1000)
     assert max(miss) <= replay["outcome"]["tool_error_mm_max"] + 0.01
-    assert replay["outcome"]["contact_pairs"] == len(replay["events"])
+    pairs = [event["body"].split(" and ") for event in replay["events"]]
+    counted = [pair for pair in pairs if "Part" not in pair
+               and not all(name.startswith("Gripper") for name in pair)]
+    assert replay["outcome"]["contact_pairs"] == len(counted)
+    if "grip" not in replay:
+        return
+    assert set(replay["bodies"]) >= {"Part", "palm", "finger_left", "finger_right"}
+    part = np.asarray(replay["bodies"]["Part"]["position"])
+    np.testing.assert_allclose(part[0], replay["state"]["part_position"][0], atol=3e-3)
+    for grip in replay["grips"]:
+        rows = part[int(grip["close_s"] / replay["conventions"]["dt"]):
+                    int(grip["open_s"] / replay["conventions"]["dt"])]
+        assert (rows[:, 2].max() >= 0.02) == grip["lifted"]
+
+
+def test_grip_totals_come_from_their_runs() -> None:
+    """The counts the report quotes, and that a pushed part is never counted as placed."""
+    report = json.loads((REPORT / "grip_runs.json").read_text(encoding="utf-8"))
+    runs = report["runs"]
+    assert len({run["git_commit"] for run in runs}) == 1
+    assert not any(run["git_dirty"] for run in runs)
+    single = [run for run in runs if len(run["grip_events"]) == 1]
+    for name, chosen in (("all", runs), ("one_grip", single)):
+        assert report[name]["takes"] == len(chosen)
+        assert report[name]["placed"] == sum(run["placed"] for run in chosen)
+        assert report[name]["at_torque_limit"] == sum(
+            run["joint_torque_share_max"] >= 0.99 for run in chosen)
+    for run in runs:
+        if run["touched_surface"]:
+            assert run["shown_tip_lowest_mm"] < 0
+        else:
+            assert not run["at_torque_limit"] and run["tool_error_mm_max"] < 1
+        if run["placed"]:
+            assert run["part_off_mark_mm"] <= 60 and run["part_lean_deg"] <= 10
+            assert any(grip["lifted"] for grip in run["grip_events"])
+
+
+def test_a_scene_reset_moves_the_start_but_a_knock_does_not() -> None:
+    script = ROOT / "scripts" / "transfer_synria_task.py"
+    spec = importlib.util.spec_from_file_location("transfer_cli", script)
+    assert spec and spec.loader
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+    cup = np.zeros((40, 3))
+    cup[10:, 0] = 0.08
+    command = np.where(np.arange(40) >= 30, 0.02, 0.0)
+    still, moving = np.zeros((40, 6)), np.arange(40)[:, None] * np.full((1, 6), 0.05)
+    np.testing.assert_allclose(cli.after_reset(cup, still, command)[:, 0], 0.08)
+    np.testing.assert_allclose(cli.after_reset(cup, moving, command), cup)
+    np.testing.assert_allclose(cli.after_reset(cup, still, np.full(40, 0.02)), cup)
