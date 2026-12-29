@@ -230,7 +230,7 @@ def takes(args: argparse.Namespace) -> None:
 def plan(args: argparse.Namespace) -> None:
     """Solve one take at one station and write the joint path."""
     take = read_take(args.take)
-    station = Station(args.scale, args.distance, args.yaw)
+    station = Station(args.scale, args.distance, args.yaw, lift_m=args.lift)
     fit = solve(take, args.arm, station)
     if fit is None or not fit.follows:
         raise SystemExit("the arm cannot follow this take at this station")
@@ -238,6 +238,7 @@ def plan(args: argparse.Namespace) -> None:
     payload = {"arm": TargetArm.load(args.arm).model, "arm_config_sha256": sha256(args.arm),
                "take_sha256": sha256(args.take), "episode": take["episode"], "rate_hz": take["rate_hz"],
                "scale": station.scale, "distance_m": station.distance_m, "yaw_deg": station.yaw_deg,
+               "lift_m": station.lift_m,
                "task_centre_xy_m": centre.round(6).tolist(), "fits": fit.fits,
                "peak_speed_share": round(fit.peak_share, 4), "recorded_s": round(fit.recorded_s, 3),
                "fastest_s": round(float(fit.fastest_s or 0.0), 3),
@@ -298,7 +299,7 @@ def tally(args: argparse.Namespace) -> None:
                 "touched_surface": sum(r["touched_surface"] for r in chosen),
                 "shown_tip_at_or_below_surface": sum(r["shown_tip_lowest_mm"] <= 0 for r in chosen)}
 
-    report = {"grip": run["grip"], "scene": {k: run["scene"][k] for k in ("scale", "distance_m", "yaw_deg")},
+    report = {"grip": run["grip"], "scene": {k: run["scene"][k] for k in ("scale", "distance_m", "yaw_deg", "lift_m") if k in run["scene"]},
               "all": count(rows), "one_grip": count([r for r in rows if r["grips"] == 1]),
               "several_grips": count([r for r in rows if r["grips"] > 1]), "runs": rows}
     args.out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
@@ -320,6 +321,7 @@ def main() -> None:
     b.add_argument("--scale", type=float, required=True)
     b.add_argument("--distance", type=float, required=True)
     b.add_argument("--yaw", type=float, default=0.0)
+    b.add_argument("--lift", type=float, default=0.0, help="carry the path this much higher (m)")
     b.set_defaults(run=plan)
     d = sub.add_parser("takes")
     d.add_argument("dataset", type=Path)

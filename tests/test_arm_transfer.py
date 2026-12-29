@@ -180,3 +180,13 @@ def test_a_scene_reset_moves_the_start_but_a_knock_does_not() -> None:
     np.testing.assert_allclose(cli.after_reset(cup, still, command)[:, 0], 0.08)
     np.testing.assert_allclose(cli.after_reset(cup, moving, command), cup)
     np.testing.assert_allclose(cli.after_reset(cup, still, np.full(40, 0.02)), cup)
+
+
+def test_a_lift_raises_the_path_and_changes_nothing_else() -> None:
+    path = np.repeat(np.eye(4)[None], 3, axis=0)
+    path[:, 0, 3] = [0.0, 0.1, 0.2]
+    flat = place_path(path, (0.1, 0.0), Station(2.0, 0.9, 180.0))
+    lifted = place_path(path, (0.1, 0.0), Station(2.0, 0.9, 180.0, lift_m=0.01))
+    np.testing.assert_allclose(lifted[:, 2, 3] - flat[:, 2, 3], 0.01)
+    lifted[:, 2, 3] = flat[:, 2, 3]
+    np.testing.assert_allclose(lifted, flat)
