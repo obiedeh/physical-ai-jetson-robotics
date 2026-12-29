@@ -37,7 +37,7 @@ from agents.command_agent.harness import INTENT_RULES, MoveItSimulation, evaluat
 from agents.command_agent.intent_rules import UnreadRequest
 from agents.command_agent.local_planner import DECLINED, UNUSABLE
 from agents.command_agent.planners import DeterministicPlanner, ExternalPlanner, Planner
-from agents.command_agent.read_back import read_back
+from agents.command_agent.read_back import question
 from agents.command_agent.schema import SKILL_IDS, CommandPlan, ContextData, skill_call
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -132,11 +132,11 @@ def run_case(
     # The scripted operator says yes to the labelled plan only. It shows what the harness does
     # with a correct answer; whether people answer correctly is measured on its own.
     expected = case["expected_skill_ids"]
-    right = read_back(expected) if expected else None
+    right = question(case["utterance"], expected) if expected else None
     record = evaluate(
         case["utterance"], timed, simulation=simulation,
         context_loader=lambda: case["context_data"], audit_path=audit, intent_rules=rules,
-        confirm=(lambda question: question == right) if scripted_answer else None,
+        confirm=(lambda asked: asked == right) if scripted_answer else None,
     )
     proposal = record["proposal"]
     chosen = [s["skill_id"] for s in record["plan"]["steps"]] if record["plan"] else None

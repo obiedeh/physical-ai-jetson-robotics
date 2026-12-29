@@ -26,7 +26,7 @@ from pydantic import Field, model_validator
 
 from agents.command_agent.intent_rules import UnreadRequest, intent_monitor_v2
 from agents.command_agent.planners import Planner, validate_proposal
-from agents.command_agent.read_back import Confirm, read_back
+from agents.command_agent.read_back import QUESTION_VERSION, Confirm, question
 from agents.command_agent.schema import (
     MAX_STEPS,
     MAX_TEXT,
@@ -71,6 +71,7 @@ CAMPAIGN_SOURCE_PATHS = (
     "agents/command_agent/harness.py",
     "agents/command_agent/intent_rules.py",
     "agents/command_agent/read_back.py",
+    "agents/command_agent/request_cues.py",
     "agents/command_agent/cli.py",
     "arm_control/safety.py",
     "arm_control/kinematics.py",
@@ -659,7 +660,8 @@ def evaluate(
                 if confirm is None:
                     raise
                 confirmation = {
-                    "question": read_back([step.skill_id for step in plan.steps]),
+                    "question": question(utterance, [step.skill_id for step in plan.steps]),
+                    "question_version": QUESTION_VERSION,
                     "plan_sha256": plan_digest(plan), "confirmed": False, "answer_ms": None,
                 }
             if monitor is not None:

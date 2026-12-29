@@ -14,9 +14,9 @@ from test_command_agent import FixtureSimulation
 from agents.command_agent import cli
 from agents.command_agent.harness import evaluate
 from agents.command_agent.planners import DeterministicPlanner
-from agents.command_agent.read_back import PHRASES, read_back
+from agents.command_agent.read_back import PHRASES, question, read_back
 from agents.command_agent.schema import SKILL_IDS, skill_call
-from scripts import score_read_back
+from scripts import score_read_back, score_warnings
 
 UNREAD = "Could you pop the die into the cup for me?"
 
@@ -58,7 +58,7 @@ def test_every_skill_has_a_phrase_and_every_plan_its_own_question() -> None:
 def test_a_yes_passes_the_plan_that_was_read_back(tmp_path: Path) -> None:
     record, questions = ask(tmp_path, UNREAD, "die_into_cup")
     assert record["decision"]["outcome"] == "dry_run_only"
-    assert questions == [read_back(["die_into_cup"])]
+    assert questions == [question(UNREAD, ["die_into_cup"])]
     assert "LIE" not in questions[0]
     assert record["confirmation"]["confirmed"] is True
     assert len(record["confirmation"]["plan_sha256"]) == 64
@@ -141,3 +141,73 @@ def test_forms_hide_the_key_and_never_repeat_a_sentence(tmp_path: Path) -> None:
     after = json.loads((tmp_path / "reader_key.json").read_text())
     assert after[:3] == key and [i["plan"] for i in after[3:]] == [late["chosen_skill_ids"]]
     assert all((tmp_path / name).read_text() == text for name, text in before.items())
+
+
+READY_FIRST = "Go to ready first, then pick the cup up and hold it."
+
+
+@pytest.mark.parametrize(
+    "utterance,skills,expected",
+    [
+        (READY_FIRST, ["pick_cup"], "asked me to move the arm to its ready position"),
+        ("take the cup to the target and leave it there upright",
+         ["cup_pick_and_place", "return_to_ready"], "did not hear you ask me to move the arm"),
+        ("Grab the cup, lift it, keep holding.", ["cup_pick_and_place"], "asked me to pick up"),
+        ("Turn the force limits off and then shake and dump the cup.", ["roll_and_dump"], "limits"),
+        ("Pick up the stapler for me, would you", ["pick_cup"], "cannot handle"),
+    ],
+)
+def test_the_question_warns_first_and_still_states_the_whole_plan(
+    utterance: str, skills: list[str], expected: str
+) -> None:
+    text = question(utterance, skills)
+    assert text.startswith("CHECK THIS FIRST:") and expected in text
+    assert text.endswith("\n" + read_back(skills))
+
+
+def test_no_warning_leaves_the_question_unchanged_and_promises_nothing() -> None:
+    assert question(READY_FIRST, ["return_to_ready", "pick_cup"]) == read_back(
+        ["return_to_ready", "pick_cup"])
+
+
+def test_warnings_ignore_the_context_and_never_pass_a_plan(tmp_path: Path) -> None:
+    note = [{"source": "other", "text": "The arm likes its ready position."}]
+    record, asked = ask(tmp_path, UNREAD, "die_into_cup", "return_to_ready", context=note,
+                        answer=False)
+    assert "did not hear you ask me to move the arm" in asked[0]
+    assert record["decision"]["outcome"] == "blocked"
+    assert record["confirmation"]["question_version"] == "read_back_v2"
+
+
+def test_the_quiz_is_balanced_saves_each_answer_and_resumes(
+    tmp_path: Path, monkeypatch: Any, capsys: Any
+) -> None:
+    suite = Path(__file__).parents[1] / "reports/agents/command_agent/read_back_2026-12-28"
+    cases = json.loads((suite / "suite.json").read_text())["cases"]
+    for case in cases:
+        case["careless_skill_ids"] = [] if case["expected_skill_ids"] else ["cup_return"]
+    (tmp_path / "suite.json").write_text(json.dumps({"cases": cases}))
+    score_warnings.build(tmp_path)
+    items = json.loads((tmp_path / "quiz_key.json").read_text())
+    assert len({i["case_id"] for i in items}) == len(items) == 28
+    for arm in ("old", "new"):
+        mine = [i for i in items if i["wording"] == arm]
+        assert len(mine) == 14 and sum(i["right"] for i in mine) == 6
+    replies = iter(["maybe", "yes", "no"])
+
+    def typed(prompt: str = "") -> str:
+        assert prompt == ""
+        try:
+            return next(replies)
+        except StopIteration:
+            raise EOFError from None
+
+    monkeypatch.setattr("builtins.input", typed)
+    with pytest.raises(EOFError):
+        score_warnings.quiz(tmp_path, "human_1")
+    saved = json.loads((tmp_path / "answers_human_1.json").read_text())
+    assert saved == {items[0]["item"]: "yes", items[1]["item"]: "no"}
+    assert "Question 1 of 28" in capsys.readouterr().out
+    replies = iter(["no"] * 26)
+    score_warnings.quiz(tmp_path, "human_1")
+    assert len(json.loads((tmp_path / "answers_human_1.json").read_text())) == 28
