@@ -20,7 +20,8 @@ current public claims.
   the overlap check uses bounding boxes ([report](omniverse_twin/README.md)).
 - That a physical UR10e, or any other larger arm, can do the Synria cup task.
   In simulation 18 of 25 takes placed the part, but in 19 the arm reached a
-  torque limit with a finger on the table. The gripper, weight and friction are
+  torque limit with a finger on the table (17 and 5 with the path 10 mm
+  higher). The gripper, weight and friction are
   chosen values; cell collisions and safety are not covered
   ([report](arm_transfer/README.md)).
 - Sustained thermal and safety validation. The committed Thor benchmark and Orin
