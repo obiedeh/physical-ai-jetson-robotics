@@ -279,6 +279,19 @@ if gripper is not None:  # the arm was just moved to its first pose; bring the g
 drive_fingers(0.0)
 for _ in range(PHYSICS_HZ):  # let the arm settle under gravity before the clock starts
     world.step(render=False)
+if args.grip:
+    # The model loads with the arm stretched over the table and knocks the part, so the part is
+    # stood in its recorded place only now, and the run stops if it does not stay there.
+    stand = views[-1]
+    spot = np.array([*part[0][:2], max(part[0][2], 0.0) + 0.0005])
+    one = np.arange(1, dtype=np.int32)
+    stand.set_transforms(np.array([[*spot, 0, 0, 0, 1]], dtype=np.float32), one)
+    stand.set_velocities(np.zeros((1, 6), dtype=np.float32), one)
+    for _ in range(PHYSICS_HZ // 2):
+        world.step(render=False)
+    row = np.asarray(stand.get_transforms())[0]
+    if np.linalg.norm(row[:2] - spot[:2]) > 0.002 or math.hypot(row[3], row[4]) > 0.01:
+        raise SystemExit(f"the part is not standing at its recorded place: {row.tolist()}")
 touches.clear()
 
 measured, wanted, velocity, effort, finger = [], [], [], [], []
