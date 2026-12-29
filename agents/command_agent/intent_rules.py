@@ -116,6 +116,10 @@ _DIRECTION = re.compile(
 )
 
 
+class UnreadRequest(ValueError):
+    """The rules could not read the request, so they neither support nor contradict a plan."""
+
+
 def _normalize(utterance: str) -> str:
     text = re.sub(r"\s+", " ", utterance.strip().lower().replace("\u2019", "'")).rstrip(".!? ")
     for pattern, token in _NOUNS:
@@ -145,7 +149,7 @@ def _clauses(text: str) -> list[tuple[str, str | None]]:
                 action = candidate
                 break
         else:
-            raise ValueError("request has wording the intent rules do not cover")
+            raise UnreadRequest("request has wording the intent rules do not cover")
         if after and action != "RETURN":
             raise ValueError("only a cup return may follow a finished roll")
         result.append((action, match.groupdict().get("x")))

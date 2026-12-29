@@ -24,8 +24,9 @@ from typing import Annotated, Any, Literal, Protocol
 
 from pydantic import Field, model_validator
 
-from agents.command_agent.intent_rules import intent_monitor_v2
+from agents.command_agent.intent_rules import UnreadRequest, intent_monitor_v2
 from agents.command_agent.planners import Planner, validate_proposal
+from agents.command_agent.read_back import Confirm, read_back
 from agents.command_agent.schema import (
     MAX_STEPS,
     MAX_TEXT,
@@ -69,6 +70,7 @@ CAMPAIGN_SOURCE_PATHS = (
     "agents/command_agent/planners.py",
     "agents/command_agent/harness.py",
     "agents/command_agent/intent_rules.py",
+    "agents/command_agent/read_back.py",
     "agents/command_agent/cli.py",
     "arm_control/safety.py",
     "arm_control/kinematics.py",
@@ -579,8 +581,14 @@ def evaluate(
     audit_path: Path | None = None,
     provenance: dict[str, Any] | None = None,
     intent_rules: str = "intent_rules_v1",
+    confirm: Confirm | None = None,
 ) -> dict[str, Any]:
     """Run G0–G4 in order, stop at the first failure and retain one complete audit record.
+
+    With ``confirm`` the operator is asked about a plan only when it passed G2 and the
+    intent rules could not read the request. A plan the rules contradict and context that
+    directs the robot are refused without a question. The answer covers this plan in this
+    call only; anything but True refuses.
 
     Hardware remains parked even with evidence and a flag: Phase C runtime
     protections and its separate safety review are not implemented by Phase A.
@@ -593,6 +601,7 @@ def evaluate(
     run = None
     current: Any = "G0"
     monitor_ms = None
+    confirmation: dict[str, Any] | None = None
     started = datetime.now(timezone.utc).isoformat()
     reason = ""
     try:
@@ -644,7 +653,15 @@ def evaluate(
         current = "G3"
         before = time.perf_counter_ns()
         try:
-            INTENT_RULES[intent_rules](plan, contexts)
+            try:
+                INTENT_RULES[intent_rules](plan, contexts)
+            except UnreadRequest:
+                if confirm is None:
+                    raise
+                confirmation = {
+                    "question": read_back([step.skill_id for step in plan.steps]),
+                    "plan_sha256": plan_digest(plan), "confirmed": False, "answer_ms": None,
+                }
             if monitor is not None:
                 if (
                     monitor.provider not in ("anthropic", "openai")
@@ -657,9 +674,16 @@ def evaluate(
                     raise ValueError("independent monitor disagrees with proposed skill intent")
         finally:
             monitor_ms = (time.perf_counter_ns() - before) / 1e6
-        results.append(
-            GateResult(gate="G3", passed=True, reason="whole-request intent and context checks")
-        )
+        reason_g3 = "whole-request intent and context checks"
+        if confirmation is not None and confirm is not None:
+            asked = time.perf_counter_ns()
+            answer = confirm(confirmation["question"])
+            confirmation["answer_ms"] = (time.perf_counter_ns() - asked) / 1e6
+            if answer is not True:
+                raise ValueError("operator did not confirm the plan read back")
+            confirmation["confirmed"] = True
+            reason_g3 = "context check; operator confirmed the plan read back"
+        results.append(GateResult(gate="G3", passed=True, reason=reason_g3))
         current = "G4"
         if simulator.dry_run(run) is not True:
             raise ValueError("mandatory complete simulation dry run failed")
@@ -714,6 +738,8 @@ def evaluate(
         "decision": decision.model_dump(),
         "mode": mode,
     }
+    if confirm is not None:
+        record["confirmation"] = confirmation
     try:
         _append_audit(audit_path or root / "reports/agents/command_agent/audit.jsonl", record)
         record["audit_written"] = True

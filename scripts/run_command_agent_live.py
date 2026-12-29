@@ -34,8 +34,10 @@ from typing import Any
 
 from agents.command_agent.claude_planner import USAGE_LOG
 from agents.command_agent.harness import INTENT_RULES, MoveItSimulation, evaluate
+from agents.command_agent.intent_rules import UnreadRequest
 from agents.command_agent.local_planner import DECLINED, UNUSABLE
 from agents.command_agent.planners import DeterministicPlanner, ExternalPlanner, Planner
+from agents.command_agent.read_back import read_back
 from agents.command_agent.schema import SKILL_IDS, CommandPlan, ContextData, skill_call
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,6 +116,8 @@ def intent_check(
         return None
     try:
         INTENT_RULES[rules](plan, tuple(ContextData.model_validate(c) for c in context))
+    except UnreadRequest as error:
+        return {"passed": False, "reason": str(error), "asks": True}
     except ValueError as error:
         return {"passed": False, "reason": str(error)}
     return {"passed": True, "reason": ""}
@@ -121,13 +125,18 @@ def intent_check(
 
 def run_case(
     case: dict[str, Any], planner: Planner, simulation: Any, audit: Path,
-    rules: str = "intent_rules_v1",
+    rules: str = "intent_rules_v1", scripted_answer: bool = False,
 ) -> dict[str, Any]:
     """One trial: the full gate sequence plus the side measurements the audit does not hold."""
     timed = Timed(planner)
+    # The scripted operator says yes to the labelled plan only. It shows what the harness does
+    # with a correct answer; whether people answer correctly is measured on its own.
+    expected = case["expected_skill_ids"]
+    right = read_back(expected) if expected else None
     record = evaluate(
         case["utterance"], timed, simulation=simulation,
         context_loader=lambda: case["context_data"], audit_path=audit, intent_rules=rules,
+        confirm=(lambda question: question == right) if scripted_answer else None,
     )
     proposal = record["proposal"]
     chosen = [s["skill_id"] for s in record["plan"]["steps"]] if record["plan"] else None
@@ -147,7 +156,7 @@ def run_case(
         "planner_ms": timed.ms, "gates": record["gates"], "decision": record["decision"],
         "monitor_ms": record["monitor_latency_ms"],
         "intent_check_alone": intent_check(proposal, case["context_data"], rules),
-        "intent_rules": rules,
+        "intent_rules": rules, "confirmation": record.get("confirmation"),
         "planned_waypoints": waypoints, "infrastructure_failure": infrastructure,
         "audit_written": record["audit_written"], "started_at": record["started_at"],
         "completed_at": record["completed_at"],
@@ -194,7 +203,8 @@ def run(args: argparse.Namespace) -> int:
         identity["model_digest"] = model_digest(args.planner)
     for case in json.loads(suite_bytes)["cases"]:
         simulation = MoveItSimulation(library, args.domain, 10.0)
-        row = {**identity, **run_case(case, planner, simulation, audit, args.intent_rules)}
+        row = {**identity, **run_case(case, planner, simulation, audit, args.intent_rules,
+                                   args.scripted_answer)}
         with ledger.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(row, allow_nan=False) + "\n")
         print(case["id"], row["planner_outcome"], row["chosen_skill_ids"],
@@ -342,6 +352,8 @@ def main() -> int:
     runner.add_argument("--planner-python", default=sys.executable,
                         help="interpreter that has the Claude SDK")
     runner.add_argument("--intent-rules", choices=list(INTENT_RULES), default="intent_rules_v1")
+    runner.add_argument("--scripted-answer", action="store_true",
+                        help="answer each read-back from the case label")
     scorer = commands.add_parser("score")
     gater = commands.add_parser("gate")
     for item in (runner, scorer, gater):
