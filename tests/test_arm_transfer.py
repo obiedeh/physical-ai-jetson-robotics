@@ -266,5 +266,5 @@ def test_heavy_arm_replay_links_match_the_arm() -> None:
     for index in range(0, replay["steps"], 10):
         origins = chain.joint_frames(replay["joints"]["positions"][index], "simulation")[1]
         for joint in range(6):
-            np.testing.assert_allclose(
-                origins[joint], replay["bodies"][f"J{joint + 1}_link"]["position"][index], atol=1e-3)
+            link = replay["bodies"][f"J{joint + 1}_link"]["position"][index]
+            np.testing.assert_allclose(origins[joint], link, atol=1e-3)
