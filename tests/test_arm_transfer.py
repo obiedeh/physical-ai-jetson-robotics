@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -160,3 +161,17 @@ def test_grip_totals_come_from_their_runs() -> None:
         if run["placed"]:
             assert run["part_off_mark_mm"] <= 60 and run["part_lean_deg"] <= 10
             assert any(grip["lifted"] for grip in run["grip_events"])
+
+
+def test_a_scene_reset_moves_the_start_but_a_knock_does_not() -> None:
+    spec = importlib.util.spec_from_file_location("transfer_cli", ROOT / "scripts" / "transfer_synria_task.py")
+    assert spec and spec.loader
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+    cup = np.zeros((40, 3))
+    cup[10:, 0] = 0.08
+    command = np.where(np.arange(40) >= 30, 0.02, 0.0)
+    still, moving = np.zeros((40, 6)), np.arange(40)[:, None] * np.full((1, 6), 0.05)
+    np.testing.assert_allclose(cli.after_reset(cup, still, command)[:, 0], 0.08)
+    np.testing.assert_allclose(cli.after_reset(cup, moving, command), cup)
+    np.testing.assert_allclose(cli.after_reset(cup, still, np.full(40, 0.02)), cup)
