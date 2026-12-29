@@ -14,7 +14,8 @@ size, with a 47 kg steel part in place of the cup. It follows the
 | Part | cup, 41 mm across | 0.5 kg, 83 mm | **47 kg**, 165 mm |
 | Maker's rated payload | | 12.5 kg | 210 kg |
 | Takes that fit | | 25 of 25 | **24 of 25** |
-| Placed, simulated gripper and part | 21 of the same 24 | 17 of 25 | **17 of 24** |
+| Placed, simulated gripper and part | 21 of the same 24 | 17 of 25 | 17 of 24 |
+| Placed, clear of the arm, the table and every force limit | | 17 of 25 | **13 of 24** |
 
 The UR10e column is its run with the path 10 mm higher. The Synria column is the operator's own result by
 the same rule.
@@ -36,6 +37,8 @@ the same rule.
   takes the plain weight is the figure nearest its limit.
 - The shortest time covers only the takes that fit. FANUC's catalogue gives no top speed for the tool, so
   2 m/s was chosen. It sets the pace in 18 of the 24 takes at 4x.
+- 5x was the first size played under physics, on take 18. The gripper touched the arm there too, and
+  4x was chosen because more takes fit.
 - The one-page answer is the [fit card](fit_card.html).
 
 ## With a simulated gripper and part
@@ -52,7 +55,11 @@ UR10e: the smallest 5 mm step that keeps the fingers above the table in every ta
 
 - **The first grip lifted the 47 kg part in all 24 runs**, and no run touched the table.
 - **The gripper hit the arm's own J3 casting in 5 runs** (14, 17, 20, 21 and 23). The wrist folds back that
-  far to repeat the operator's hand angle. The reach and speed study does not look for this.
+  far to repeat the operator's hand angle. Four of the five still placed the part, which a real cell would
+  not accept. The reach and speed study does not look for this.
+- **The contact is not an artefact of the model's simplified shape.** The model wraps each link in one
+  convex shell. Repeated with a much closer shape, all five runs still touch
+  ([check](self_contact_check.json)). It does depend on the chosen gripper, whose palm is 35 cm wide.
 - **In 16 runs the gripper stayed clear of the table and the arm, and every joint stayed below the
   model's force limit.** 13 of them placed the part, with at most 1.3 mm of tool error and 36% of a limit.
 - The other three runs at a limit (9, 10 and 12) all have more than one try, and in each the gripper
@@ -64,15 +71,16 @@ UR10e: the smallest 5 mm step that keeps the fingers above the table in every ta
 The limits in the arm model are round numbers and are not in FANUC's catalogue. They show that the motion is
 not extreme; they are not a payload result. The payload statement here is the wrist rating above.
 
-The model's default drives let the arm sag about 6 mm under its own weight. The drives here are ten
-times stiffer, a chosen value.
+On the model's default drives the tool runs 5.4 mm off the path in take 18, by the median. The drives here
+are ten times stiffer, a chosen value, which brings that to 0.6 mm.
 
 ## Checks on the model
 
 - Speeds and the 2.655 m reach match FANUC's catalogue RR-2000iC(E)-09a. The links add up to 1,090.6 kg
   against 1,090 kg.
 - Joint 3 is the angle between the two arm sections, as FANUC's driver documentation describes. The
-  catalogue measures it from the horizontal, so the two ranges differ.
+  catalogue measures it from the horizontal, so the two ranges differ. Only the first is checked; by
+  the second, the 24 paths use -59 to 11 degrees.
 
 ## Run it
 
@@ -87,7 +95,8 @@ ISAAC_SIM_PYTHON isaac/arm_transfer/play.py --grip --arm config/fanuc_r2000ic_21
 ```
 
 The arm model is not in this repository. It is `Fanuc/r2000ic_210f` in the Isaac Sim 6.2 asset pack
-(CC BY 4.0); FANUC publishes the same arm in its `fanuc_description` repository (Apache-2.0).
+(its folder holds the CC BY 4.0 text, while NVIDIA's asset page names a 3D content sharing agreement for
+FANUC arms, so check the terms for your use); FANUC publishes the same arm in its `fanuc_description` repository (Apache-2.0).
 
 ## Not covered
 

@@ -255,6 +255,8 @@ def test_heavy_arm_runs_support_the_report() -> None:
     clear = [r for r in runs if not r["contact_pairs"] and not r["at_torque_limit"]]
     assert len(clear) == 16 and sum(r["placed"] for r in clear) == 13
     assert max(r["tool_error_mm_max"] for r in clear) < 1.35
+    check = json.loads((HEAVY / "self_contact_check.json").read_text(encoding="utf-8"))["runs"]
+    assert [r["episode"] for r in check if r["contact_pairs"]] == [14, 17, 20, 21, 23]
 
 
 def test_heavy_arm_replay_links_match_the_arm() -> None:
