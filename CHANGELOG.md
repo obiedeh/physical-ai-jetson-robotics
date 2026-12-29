@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-28: Added the answers of three separate agents to the first 88 read-back pairs, as received, with an interim score (`reports/agents/command_agent/read_back_2026-12-28/read_back.json`). Status: partial; one planner has 55 cases left and no person has answered yet.
 - 2026-12-28: Added the first three read-back forms and their key (88 pairs of sentence and question), committed before any reader answered.
 - 2026-12-28: The live-trial runner can continue an interrupted run (`--resume`) without repeating a case, and the read-back forms can be extended when a planner finishes later. Added the first 65 read-back trials; `gemma4:e4b` was stopped after 5 of 60 cases to free memory for training.
 - 2026-12-28: Added the 60 new commands for the read-back test (`reports/agents/command_agent/read_back_2026-12-28/suite.json`), committed as received and before any trial.
