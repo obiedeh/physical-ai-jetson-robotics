@@ -19,8 +19,9 @@ current public claims.
   URDF approximation, "in reach" is a radius band rather than an IK solve, and
   the overlap check uses bounding boxes ([report](omniverse_twin/README.md)).
 - That a physical UR10e, or any other larger arm, can do the Synria cup task.
-  The transfer covers reach, speed and the arm's own clearance in simulation;
-  grip, payload, cell collisions and safety are not covered
+  In simulation 17 of 25 takes placed the part, but in 19 the arm reached a
+  torque limit pressing on the table. The gripper, weight and friction are
+  chosen values; cell collisions and safety are not covered
   ([report](arm_transfer/README.md)).
 - Sustained thermal and safety validation. The committed Thor benchmark and Orin
   day-one probes are short runs, not thermal soak or safety qualification.

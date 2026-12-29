@@ -7,7 +7,7 @@
 tries each one at a grid of task sizes, distances and directions, and writes the counts, the
 recommended station, the typical and the hardest take, and a one-page fit card. ``plan`` solves
 one saved take at one station and writes the arm's joint path for isaac/arm_transfer/play.py.
-``takes`` writes every take of a session as JSON. ``showcase`` thins the recording play.py writes. No command here moves a robot.
+``takes`` writes every take of a session as JSON. ``tally`` totals the gripper runs. ``showcase`` thins the recording play.py writes. No command here moves a robot.
 """
 
 # ruff: noqa: E501
@@ -238,6 +238,36 @@ def showcase(args: argparse.Namespace) -> None:
     print(args.out.name, args.out.stat().st_size, "bytes")
 
 
+def tally(args: argparse.Namespace) -> None:
+    """Gather the ``--grip`` runs of play.py into one record with its totals."""
+    rows = []
+    for path in sorted(args.runs.glob("run_*.json")):
+        if path.name.endswith(".report.json"):
+            continue
+        run = json.loads(path.read_text(encoding="utf-8"))
+        rows.append({"episode": run["episode"], **run["outcome"],
+                     "at_torque_limit": run["outcome"]["joint_torque_share_max"] >= 0.99,
+                     "touched_surface": any("Surface" in e["body"] for e in run["events"]),
+                     "grip_events": run["grips"], "git_commit": run["provenance"]["git_commit"],
+                     "git_dirty": run["provenance"]["git_dirty"], "recording_sha256": sha256(path)})
+    if not rows:
+        raise SystemExit("no runs found")
+
+    def count(chosen: list[dict[str, Any]]) -> dict[str, int]:
+        return {"takes": len(chosen), "placed": sum(r["placed"] for r in chosen),
+                "shown_placed": sum(r["shown_placed"] for r in chosen),
+                "first_grip_lifted": sum(r["first_grip_lifted"] for r in chosen),
+                "at_torque_limit": sum(r["at_torque_limit"] for r in chosen),
+                "placed_below_torque_limit": sum(r["placed"] and not r["at_torque_limit"] for r in chosen),
+                "touched_surface": sum(r["touched_surface"] for r in chosen)}
+
+    report = {"grip": run["grip"], "scene": {k: run["scene"][k] for k in ("scale", "distance_m", "yaw_deg")},
+              "all": count(rows), "one_grip": count([r for r in rows if r["grips"] == 1]),
+              "several_grips": count([r for r in rows if r["grips"] > 1]), "runs": rows}
+    args.out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({k: report[k] for k in ("all", "one_grip", "several_grips")}, indent=1))
+
+
 def main() -> None:
     """Parse the command and run it."""
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
@@ -258,6 +288,10 @@ def main() -> None:
     d.add_argument("dataset", type=Path)
     d.add_argument("--out", type=Path, required=True)
     d.set_defaults(run=takes)
+    e = sub.add_parser("tally")
+    e.add_argument("runs", type=Path)
+    e.add_argument("--out", type=Path, required=True)
+    e.set_defaults(run=tally)
     c = sub.add_parser("showcase")
     c.add_argument("replay", type=Path)
     c.add_argument("--every", type=int, default=4)

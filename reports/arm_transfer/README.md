@@ -37,6 +37,33 @@ Contacts are the arm's links against each other and against the work surface. A 
 the surface raised 0.35 m into the path did record contacts, so the count of zero is not a
 detector that never fires.
 
+## With a gripper and a real part to hold
+
+The runs above only carry the part's recorded position along. Here a plain two-finger gripper
+closes when the operator closed, and the part is a solid body held by friction alone. All 25
+takes were played at 2x and at the pace they were shown, from one commit
+([every run](grip_runs.json)).
+
+| Takes | UR10e placed the part | Operator placed it, same rule | Arm reached a torque limit |
+|---|---|---|---|
+| One pick and place (11) | 10 | 10 | 7 |
+| With a second or later try (14) | 7 | 12 | 12 |
+| All (25) | **17** | 22 | **19** |
+
+- **The table contact is the main finding.** In 20 of 25 runs a finger touches the table, and in
+  19 the arm reaches a joint torque limit. A real arm would probably stop there. Six runs placed
+  the part without reaching a limit. Next step: carry the path slightly higher, or use shorter
+  or compliant fingertips.
+- **Second tries transfer poorly.** The arm repeats the operator's correction, but the part is
+  not where the operator's was. Following the part would need a camera; this is a replay.
+- Placed means picked up at least once, let go, upright within 10 degrees and within 60 mm of the
+  mark (the cup mark's 30 mm tolerance, scaled).
+- The gripper is built from boxes and is not any maker's: 140 mm opening, 125 N per finger. The
+  part is a 0.5 kg cylinder of the cup's scaled size, 83 mm across and 140 mm tall, friction 0.6.
+  All of these are chosen, not measured, and none was varied.
+- `replay_grip_take18.json` is the middle one-try take by speed, a rule set before the runs. It
+  places the part and touches the table.
+
 ## Why the path and not the joint angles
 
 Both arms have six joints, but the links differ, so the same angles put the gripper somewhere
@@ -67,17 +94,20 @@ ISAAC_SIM_PYTHON isaac/arm_transfer/play.py --plan plan.json \
 ```
 
 The robot model is not in this repository; get it from the maker or the Isaac Sim asset pack.
-Another six-joint arm needs its own file like `config/ur10e_arm.json`.
+For the gripper runs, write the takes with `takes`, plan each, add `--grip` to `play.py`, and total
+them with `tally`. Another six-joint arm needs its own file like `config/ur10e_arm.json`.
 
 ## Files
 
 - `study.json`, `study_rows.csv`: totals, and all 2,800 rows behind them.
 - `take_typical.json`, `take_hardest.json`: the two takes, ranked by speed used at the 2x station.
-- `replay_*.json`: the three physics runs, one row in four; each names the full recording's hash.
+- `replay_typical_*.json`, `replay_hardest_*.json`, `replay_grip_take18.json`: physics runs, one
+  row in four; each names the full recording's hash.
+- `grip_runs.json`: totals and every run with the gripper.
 
 ## Not covered
 
-- The part, the grip and any weight. The part's position is the one recorded with the Synria arm.
+- Any real gripper or part. The grip runs use one chosen gripper, weight and friction.
 - Collisions with a machine, guards or people, and any safety assessment.
 - Joint acceleration limits, which the maker does not publish.
 - The takes come from a real leader arm driving a simulated Synria, not the physical follower.
