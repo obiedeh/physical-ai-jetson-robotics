@@ -134,3 +134,10 @@ def test_forms_hide_the_key_and_never_repeat_a_sentence(tmp_path: Path) -> None:
         form = json.loads(path.read_text())
         assert all(set(i) == {"item", "sentence", "question"} for i in form)
         assert len({i["sentence"] for i in form}) == len(form)
+    before = {p.name: p.read_text() for p in tmp_path.glob("reader_form_*.json")}
+    late = {"case_id": "a", "chosen_skill_ids": ["cup_return", "pick_cup"]}
+    (tmp_path / "trials.jsonl").write_text(json.dumps(row) + "\n" + json.dumps(late) + "\n")
+    score_read_back.build(tmp_path)
+    after = json.loads((tmp_path / "reader_key.json").read_text())
+    assert after[:3] == key and [i["plan"] for i in after[3:]] == [late["chosen_skill_ids"]]
+    assert all((tmp_path / name).read_text() == text for name, text in before.items())

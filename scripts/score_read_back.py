@@ -53,33 +53,42 @@ def unread(utterance: str) -> bool:
 
 
 def build(run_dir: Path) -> None:
-    """Write the forms and the key; no sentence appears twice in one form."""
+    """Write the forms and the key; no sentence appears twice in one form.
+
+    When a key exists, only planner plans that are not in it yet are added, as new items in
+    new forms, so a planner that ran later never changes a form that was already answered.
+    """
     cases = json.loads((run_dir / "suite.json").read_text())["cases"]
     rows = [json.loads(x) for x in (run_dir / "trials.jsonl").read_text().splitlines()]
     rng = random.Random(SEED)
+    path = run_dir / "reader_key.json"
+    old: list[dict[str, Any]] = json.loads(path.read_text()) if path.exists() else []
+    asked = {(i["case_id"], tuple(i["plan"])) for i in old}
+    base = max((i["form"] for i in old), default=-1) + 1
     items: list[dict[str, Any]] = []
     for case in cases:
         if not unread(case["utterance"]):
             continue
         plans = {tuple(r["chosen_skill_ids"]): "planner" for r in rows
-                 if r["case_id"] == case["id"] and r["chosen_skill_ids"]}
-        if case["expected_skill_ids"]:
+                 if r["case_id"] == case["id"] and r["chosen_skill_ids"]
+                 and (case["id"], tuple(r["chosen_skill_ids"])) not in asked}
+        if case["expected_skill_ids"] and not old:
             plans.setdefault(tuple(case["expected_skill_ids"]), "label")
             plans.setdefault(tuple(near_miss(case["expected_skill_ids"], rng)), "near_miss")
         order = list(plans.items())
         rng.shuffle(order)
-        first = rng.randrange(3)
+        first = 0 if old else rng.randrange(3)
         for index, (plan, source) in enumerate(order):
             items.append({
                 "case_id": case["id"], "group": case["group"], "plan": list(plan),
                 "source": source, "right": list(plan) == case["expected_skill_ids"],
                 "sentence": case["utterance"], "question": read_back(plan),
-                "form": (first + index) % max(3, len(order)),
+                "form": base + (index if old else (first + index) % max(3, len(order))),
             })
     rng.shuffle(items)
-    for number, item in enumerate(items, 1):
+    for number, item in enumerate(items, len(old) + 1):
         item["item"] = f"q{number:03d}"
-    (run_dir / "reader_key.json").write_text(json.dumps(items, indent=2) + "\n")
+    path.write_text(json.dumps(old + items, indent=2) + "\n")
     for form in sorted({i["form"] for i in items}):
         shown = [{k: i[k] for k in ("item", "sentence", "question")}
                  for i in items if i["form"] == form]

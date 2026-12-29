@@ -50,3 +50,14 @@ Also reported: how many valid commands need a question, since each one costs the
 
 Agents standing in for operators are not operators: they do not tire, rush or skim. A pass here supports
 a test with people and does not replace one.
+
+## Amendment 1, 2026-12-28, before any form was built or read
+
+Known at this point: all 60 `qwen3:1.7b` trials and their routing. No reader had answered anything.
+
+- `gemma4:e4b` was started beside the other planner and stopped before its first trial because the host ran
+  short of memory. It was started again and stopped after 5 of 60 cases because another job needed the
+  memory. It continues at the sixth case when the host is free (`--resume`); no case is repeated.
+- The reading test starts with the plans available now: the 60 trials of `qwen3:1.7b`, the first 5 of
+  `gemma4:e4b`, the labelled plans and the near misses. Plans that `gemma4:e4b` adds later go into new
+  forms for new readers. Targets, seed and rules are unchanged, and both parts are counted together.

@@ -170,8 +170,12 @@ def run(args: argparse.Namespace) -> int:
     library = inputs / "skill_library.json"
     ledger = args.run_dir / "trials.jsonl"
     done = [json.loads(x) for x in ledger.read_text().splitlines()] if ledger.exists() else []
-    if any(row["planner"] == args.planner for row in done):
+    cases = json.loads(suite_bytes)["cases"]
+    finished = [row["case_id"] for row in done if row["planner"] == args.planner]
+    if finished and not args.resume:
         raise SystemExit(f"{args.planner} already has trials in this ledger")
+    if finished != [case["id"] for case in cases[: len(finished)]]:
+        raise SystemExit("cannot resume: the ledger is not a prefix of this suite")
     status = subprocess.run(["git", "status", "--porcelain", "--", "agents", "scripts",
                              str(inputs / "suite.json"), str(args.run_dir / "PROTOCOL.md"),
                              str(library)], cwd=ROOT, capture_output=True, text=True, check=True)
@@ -201,7 +205,7 @@ def run(args: argparse.Namespace) -> int:
             if error.returncode not in (DECLINED, UNUSABLE):
                 raise
         identity["model_digest"] = model_digest(args.planner)
-    for case in json.loads(suite_bytes)["cases"]:
+    for case in cases[len(finished):]:
         simulation = MoveItSimulation(library, args.domain, 10.0)
         row = {**identity, **run_case(case, planner, simulation, audit, args.intent_rules,
                                    args.scripted_answer)}
@@ -354,6 +358,8 @@ def main() -> int:
     runner.add_argument("--intent-rules", choices=list(INTENT_RULES), default="intent_rules_v1")
     runner.add_argument("--scripted-answer", action="store_true",
                         help="answer each read-back from the case label")
+    runner.add_argument("--resume", action="store_true",
+                        help="continue an interrupted run at the next case; repeats nothing")
     scorer = commands.add_parser("score")
     gater = commands.add_parser("gate")
     for item in (runner, scorer, gater):
