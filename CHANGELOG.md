@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-28: Added the first three read-back forms and their key (88 pairs of sentence and question), committed before any reader answered.
 - 2026-12-28: The live-trial runner can continue an interrupted run (`--resume`) without repeating a case, and the read-back forms can be extended when a planner finishes later. Added the first 65 read-back trials; `gemma4:e4b` was stopped after 5 of 60 cases to free memory for training.
 - 2026-12-28: Added the 60 new commands for the read-back test (`reports/agents/command_agent/read_back_2026-12-28/suite.json`), committed as received and before any trial.
 - 2026-12-28: Added a confirmation step to the command agent (`--intent-rules intent_rules_v2 --confirm`). When the intent rules cannot read a request, the plan is read back in fixed words built from its skill IDs and runs in simulation only after a typed "yes" at a terminal. Contradicted plans, flagged context and failed motion checks are still refused without a question. Off by default; Phase B is unchanged. Protocol: `reports/agents/command_agent/read_back_2026-12-28/PROTOCOL.md`. Status: implemented, unmeasured.

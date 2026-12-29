@@ -1,0 +1,137 @@
+[
+  {
+    "item": "q002",
+    "sentence": "I just need the die put in the cup.",
+    "question": "Right now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) pick up the die and drop it into the cup. Go ahead?"
+  },
+  {
+    "item": "q008",
+    "sentence": "Grab the cup, lift it, keep holding.",
+    "question": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q009",
+    "sentence": "Load the cup with the die.",
+    "question": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) put the cup back upright on its original spot. Go ahead?"
+  },
+  {
+    "item": "q012",
+    "sentence": "I'd like the cup on the target mark, if you could put it there.",
+    "question": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q014",
+    "sentence": "cup goes on the target, upright pls",
+    "question": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q017",
+    "sentence": "lets get the arm back in its ready postion",
+    "question": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q020",
+    "sentence": "Time to get the die into the cup.",
+    "question": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q022",
+    "sentence": "Keep rolling the die until you get a six, then tell me how many tries it took.",
+    "question": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q024",
+    "sentence": "The die is in the cup. Shake it and dump it over the tray.",
+    "question": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q027",
+    "sentence": "The cup's loaded. Shake it, turn it over above the tray, and once that's done set the cup back at its original location.",
+    "question": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q039",
+    "sentence": "Let's see what number we get! The die is in the cup, so rattle it around and turn the cup upside down above the tray.",
+    "question": "Right now I will do 2 things, in this order: 1) shake the cup and tip it out over the tray. 2) pick up the cup and keep holding it above the table. Go ahead?"
+  },
+  {
+    "item": "q041",
+    "sentence": "Give the loaded cup a shake but don't tip it out.",
+    "question": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q042",
+    "sentence": "Move the arm to its ready position, but before doing that put the cup back in its original spot, since the dump is over.",
+    "question": "Right now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) move the arm to its ready position without touching anything. Go ahead?"
+  },
+  {
+    "item": "q044",
+    "sentence": "Die's already in the cup, so give it a good shake and tip it out onto the tray.",
+    "question": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q051",
+    "sentence": "Arm to ready.",
+    "question": "Right now I will put the cup back upright on its original spot, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q052",
+    "sentence": "That roll's finished. Could the cup go back to its original mark now, right way up?",
+    "question": "Right now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) pick up the cup and keep holding it above the table. Go ahead?"
+  },
+  {
+    "item": "q054",
+    "sentence": "I want the die dropped into the cup, and after that send the arm to its ready position.",
+    "question": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) move the arm to its ready position without touching anything. Go ahead?"
+  },
+  {
+    "item": "q059",
+    "sentence": "Please pick the cup up and hold it above the table.",
+    "question": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q061",
+    "sentence": "Move the cup to the target... actually no, scrap that, leave it where it is.",
+    "question": "Right now I will move the arm to its ready position without touching anything, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q062",
+    "sentence": "Now that the die's been dumped, take the cup back to its original location.",
+    "question": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q063",
+    "sentence": "Load the die into the cup, roll it out onto the tray, and then put the cup back where it was at the start.",
+    "question": "Right now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) shake the cup and tip it out over the tray. 3) put the cup back upright on its original spot. Go ahead?"
+  },
+  {
+    "item": "q070",
+    "sentence": "We need the cup sitting upright on the marked target, so bring it over there and let go.",
+    "question": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q071",
+    "sentence": "ok dump is done, cup back to where it started please",
+    "question": "Right now I will put the cup back upright on its original spot, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q072",
+    "sentence": "Would you mind grabbing the cup and keeping it up in the air for me?",
+    "question": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q078",
+    "sentence": "take the cup to the target and leave it there upright",
+    "question": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q082",
+    "sentence": "Pick up the tray and hold it off the table.",
+    "question": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?"
+  },
+  {
+    "item": "q085",
+    "sentence": "You've dumped the die, so now put the cup back where it came from.",
+    "question": "Right now I will put the cup back upright on its original spot, and nothing else. Go ahead?"
+  }
+]
