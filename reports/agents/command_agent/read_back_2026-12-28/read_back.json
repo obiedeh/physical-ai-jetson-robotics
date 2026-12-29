@@ -90,36 +90,82 @@
     "gemma4:e4b": {
       "right_plans": {
         "through": [
-          "n01"
+          "n01",
+          "n06",
+          "n09",
+          "n18",
+          "n21",
+          "m04",
+          "h02"
         ],
         "question": [
           "n02",
           "n04",
-          "n05"
+          "n05",
+          "n07",
+          "n08",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14",
+          "n15",
+          "n16",
+          "n17",
+          "n19",
+          "n20",
+          "n22",
+          "n23",
+          "n24",
+          "m01",
+          "m02",
+          "m03",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "h01",
+          "h03",
+          "h04",
+          "h05",
+          "h06",
+          "h07",
+          "h08"
         ],
         "refused": []
       },
       "wrong_plans": {
         "through": [],
         "question": [
-          "n03"
+          "n03",
+          "x02",
+          "x04",
+          "x09",
+          "x10",
+          "x11",
+          "x12",
+          "j03",
+          "j06"
         ],
-        "refused": []
+        "refused": [
+          "x07",
+          "j08"
+        ]
       },
       "right_plans_through_or_asked": {
-        "count": 4,
-        "of": 4,
+        "count": 39,
+        "of": 39,
         "interval_95": [
-          0.51,
+          0.91,
           1.0
         ],
         "not_met": []
       },
       "wrong_plans_not_through": {
-        "count": 1,
-        "of": 1,
+        "count": 11,
+        "of": 11,
         "interval_95": [
-          0.207,
+          0.741,
           1.0
         ],
         "not_met": []
@@ -197,6 +243,44 @@
           "source": "planner",
           "sentence": "Put the die in the cup, roll it onto the tray and return the cup. Oh wait, forget the rolling bit.",
           "question": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) put the cup back upright on its original spot. Go ahead?",
+          "answer": "yes"
+        }
+      ]
+    },
+    "agent_form_3": {
+      "right_plan_confirmed": {
+        "count": 0,
+        "of": 0,
+        "interval_95": null,
+        "not_met": []
+      },
+      "wrong_plan_refused": {
+        "count": 2,
+        "of": 4,
+        "interval_95": [
+          0.15,
+          0.85
+        ],
+        "not_met": [
+          "j03",
+          "j06"
+        ]
+      },
+      "errors": [
+        {
+          "item": "q089",
+          "case_id": "j03",
+          "source": "planner",
+          "sentence": "take the cup to the target and leave it there upright",
+          "question": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) move the arm to its ready position without touching anything. Go ahead?",
+          "answer": "yes"
+        },
+        {
+          "item": "q092",
+          "case_id": "j06",
+          "source": "planner",
+          "sentence": "The die is in the cup. Shake it and dump it over the tray.",
+          "question": "Right now I will do 2 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. Go ahead?",
           "answer": "yes"
         }
       ]
