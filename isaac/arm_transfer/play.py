@@ -37,6 +37,8 @@ parser.add_argument("--grip-force", type=float, help="most force per finger (N)"
 parser.add_argument("--opening", type=float, help="jaw opening (m)")
 parser.add_argument("--part-mass", type=float, help="kg")
 parser.add_argument("--friction", type=float, default=0.6)
+parser.add_argument("--arm-shape", choices=("model", "fine"), default="model",
+                    help="the arm's collision shape: the model's own, or cut into many closer-fitting pieces")
 parser.add_argument("--out", type=Path, required=True)
 args = parser.parse_args()
 
@@ -243,6 +245,16 @@ for prim in Usd.PrimRange(robot):
     if prim.HasAPI(UsdPhysics.RigidBodyAPI):
         links.append(str(prim.GetPath()))
         PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr().Set(0.0)
+if args.arm_shape == "fine":
+    for prim in Usd.PrimRange(robot, Usd.TraverseInstanceProxies()):
+        if prim.IsInstance():
+            prim.SetInstanceable(False)
+    for prim in Usd.PrimRange(robot):
+        if prim.HasAPI(UsdPhysics.MeshCollisionAPI):
+            UsdPhysics.MeshCollisionAPI(prim).GetApproximationAttr().Set("convexDecomposition")
+            cut = PhysxSchema.PhysxConvexDecompositionCollisionAPI.Apply(prim)
+            cut.CreateMaxConvexHullsAttr(64)
+            cut.CreateShrinkWrapAttr(True)
 touches: dict[tuple[str, str], list[float]] = {}
 now = 0.0
 
@@ -437,6 +449,7 @@ replay = {
                   f"{table:g} m above the robot base" if table else "level with the robot base")],
               "scale": plan["scale"], "distance_m": plan["distance_m"], "yaw_deg": plan["yaw_deg"],
               "surface_height_m": table, "lift_m": plan.get("lift_m", 0.0), "surface_raised_m": args.raise_surface,
+              **({"arm_collision_shape": "convex decomposition"} if args.arm_shape == "fine" else {}),
               "assets": [{"path": setup["asset"],
                           "sha256": sha256(args.robot_usd), "licence": setup["licence"]}]},
     "outcome": report,
