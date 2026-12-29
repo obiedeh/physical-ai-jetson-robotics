@@ -12,30 +12,33 @@
  },
  "all": {
   "takes": 25,
-  "placed": 17,
+  "placed": 18,
   "shown_placed": 22,
-  "first_grip_lifted": 22,
+  "first_grip_lifted": 25,
   "at_torque_limit": 19,
   "placed_below_torque_limit": 6,
-  "touched_surface": 20
+  "touched_surface": 20,
+  "shown_tip_at_or_below_surface": 21
  },
  "one_grip": {
   "takes": 11,
   "placed": 10,
   "shown_placed": 10,
-  "first_grip_lifted": 10,
+  "first_grip_lifted": 11,
   "at_torque_limit": 7,
   "placed_below_torque_limit": 4,
-  "touched_surface": 7
+  "touched_surface": 7,
+  "shown_tip_at_or_below_surface": 7
  },
  "several_grips": {
   "takes": 14,
-  "placed": 7,
+  "placed": 8,
   "shown_placed": 12,
-  "first_grip_lifted": 12,
+  "first_grip_lifted": 14,
   "at_torque_limit": 12,
   "placed_below_torque_limit": 2,
-  "touched_surface": 13
+  "touched_surface": 13,
+  "shown_tip_at_or_below_surface": 14
  },
  "runs": [
   {
@@ -55,6 +58,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.5,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -68,27 +72,28 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "7364f5568e3f9bd080c3275a2d2e61cfc46dc1c737b8dd8d1ab0f11d1f9441ad"
+   "recording_sha256": "4d34ff580e2487a1897c639bef3cfb95430294764d964eeeaec196abc63804b0"
   },
   {
    "episode": 1,
    "pace": 1.0,
    "duration_s": 52.533,
-   "tool_error_mm_median": 0.359,
-   "tool_error_mm_max": 7.151,
-   "joint_speed_share_max": 0.6447,
-   "joint_torque_share_max": 1.0001,
+   "tool_error_mm_median": 0.3,
+   "tool_error_mm_max": 3.759,
+   "joint_speed_share_max": 0.6213,
+   "joint_torque_share_max": 1.0,
    "contact_pairs": 2,
    "grips": 1,
-   "first_grip_lifted": false,
-   "first_set_down_off_shown_mm": 296.3,
+   "first_grip_lifted": true,
+   "first_set_down_off_shown_mm": 11.2,
    "first_set_down_lean_deg": 0.0,
-   "part_off_mark_mm": 34.0,
+   "part_off_mark_mm": 252.0,
    "part_lean_deg": 0.0,
    "placed": false,
    "shown_placed": false,
+   "shown_tip_lowest_mm": -2.4,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -97,14 +102,14 @@
      "open_s": 39.8,
      "released": true,
      "shown_lifted": true,
-     "lifted": false,
-     "off_shown_mm": 296.3,
+     "lifted": true,
+     "off_shown_mm": 11.2,
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "6f7c232bc10de0cb804a703fdbd964530e80b486e7c102b09701d5e926f1b7ce"
+   "recording_sha256": "be0fa033bf52b52b16491c9de35cdb1f42ad13d8e2f229237c4073de00b1c38c"
   },
   {
    "episode": 2,
@@ -123,6 +128,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.6,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -136,9 +142,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "53cf678ec42d32a822f44ad494b847fbc69c44400d6c2da3c89d6b8f443e7860"
+   "recording_sha256": "5e09221795d4d95fe3ca3bcb69a49db878bbd31cccbf5a501461f377b2ae63bd"
   },
   {
    "episode": 3,
@@ -157,6 +163,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.6,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -170,9 +177,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "d37b78954175751aa393a4621befaf375c05810e99d21f74704686e963159f79"
+   "recording_sha256": "5c9369b45192f1640829186ad2c52d4672806873087ce903276aead89ce9374e"
   },
   {
    "episode": 4,
@@ -191,6 +198,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -0.1,
    "at_torque_limit": false,
    "touched_surface": false,
    "grip_events": [
@@ -213,9 +221,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "fada2976a5f458d1662d523cc8155dc6833a8f50d1a2cdea56a36f293c8b4659"
+   "recording_sha256": "80c9744b879ec9f97d8bcd812d900ded1165c0bd39e4cd1335f7c76cfc663fd8"
   },
   {
    "episode": 5,
@@ -234,6 +242,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.4,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -256,9 +265,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "13ab3a5776ef3588487efd88d761496fc61b607585326c455b940975b08ef4e7"
+   "recording_sha256": "8374ba3be2fe275e0e907914508f8827eef761f8e0cc11edb667efa8bbf576e0"
   },
   {
    "episode": 6,
@@ -277,6 +286,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.5,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -290,9 +300,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "208a7f3e6a3b6ba2f11985cccea41dc31b4f8ba5c1c65164a1c5aee98bbc67e7"
+   "recording_sha256": "695edf0075c8451d7f510f074e8553e6d3d826f99b35ae93e844a5d6509eef14"
   },
   {
    "episode": 7,
@@ -311,6 +321,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -1.5,
    "at_torque_limit": false,
    "touched_surface": true,
    "grip_events": [
@@ -333,9 +344,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "1cf7bc5fe12d21e49540584f058fc962dc82ee185df2dc5845c0a193d52a9812"
+   "recording_sha256": "4dc710f0bdbadec0d781668610c9cb3697ce70cf0f82b304783149ceed97abbc"
   },
   {
    "episode": 8,
@@ -354,6 +365,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.4,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -367,9 +379,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "4e8dbff0f751c1d865e3582aac65739c47948068120fe7d8dd412af02c1be91a"
+   "recording_sha256": "67add1e769a659ce38cb0d0379690d5d0a03c5ad0a8ac3c11a4e9d3006a11060"
   },
   {
    "episode": 9,
@@ -388,6 +400,7 @@
    "part_lean_deg": 134.6,
    "placed": false,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.4,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -428,9 +441,9 @@
      "lean_deg": 66.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "eb8a1954a70b5fd40d944ddcdbdd36c8ab97c4fe45c8aabda9d3947e74575e8f"
+   "recording_sha256": "3b69f58ae069e186158d0393083c9663c5ff05c284abc946db3a5160478d40d3"
   },
   {
    "episode": 10,
@@ -449,6 +462,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -3.5,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -480,9 +494,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "a7c97344363a54babea9b89c3163573555f0a0b2d8d6c89bea3b47c3f297067e"
+   "recording_sha256": "5254aa9258c829fc671069b90959a6143698647fc47cb8bbe46c8eee97d38410"
   },
   {
    "episode": 11,
@@ -501,6 +515,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.8,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -523,9 +538,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "11cf63cc9ae65d498530f5d049461719f509a52651a8bd422e74eabe345e74d3"
+   "recording_sha256": "bfe4f43e42169b1b5cb8f996f0529bb81ac81b329c59ee9759c7c5170c9f9422"
   },
   {
    "episode": 12,
@@ -544,6 +559,7 @@
    "part_lean_deg": 0.0,
    "placed": false,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -3.2,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -566,27 +582,28 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "ae037f07b40e672166962f4fd2b9ddaf3208aa904d0e70030bfc51cf30651c8a"
+   "recording_sha256": "972e87684af007ec48a540e0adce0e5aff1e6412162ece616aea4991976f843d"
   },
   {
    "episode": 13,
    "pace": 1.0,
    "duration_s": 59.2,
-   "tool_error_mm_median": 0.31,
-   "tool_error_mm_max": 4.156,
-   "joint_speed_share_max": 0.3328,
+   "tool_error_mm_median": 0.36,
+   "tool_error_mm_max": 4.39,
+   "joint_speed_share_max": 0.3628,
    "joint_torque_share_max": 1.0,
    "contact_pairs": 2,
    "grips": 2,
-   "first_grip_lifted": false,
-   "first_set_down_off_shown_mm": 151.6,
+   "first_grip_lifted": true,
+   "first_set_down_off_shown_mm": 6.9,
    "first_set_down_lean_deg": 0.0,
-   "part_off_mark_mm": 59.5,
-   "part_lean_deg": 90.0,
-   "placed": false,
+   "part_off_mark_mm": 49.3,
+   "part_lean_deg": 0.0,
+   "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.4,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -595,8 +612,8 @@
      "open_s": 30.53,
      "released": true,
      "shown_lifted": true,
-     "lifted": false,
-     "off_shown_mm": 151.6,
+     "lifted": true,
+     "off_shown_mm": 6.9,
      "lean_deg": 0.0
     },
     {
@@ -605,13 +622,13 @@
      "released": true,
      "shown_lifted": true,
      "lifted": true,
-     "off_shown_mm": 23.0,
-     "lean_deg": 90.0
+     "off_shown_mm": 26.8,
+     "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "b907c886cb7e57e6e7eb36c6211b2c937459af844300939f6fce31d25f25ba54"
+   "recording_sha256": "5e5a8e3e0e2150bee57e33355d0a4f3db80b09ac2898dfbafa172f381090b049"
   },
   {
    "episode": 14,
@@ -630,6 +647,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": 16.1,
    "at_torque_limit": false,
    "touched_surface": false,
    "grip_events": [
@@ -643,9 +661,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "c4a5aa96fcd8c3d1e848c31f107a72f5d5a4c7a5dff1ae115ab4588bd919e942"
+   "recording_sha256": "94313909ff2f1fbe2ea3b623a2800df73b0643de6efa7f667bf7c6270cacd34d"
   },
   {
    "episode": 15,
@@ -664,6 +682,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": 18.9,
    "at_torque_limit": false,
    "touched_surface": false,
    "grip_events": [
@@ -677,9 +696,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "c98044b461bd82d2f57ca0be38aec3feca3ebe5c5abbde3e4425c8b77913b092"
+   "recording_sha256": "849520452830b212b2297f7b0c3e99b2a85cac9e528c10862b45911afd64caf9"
   },
   {
    "episode": 16,
@@ -698,6 +717,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": 36.5,
    "at_torque_limit": false,
    "touched_surface": false,
    "grip_events": [
@@ -711,9 +731,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "cfbe1f534036c8a77fcde11a1a93c318777b883db7591a0e45de5c55120ab1ac"
+   "recording_sha256": "a10a77251badde5a62b358aff389bc18f7f60853d71453ef5249c7e13067f928"
   },
   {
    "episode": 17,
@@ -732,6 +752,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": 15.1,
    "at_torque_limit": false,
    "touched_surface": false,
    "grip_events": [
@@ -745,9 +766,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "a182ba1bf25878177d07eaec0876407cbf5c80d58554bc280eee2e81a70c30aa"
+   "recording_sha256": "3dea7232cf366bbf75e130fee1c5e7f14a80c0e1f00acae7400084ceacaa218b"
   },
   {
    "episode": 18,
@@ -766,6 +787,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.5,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -779,27 +801,28 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "4020919485f73fdca1fb522baf7c1685e108851d8b7636371c2ac4790f0016f7"
+   "recording_sha256": "ba7451a20135708e554752eed66f5b3a3305b4187eaa6cf996c4ff410259d267"
   },
   {
    "episode": 19,
    "pace": 1.0,
    "duration_s": 57.933,
-   "tool_error_mm_median": 0.476,
-   "tool_error_mm_max": 74.492,
-   "joint_speed_share_max": 0.4879,
-   "joint_torque_share_max": 1.0007,
+   "tool_error_mm_median": 0.405,
+   "tool_error_mm_max": 5.787,
+   "joint_speed_share_max": 0.4711,
+   "joint_torque_share_max": 1.0,
    "contact_pairs": 2,
    "grips": 2,
    "first_grip_lifted": true,
-   "first_set_down_off_shown_mm": 183.9,
-   "first_set_down_lean_deg": 90.0,
-   "part_off_mark_mm": 97.7,
-   "part_lean_deg": 90.0,
+   "first_set_down_off_shown_mm": 21.0,
+   "first_set_down_lean_deg": 0.0,
+   "part_off_mark_mm": 131.7,
+   "part_lean_deg": 0.0,
    "placed": false,
    "shown_placed": false,
+   "shown_tip_lowest_mm": -2.4,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -809,22 +832,22 @@
      "released": true,
      "shown_lifted": true,
      "lifted": true,
-     "off_shown_mm": 183.9,
-     "lean_deg": 90.0
+     "off_shown_mm": 21.0,
+     "lean_deg": 0.0
     },
     {
      "close_s": 32.8,
      "open_s": 51.47,
      "released": true,
      "shown_lifted": true,
-     "lifted": true,
-     "off_shown_mm": 361.7,
-     "lean_deg": 90.0
+     "lifted": false,
+     "off_shown_mm": 199.5,
+     "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "107b291503c4b4c8cc6306c4c5ecac9e44bdeb5090d54d048fe70af603dfa662"
+   "recording_sha256": "5a832605080b5d07630946a0ecdd398b5a6a758e8017b3eca6e392bec38de8e5"
   },
   {
    "episode": 20,
@@ -843,6 +866,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.5,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -865,9 +889,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "5ab0b0da904bcdaf844c6ff608189823e711c3022fe3ad7c2d89549bc7278786"
+   "recording_sha256": "2e7ff407f5ff1c825896344703d047866911798194a61512449ced68c1c09d16"
   },
   {
    "episode": 21,
@@ -886,6 +910,7 @@
    "part_lean_deg": 0.0,
    "placed": true,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.4,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -908,9 +933,9 @@
      "lean_deg": 0.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "1e8467ef143cfc9a79eac6c02e2b9638b023703120c7aca38b41fafd076b51c5"
+   "recording_sha256": "42360096ca07e22813d293668fd9221ea11aaadfe7e1cb0dd023f299729ae6b4"
   },
   {
    "episode": 22,
@@ -929,6 +954,7 @@
    "part_lean_deg": 90.0,
    "placed": false,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -2.6,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -951,9 +977,9 @@
      "lean_deg": 90.0
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "f6fdc569ab2fd642e5655f868243dcc0e10a37e3d2d722bcc62e101d7b0790ea"
+   "recording_sha256": "8a427cdb84d7d929a284a80bccb80e5ea04becc0812c2b9d1529e2a6631003aa"
   },
   {
    "episode": 23,
@@ -972,6 +998,7 @@
    "part_lean_deg": 108.8,
    "placed": false,
    "shown_placed": true,
+   "shown_tip_lowest_mm": -3.3,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -994,27 +1021,28 @@
      "lean_deg": 80.6
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "72819806f2232baf01a5b92b8f4b6c980d186a580ea0f4ebb7fc6b5724f2a5ee"
+   "recording_sha256": "76a539c2725ea785c4ae07fdc722dab578d7e29cf0e373460d28bf1acd50d7f2"
   },
   {
    "episode": 24,
    "pace": 1.0,
    "duration_s": 119.6,
-   "tool_error_mm_median": 0.238,
-   "tool_error_mm_max": 24.909,
-   "joint_speed_share_max": 0.9065,
-   "joint_torque_share_max": 1.0003,
-   "contact_pairs": 1,
+   "tool_error_mm_median": 0.189,
+   "tool_error_mm_max": 16.309,
+   "joint_speed_share_max": 1.0,
+   "joint_torque_share_max": 1.0004,
+   "contact_pairs": 3,
    "grips": 3,
-   "first_grip_lifted": false,
-   "first_set_down_off_shown_mm": 990.3,
-   "first_set_down_lean_deg": 0.0,
-   "part_off_mark_mm": 446.7,
-   "part_lean_deg": 0.0,
+   "first_grip_lifted": true,
+   "first_set_down_off_shown_mm": 36.6,
+   "first_set_down_lean_deg": 7.0,
+   "part_off_mark_mm": 464.8,
+   "part_lean_deg": 77.6,
    "placed": false,
    "shown_placed": false,
+   "shown_tip_lowest_mm": -2.5,
    "at_torque_limit": true,
    "touched_surface": true,
    "grip_events": [
@@ -1023,9 +1051,9 @@
      "open_s": 53.47,
      "released": true,
      "shown_lifted": true,
-     "lifted": false,
-     "off_shown_mm": 990.3,
-     "lean_deg": 0.0
+     "lifted": true,
+     "off_shown_mm": 36.6,
+     "lean_deg": 7.0
     },
     {
      "close_s": 110.4,
@@ -1033,7 +1061,7 @@
      "released": true,
      "shown_lifted": false,
      "lifted": false,
-     "off_shown_mm": 964.7,
+     "off_shown_mm": 19.1,
      "lean_deg": 0.0
     },
     {
@@ -1041,14 +1069,14 @@
      "open_s": 119.6,
      "released": false,
      "shown_lifted": true,
-     "lifted": false,
-     "off_shown_mm": 849.4,
-     "lean_deg": 0.0
+     "lifted": true,
+     "off_shown_mm": 73.0,
+     "lean_deg": 77.6
     }
    ],
-   "git_commit": "9943f72bf3955c2d7c91ceecc042bf8d020b2ee8",
+   "git_commit": "be5ad73d08d680e5fbc1f63dae098776022cae50",
    "git_dirty": false,
-   "recording_sha256": "e6fc6e64c19e98754d71e217f82ea9e19e2e6bd9030139b953749b2a762042fa"
+   "recording_sha256": "2521c570ef3b2ae2afdbccfae812f66328773aafd8d1faf2823c349d9f6944ea"
   }
  ]
 }

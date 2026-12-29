@@ -18,7 +18,7 @@ four directions):
 |---|---|---|---|---|---|
 | 1x | 0.5 m | 0 deg | 25 of 25 | 19 s | |
 | 2x | 0.9 m | 180 deg | 25 of 25 | 27 s | |
-| 3x | 1.0 m | 180 deg | 17 of 25 | 36 s | speed, work surface |
+| 3x | 0.6 m | 270 deg | 18 of 25 | 38 s | speed, reach |
 | 4x | 0.9 m | 180 deg | 6 of 25 | 40 s | reach, speed, work surface |
 
 The median hand-shown time was 54 s over all 25 takes. The shortest time covers only the takes
@@ -37,7 +37,7 @@ Contacts are the arm's links against each other and against the work surface. A 
 the surface raised 0.35 m into the path did record contacts, so the count of zero is not a
 detector that never fires.
 
-## With a gripper and a real part to hold
+## With a simulated gripper and part
 
 The runs above only carry the part's recorded position along. Here a plain two-finger gripper
 closes when the operator closed, and the part is a solid body held by friction alone. All 25
@@ -47,22 +47,29 @@ takes were played at 2x and at the pace they were shown, from one commit
 | Takes | UR10e placed the part | Operator placed it, same rule | Arm reached a torque limit |
 |---|---|---|---|
 | One pick and place (11) | 10 | 10 | 7 |
-| With a second or later try (14) | 7 | 12 | 12 |
-| All (25) | **17** | 22 | **19** |
+| With a second or later try (14) | 8 | 12 | 12 |
+| All (25) | **18** | 22 | **19** |
 
-- **The table contact is the main finding.** In 20 of 25 runs a finger touches the table, and in
-  19 the arm reaches a joint torque limit. A real arm would probably stop there. Six runs placed
-  the part without reaching a limit. Next step: carry the path slightly higher, or use shorter
-  or compliant fingertips.
-- **Second tries transfer poorly.** The arm repeats the operator's correction, but the part is
-  not where the operator's was. Following the part would need a camera; this is a replay.
+- **The first grip lifted the part in all 25 runs.** Three of the seven misses are takes where the
+  operator's own cup did not end on the mark.
+- **The table contact is the main finding.** In 20 of 25 runs a finger touches the table, and 19 of
+  those reach a joint torque limit; no other run does. In all 20 the operator's own fingertips
+  were 1.5 to 3.5 mm below the table's height in the recording, by the arm's joint angles. The
+  larger arm repeats that contact with far more force. Six runs placed the part without reaching
+  a limit. Not tried yet: carrying the path slightly higher, or compliant fingertips.
+- **Contact costs accuracy.** The five runs with no table contact stay within 1 mm of the path. The
+  others leave it by 0.9 to 25 mm, and by 102 mm in take 9.
+- **The other four misses all have more than one try.** The arm repeats the operator's correction,
+  but by then the part is not where the operator's was. This is a replay; it does not see the part.
+- In takes 1, 13, 19 and 24 the scene was reset after recording began. The part starts from where
+  it stood after the reset.
 - Placed means picked up at least once, let go, upright within 10 degrees and within 60 mm of the
   mark (the cup mark's 30 mm tolerance, scaled).
 - The gripper is built from boxes and is not any maker's: 140 mm opening, 125 N per finger. The
   part is a 0.5 kg cylinder of the cup's scaled size, 83 mm across and 140 mm tall, friction 0.6.
   All of these are chosen, not measured, and none was varied.
 - `replay_grip_take18.json` is the middle one-try take by speed, a rule set before the runs. It
-  places the part and touches the table.
+  places the part, touches the table and reaches a torque limit.
 
 ## Why the path and not the joint angles
 

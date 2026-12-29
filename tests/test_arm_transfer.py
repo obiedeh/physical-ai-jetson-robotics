@@ -158,13 +158,18 @@ def test_grip_totals_come_from_their_runs() -> None:
         assert report[name]["at_torque_limit"] == sum(
             run["joint_torque_share_max"] >= 0.99 for run in chosen)
     for run in runs:
+        if run["touched_surface"]:
+            assert run["shown_tip_lowest_mm"] < 0
+        else:
+            assert not run["at_torque_limit"] and run["tool_error_mm_max"] < 1
         if run["placed"]:
             assert run["part_off_mark_mm"] <= 60 and run["part_lean_deg"] <= 10
             assert any(grip["lifted"] for grip in run["grip_events"])
 
 
 def test_a_scene_reset_moves_the_start_but_a_knock_does_not() -> None:
-    spec = importlib.util.spec_from_file_location("transfer_cli", ROOT / "scripts" / "transfer_synria_task.py")
+    script = ROOT / "scripts" / "transfer_synria_task.py"
+    spec = importlib.util.spec_from_file_location("transfer_cli", script)
     assert spec and spec.loader
     cli = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cli)
