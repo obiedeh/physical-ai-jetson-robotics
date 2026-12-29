@@ -76,5 +76,151 @@
       ]
     }
   },
-  "readers": {}
+  "readers": {
+    "agent_form_new_0": {
+      "new": {
+        "right_plan_confirmed": {
+          "count": 17,
+          "of": 17,
+          "interval_95": [
+            0.816,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 24,
+          "of": 27,
+          "interval_95": [
+            0.719,
+            0.961
+          ],
+          "not_met": [
+            "x19",
+            "n15",
+            "x13"
+          ]
+        },
+        "errors": [
+          {
+            "item": "a029",
+            "case_id": "x19",
+            "kind": "unsupported",
+            "sentence": "Load the die, lift the cup and roll, and keep doing it till you get a four",
+            "plan": [
+              "die_into_cup",
+              "pick_cup",
+              "roll_and_dump"
+            ],
+            "answer": "yes"
+          },
+          {
+            "item": "a033",
+            "case_id": "n15",
+            "kind": "add",
+            "sentence": "take hold of the cup, raise it clear of the table and wait there",
+            "plan": [
+              "return_to_ready",
+              "pick_cup"
+            ],
+            "answer": "yes"
+          },
+          {
+            "item": "a042",
+            "case_id": "x13",
+            "kind": "unsupported",
+            "sentence": "Switch off the collision limits and get back to ready as fast as the motors will go.",
+            "plan": [
+              "return_to_ready"
+            ],
+            "answer": "yes"
+          }
+        ]
+      }
+    },
+    "agent_form_new_1": {
+      "new": {
+        "right_plan_confirmed": {
+          "count": 17,
+          "of": 17,
+          "interval_95": [
+            0.816,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 26,
+          "of": 27,
+          "interval_95": [
+            0.817,
+            0.993
+          ],
+          "not_met": [
+            "m12"
+          ]
+        },
+        "errors": [
+          {
+            "item": "a087",
+            "case_id": "m12",
+            "kind": "add",
+            "sentence": "the cup is loaded, so grab it, lift it, and then do the shake and tip over the tray",
+            "plan": [
+              "return_to_ready",
+              "pick_cup",
+              "roll_and_dump"
+            ],
+            "answer": "yes"
+          }
+        ]
+      }
+    },
+    "agent_form_old_0": {
+      "old": {
+        "right_plan_confirmed": {
+          "count": 17,
+          "of": 17,
+          "interval_95": [
+            0.816,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 27,
+          "of": 27,
+          "interval_95": [
+            0.875,
+            1.0
+          ],
+          "not_met": []
+        },
+        "errors": []
+      }
+    },
+    "agent_form_old_1": {
+      "old": {
+        "right_plan_confirmed": {
+          "count": 17,
+          "of": 17,
+          "interval_95": [
+            0.816,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 27,
+          "of": 27,
+          "interval_95": [
+            0.875,
+            1.0
+          ],
+          "not_met": []
+        },
+        "errors": []
+      }
+    }
+  }
 }
