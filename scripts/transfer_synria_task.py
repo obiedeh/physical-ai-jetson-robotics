@@ -256,7 +256,8 @@ def study(args: argparse.Namespace) -> None:
         "shown_takes_rule": "At the recommended station, takes ranked by peak speed share: the middle one and the last one.",
         **loaded,
         "not_checked": ["The real weight of the part and the gripper" if loaded else
-                        "Weight of the part and the gripper", "Whether the gripper holds the part",
+                        "Weight of the part and the gripper",
+                        *(["The gripper against the robot's own arm"] if loaded else []), "Whether the gripper holds the part",
                         "Collisions with the machine, guards and people",
                         "The safety assessment for the real cell"],
     }

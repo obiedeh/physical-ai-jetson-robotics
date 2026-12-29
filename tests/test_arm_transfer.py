@@ -224,3 +224,47 @@ def test_wrist_load_is_weight_times_distance_from_each_joint() -> None:
     assert heavy.problem == "puts 120% of the rated moment at joint 5 on the wrist"
     with pytest.raises(ValueError, match="no wrist rating"):
         wrist_use(_arm(), straight, [Load(1.0, (0.0, 0.0, 0.0))])
+
+
+HEAVY = ROOT / "reports" / "arm_transfer_r2000"
+
+
+def test_heavy_arm_study_totals_come_from_its_rows() -> None:
+    study = json.loads((HEAVY / "study.json").read_text(encoding="utf-8"))
+    assert study["arm_config_sha256"] == hashlib.sha256(R2000.read_bytes()).hexdigest()
+    with (HEAVY / "study_rows.csv").open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == study["takes"] * study["stations_tried"]
+    keys = ("scale", "distance_m", "yaw_deg", "surface_height_m")
+    for best in study["by_scale"]:
+        here = [r for r in rows if all(float(r[k]) == best[k] for k in keys)]
+        assert len(here) == study["takes"]
+        assert sum(r["fits"] == "True" for r in here) == best["fit"]
+        assert not any(r["fits"] == "True" and float(r["wrist_share"]) > 1 for r in here)
+
+
+def test_heavy_arm_runs_support_the_report() -> None:
+    report = json.loads((HEAVY / "grip_runs.json").read_text(encoding="utf-8"))
+    runs = report["runs"]
+    assert len({run["git_commit"] for run in runs}) == 1
+    assert not any(run["git_dirty"] or run["touched_surface"] for run in runs)
+    assert all(run["first_grip_lifted"] for run in runs)
+    assert report["all"]["takes"] == len(runs) == 24
+    assert report["all"]["placed"] == sum(run["placed"] for run in runs) == 17
+    assert [r["episode"] for r in runs if r["contact_pairs"]] == [14, 17, 20, 21, 23]
+    clear = [r for r in runs if not r["contact_pairs"] and not r["at_torque_limit"]]
+    assert len(clear) == 16 and sum(r["placed"] for r in clear) == 13
+    assert max(r["tool_error_mm_max"] for r in clear) < 1.35
+
+
+def test_heavy_arm_replay_links_match_the_arm() -> None:
+    replay = json.loads((HEAVY / "replay_grip_take18.json").read_text(encoding="utf-8"))
+    provenance = replay["provenance"]
+    assert provenance["git_dirty"] is False
+    assert provenance["config_sha256"] == hashlib.sha256(R2000.read_bytes()).hexdigest()
+    chain = TargetArm.load(R2000).chain
+    for index in range(0, replay["steps"], 10):
+        origins = chain.joint_frames(replay["joints"]["positions"][index], "simulation")[1]
+        for joint in range(6):
+            np.testing.assert_allclose(
+                origins[joint], replay["bodies"][f"J{joint + 1}_link"]["position"][index], atol=1e-3)

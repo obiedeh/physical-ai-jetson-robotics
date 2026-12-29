@@ -1,0 +1,131 @@
+{
+ "arm": "FANUC R-2000iC/210F",
+ "arm_config_sha256": "1741ccee2391ddf9787cd6702cd0e82680a68ceb248c5b1b384d7517b4c4e2bf",
+ "source_config_sha256": "8a41db34b99ff3424b467925c0cfe7067151601096e749fc44cb265686247172",
+ "task": "cup pick and place",
+ "takes": 25,
+ "stations_tried": 192,
+ "recommended": {
+  "scale": 4.0,
+  "distance_m": 1.8,
+  "yaw_deg": 270.0,
+  "surface_height_m": 0.4,
+  "median_wrist_share": 0.462,
+  "takes": 25,
+  "fit": 24,
+  "reasons_not_fit": {
+   "reach": 1
+  },
+  "tool_speed_sets_the_pace": 18,
+  "median_recorded_s": 54.33,
+  "median_fastest_s": 29.25,
+  "median_peak_speed_share": 0.446,
+  "part_mass_kg": 47.0
+ },
+ "by_scale": [
+  {
+   "scale": 3.0,
+   "distance_m": 1.6,
+   "yaw_deg": 270.0,
+   "surface_height_m": 0.8,
+   "median_wrist_share": 0.333,
+   "takes": 25,
+   "fit": 24,
+   "reasons_not_fit": {
+    "reach": 1
+   },
+   "tool_speed_sets_the_pace": 12,
+   "median_recorded_s": 54.33,
+   "median_fastest_s": 21.705,
+   "median_peak_speed_share": 0.327,
+   "part_mass_kg": 19.8
+  },
+  {
+   "scale": 4.0,
+   "distance_m": 1.8,
+   "yaw_deg": 270.0,
+   "surface_height_m": 0.4,
+   "median_wrist_share": 0.462,
+   "takes": 25,
+   "fit": 24,
+   "reasons_not_fit": {
+    "reach": 1
+   },
+   "tool_speed_sets_the_pace": 18,
+   "median_recorded_s": 54.33,
+   "median_fastest_s": 29.25,
+   "median_peak_speed_share": 0.446,
+   "part_mass_kg": 47.0
+  },
+  {
+   "scale": 5.0,
+   "distance_m": 1.4,
+   "yaw_deg": 90.0,
+   "surface_height_m": 0.4,
+   "median_wrist_share": 0.676,
+   "takes": 25,
+   "fit": 16,
+   "reasons_not_fit": {
+    "reach": 11,
+    "speed": 3
+   },
+   "tool_speed_sets_the_pace": 13,
+   "median_recorded_s": 53.03,
+   "median_fastest_s": 33.285,
+   "median_peak_speed_share": 0.493,
+   "part_mass_kg": 91.9
+  },
+  {
+   "scale": 6.0,
+   "distance_m": 1.2,
+   "yaw_deg": 90.0,
+   "surface_height_m": 0.4,
+   "median_wrist_share": 0.994,
+   "takes": 25,
+   "fit": 9,
+   "reasons_not_fit": {
+    "reach": 26,
+    "speed": 3,
+    "weight": 2
+   },
+   "tool_speed_sets_the_pace": 8,
+   "median_recorded_s": 44.0,
+   "median_fastest_s": 33.57,
+   "median_peak_speed_share": 0.58,
+   "part_mass_kg": 158.8
+  }
+ ],
+ "shown_takes": {
+  "typical": 4,
+  "hardest": 15
+ },
+ "shown_takes_rule": "At the recommended station, takes ranked by peak speed share: the middle one and the last one.",
+ "example_load": {
+  "gripper_mass_kg": 50.0,
+  "gripper_centre_from_tip_m": 0.25,
+  "part_density_kg_m3": 7850.0,
+  "note": "Chosen. The part is a solid steel cylinder of the cup's outer size, scaled."
+ },
+ "wrist_rating": {
+  "payload_kg": 210.0,
+  "moment_nm": [
+   1360.0,
+   1360.0,
+   735.0
+  ],
+  "inertia_kg_m2": [
+   147.0,
+   147.0,
+   82.0
+  ],
+  "note": "Rated load at J4, J5 and J6, from FANUC's catalogue RR-2000iC(E)-09a."
+ },
+ "hand_speed": "and 2 m/s chosen for the hand",
+ "not_checked": [
+  "The real weight of the part and the gripper",
+  "The gripper against the robot's own arm",
+  "Whether the gripper holds the part",
+  "Collisions with the machine, guards and people",
+  "The safety assessment for the real cell"
+ ]
+}

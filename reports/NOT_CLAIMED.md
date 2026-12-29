@@ -24,6 +24,10 @@ current public claims.
   higher). The gripper, weight and friction are
   chosen values; cell collisions and safety are not covered
   ([report](arm_transfer/README.md)).
+- That a physical FANUC R-2000iC/210F can do the task at four times the size with a 47 kg
+  part, or that a policy was trained for it. In simulation 17 of 24 replayed takes placed
+  the part, and in 5 the gripper hit the arm itself. The joint force limits come from the
+  arm model, not FANUC's catalogue ([report](arm_transfer_r2000/README.md)).
 - Sustained thermal and safety validation. The committed Thor benchmark and Orin
   day-one probes are short runs, not thermal soak or safety qualification.
 

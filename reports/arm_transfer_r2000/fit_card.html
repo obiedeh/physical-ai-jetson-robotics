@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Fit card</title><style>
+body{font:17px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#141a17;background:#fff;max-width:820px;margin:40px auto;padding:0 24px}
+h1{font-size:34px;line-height:1.15;margin:0 0 6px}h2{font-size:19px;margin:32px 0 8px}.q{color:#4b5751;margin:0 0 20px}
+.a{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;border-top:3px solid #1c7a4c;padding-top:16px}
+.a b{display:block;font-size:30px;line-height:1.2}.a span{color:#4b5751;font-size:15px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #d9dfdc}th{font-size:14px;color:#4b5751}
+li{margin:3px 0}footer{margin-top:28px;font-size:14px;color:#4b5751}</style>
+<h1>For 24 of 25 demonstrations.</h1><p class="q">Could a FANUC R-2000iC/210F do this task, at 4 times the size it was shown, with a 47 kg steel part?</p>
+<div class="a"><div><b>24 of 25</b><span>demonstrations it can follow</span></div>
+<div><b>1.8 m</b><span>from the robot's base to the middle of the task</span></div><div><b>29 s</b><span>shortest time for the same motion (shown by hand in 54 s)</span></div></div>
+<p>In 18 of 24 demonstrations the hand's top speed sets the pace, not a joint.</p>
+<h2>Where it stops working</h2><table><tr><th>Task size</th><th>Best distance</th><th>Task turned by</th><th>Fits</th><th>Shortest time</th><th>What stops the rest</th></tr><tr><td>3x, 20 kg</td><td>1.6 m</td><td>270 degrees</td><td>24 of 25</td><td>22 s</td><td>reach</td></tr><tr><td>4x, 47 kg</td><td>1.8 m</td><td>270 degrees</td><td>24 of 25</td><td>29 s</td><td>reach</td></tr><tr><td>5x, 92 kg</td><td>1.4 m</td><td>90 degrees</td><td>16 of 25</td><td>33 s</td><td>reach, speed</td></tr><tr><td>6x, 159 kg</td><td>1.2 m</td><td>90 degrees</td><td>9 of 25</td><td>34 s</td><td>reach, speed, weight</td></tr></table>
+<h2>Check these before buying</h2><ul><li>The real weight of the part and the gripper</li><li>The gripper against the robot&#x27;s own arm</li><li>Whether the gripper holds the part</li><li>Collisions with the machine, guards and people</li><li>The safety assessment for the real cell</li></ul>
+<footer>Task shown by hand on a small arm driving its simulated twin, cup pick and place. Calculated, no robot was moved. Speeds held to 80% of the maker's figures, and 2 m/s chosen for the hand.</footer></html>
