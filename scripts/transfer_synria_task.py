@@ -7,7 +7,7 @@
 tries each one at a grid of task sizes, distances and directions, and writes the counts, the
 recommended station, the typical and the hardest take, and a one-page fit card. ``plan`` solves
 one saved take at one station and writes the arm's joint path for isaac/arm_transfer/play.py.
-``showcase`` thins the recording play.py writes. No command here moves a robot.
+``takes`` writes every take of a session as JSON. ``showcase`` thins the recording play.py writes. No command here moves a robot.
 """
 
 # ruff: noqa: E501
@@ -57,12 +57,13 @@ def read_take(path: Path) -> dict[str, Any]:
         return dict(json.loads(path.read_text(encoding="utf-8")))
     import pyarrow.parquet as parquet
 
-    table = parquet.read_table(path, columns=["observation.state", "observation.environment_state",
+    table = parquet.read_table(path, columns=["observation.state", "observation.environment_state", "action",
                                               "episode_index"])
     state = np.asarray(table["observation.state"].to_pylist(), dtype=float)
     goal = np.asarray(table["observation.environment_state"].to_pylist(), dtype=float)
     return {"episode": int(table["episode_index"][0].as_py()), "source_sha256": sha256(path),
             "joints_rad": state[:, :6].round(6).tolist(), "gripper_m": state[:, 6].round(6).tolist(),
+            "gripper_command_m": np.asarray(table["action"].to_pylist(), dtype=float)[:, 6].round(6).tolist(),
             "object_xyz_m": goal[:, :3].round(5).tolist(), "target_xy_m": goal[0, 3:5].round(5).tolist()}
 
 
@@ -191,6 +192,16 @@ def study(args: argparse.Namespace) -> None:
     print(json.dumps(chosen))
 
 
+def takes(args: argparse.Namespace) -> None:
+    """Write every take of a session as one JSON file each, the form plan and play.py read."""
+    info = json.loads((args.dataset / "meta" / "info.json").read_text(encoding="utf-8"))
+    args.out.mkdir(parents=True, exist_ok=True)
+    for path in sorted((args.dataset / "data").rglob("*.parquet")):
+        take = {**read_take(path), "rate_hz": info["fps"]}
+        (args.out / f"take_{take['episode']:03d}.json").write_text(
+            json.dumps(take) + "\n", encoding="utf-8")
+
+
 def plan(args: argparse.Namespace) -> None:
     """Solve one take at one station and write the joint path."""
     take = read_take(args.take)
@@ -243,6 +254,10 @@ def main() -> None:
     b.add_argument("--distance", type=float, required=True)
     b.add_argument("--yaw", type=float, default=0.0)
     b.set_defaults(run=plan)
+    d = sub.add_parser("takes")
+    d.add_argument("dataset", type=Path)
+    d.add_argument("--out", type=Path, required=True)
+    d.set_defaults(run=takes)
     c = sub.add_parser("showcase")
     c.add_argument("replay", type=Path)
     c.add_argument("--every", type=int, default=4)
