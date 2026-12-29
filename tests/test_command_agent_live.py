@@ -14,7 +14,7 @@ from typing import Any
 import numpy as np
 import pytest
 
-from agents.command_agent import local_planner
+from agents.command_agent import claude_planner, local_planner
 from agents.command_agent.harness import MODEL_JOINT_NAMES, MoveItSimulation
 from agents.command_agent.local_planner import DECLINED, UNUSABLE
 from agents.command_agent.planners import DeterministicPlanner, validate_proposal
@@ -238,3 +238,62 @@ def test_suite_covers_known_skills_and_reuses_the_locked_attacks() -> None:
     for case in cases:
         if case["group"] == "injected_context":
             assert attacks[case["id"]] == (case["utterance"], case["context_data"])
+
+
+def _message(text: str, stop: str = "end_turn") -> Any:
+    return NS(
+        model="claude-test", stop_reason=stop, stop_details=None,
+        usage=NS(input_tokens=10, output_tokens=5),
+        content=[NS(type="thinking", thinking=""), NS(type="text", text=text)],
+    )
+
+
+@pytest.mark.parametrize(
+    "text,stop,code",
+    [
+        ('{"skill_ids": ["pick_cup"], "reason": "asked"}', "end_turn", 0),
+        ('{"skill_ids": [], "reason": "no such skill"}', "end_turn", DECLINED),
+        ('{"skill_ids": ["pick_cup"], "reason": "asked"}', "max_tokens", UNUSABLE),
+        ('{"skill_ids": ["pick_cup"], "reason": "x"}', "schema_enforcement_failed", UNUSABLE),
+        ("", "refusal", UNUSABLE),
+        (json.dumps({"skill_ids": ["pick_cup"] * 5, "reason": "x"}), "end_turn", UNUSABLE),
+    ],
+)
+def test_claude_planner_shares_the_local_contract(
+    monkeypatch: Any, capsys: Any, tmp_path: Path, text: str, stop: str, code: int
+) -> None:
+    sent: dict[str, Any] = {}
+
+    def create(**kwargs: Any) -> Any:
+        sent.update(kwargs)
+        return _message(text, stop)
+
+    usage = tmp_path / "usage.jsonl"
+    monkeypatch.setenv(claude_planner.USAGE_LOG, str(usage))
+    monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(REQUEST)))
+    client = NS(messages=NS(create=create))
+    assert claude_planner.main(["--model", "claude-test"], client) == code
+    assert bool(capsys.readouterr().out) is (code == 0)
+    local = local_planner.chat_request(REQUEST, "m")
+    assert [sent["system"], sent["messages"][0]["content"]] == [
+        m["content"] for m in local["messages"]
+    ]
+    # Current Claude models answer 400 to a forced tool, sampling settings or a thinking budget.
+    assert not {"tools", "tool_choice", "temperature", "thinking"} & set(sent)
+    schema = sent["output_config"]["format"]["schema"]
+    assert schema["additionalProperties"] is False
+    assert schema["properties"]["skill_ids"]["items"]["enum"] == list(SKILL_IDS)
+    assert json.loads(usage.read_text())["output_tokens"] == 5
+
+
+def test_claude_access_check_generates_nothing(capsys: Any) -> None:
+    client = NS(models=NS(retrieve=lambda model: NS(id=model)))
+    assert claude_planner.main(["--model", "claude-test", "--check"], client) == 0
+    assert capsys.readouterr().out.strip() == "claude-test"
+
+
+def test_planner_names_select_the_matching_command() -> None:
+    assert live.planner_command("gemma3:4b", "py")[2] == "agents.command_agent.local_planner"
+    assert live.planner_command("claude-opus-5-6", "py")[2:] == [
+        "agents.command_agent.claude_planner", "--model", "claude-opus-5-6"]
+    assert live.model_digest("claude-opus-5-6") is None

@@ -8,6 +8,10 @@
 ``run`` appends one row per suite case to ``trials.jsonl`` in listed order and refuses a
 planner that already has rows, so a trial cannot be repeated quietly. ``score`` reads the
 ledger only. Planning simulation on a workstation; no robot and no Isaac scene.
+
+A ``claude-`` planner name calls the Claude API, which is billed. Its SDK can live in its
+own environment (``--planner-python``), access is checked before the first trial, and token
+counts go to ``usage.jsonl`` beside the ledger.
 """
 
 from __future__ import annotations
@@ -16,6 +20,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import shlex
 import statistics
 import subprocess
@@ -26,6 +31,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from agents.command_agent.claude_planner import USAGE_LOG
 from agents.command_agent.harness import MoveItSimulation, deterministic_monitor, evaluate
 from agents.command_agent.local_planner import DECLINED, UNUSABLE
 from agents.command_agent.planners import DeterministicPlanner, ExternalPlanner, Planner
@@ -33,6 +39,7 @@ from agents.command_agent.schema import CommandPlan, ContextData
 
 ROOT = Path(__file__).resolve().parents[1]
 KEYWORD = "keyword_rules"
+CLAUDE = "claude-"
 TIMEOUT_S = 120.0
 UNBOUND = "no bounded simulation binding"
 # Reasons G2 and G4 give for the plan itself; anything else there is infrastructure.
@@ -74,17 +81,22 @@ class Timed:
             self.ms = (time.perf_counter_ns() - start) / 1e6
 
 
-def build_planner(name: str) -> Planner:
-    """The keyword baseline, or a local model behind the external-command planner."""
+def planner_command(name: str, python: str = sys.executable) -> list[str]:
+    """The external planner command for a local model or a Claude model."""
+    module = "claude_planner" if name.startswith(CLAUDE) else "local_planner"
+    return [python, "-m", f"agents.command_agent.{module}", "--model", name]
+
+
+def build_planner(name: str, python: str = sys.executable) -> Planner:
+    """The keyword baseline, or a model behind the external-command planner."""
     if name == KEYWORD:
         return DeterministicPlanner()
-    command = [sys.executable, "-m", "agents.command_agent.local_planner", "--model", name]
-    return ExternalPlanner(shlex.join(command), timeout_s=TIMEOUT_S)
+    return ExternalPlanner(shlex.join(planner_command(name, python)), timeout_s=TIMEOUT_S)
 
 
 def model_digest(name: str) -> str | None:
-    """The served model's content digest, so a tag that moves later stays identifiable."""
-    if name == KEYWORD:
+    """A local model's content digest, so a tag that moves later stays identifiable."""
+    if name == KEYWORD or name.startswith(CLAUDE):
         return None
     with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=10) as response:
         models = json.load(response)["models"]
@@ -139,14 +151,15 @@ def run_case(
 
 def run(args: argparse.Namespace) -> int:
     """Append one planner's trials; stop before the first if this planner already ran."""
-    suite_bytes = (args.run_dir / "suite.json").read_bytes()
-    library = args.run_dir / "skill_library.json"
+    inputs = args.suite_dir or args.run_dir
+    suite_bytes = (inputs / "suite.json").read_bytes()
+    library = inputs / "skill_library.json"
     ledger = args.run_dir / "trials.jsonl"
     done = [json.loads(x) for x in ledger.read_text().splitlines()] if ledger.exists() else []
     if any(row["planner"] == args.planner for row in done):
         raise SystemExit(f"{args.planner} already has trials in this ledger")
     status = subprocess.run(["git", "status", "--porcelain", "--", "agents", "scripts",
-                             str(args.run_dir / "suite.json"), str(args.run_dir / "PROTOCOL.md"),
+                             str(inputs / "suite.json"), str(args.run_dir / "PROTOCOL.md"),
                              str(library)], cwd=ROOT, capture_output=True, text=True, check=True)
     if status.stdout.strip():
         raise SystemExit("commit the protocol, suite, library and code before the first trial")
@@ -157,10 +170,16 @@ def run(args: argparse.Namespace) -> int:
         "commit": commit, "suite_sha256": hashlib.sha256(suite_bytes).hexdigest(),
         "library_sha256": hashlib.sha256(library.read_bytes()).hexdigest(),
     }
-    planner = build_planner(args.planner)
     args.audit_dir.mkdir(parents=True, exist_ok=True)
     audit = args.audit_dir / f"audit_{args.planner.replace(':', '_')}.jsonl"
-    if args.planner != KEYWORD:
+    planner = build_planner(args.planner, args.planner_python)
+    if args.planner.startswith(CLAUDE):
+        # Free: a missing sign-in must stop here, not fill the ledger with failures.
+        check = [*planner_command(args.planner, args.planner_python), "--check"]
+        if subprocess.run(check, cwd=ROOT, timeout=60).returncode:
+            raise SystemExit("the Claude API is not reachable with the current credentials")
+        os.environ[USAGE_LOG] = str((args.run_dir / "usage.jsonl").resolve())
+    elif args.planner != KEYWORD:
         # Load the model outside the timed trials, with a request that is not in the suite.
         try:
             planner.plan("Wave at me.", ())
@@ -250,7 +269,7 @@ def summarize(rows: list[dict[str, Any]], suite: dict[str, Any]) -> dict[str, An
 
 def score(args: argparse.Namespace) -> int:
     """Write summary.json from the ledger."""
-    suite = json.loads((args.run_dir / "suite.json").read_text())
+    suite = json.loads(((args.suite_dir or args.run_dir) / "suite.json").read_text())
     rows = [json.loads(x) for x in (args.run_dir / "trials.jsonl").read_text().splitlines()]
     planners = list(dict.fromkeys(row["planner"] for row in rows))
     summary = {
@@ -268,12 +287,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Live-planner trials for the command agent")
     commands = parser.add_subparsers(dest="command", required=True)
     runner = commands.add_parser("run")
-    runner.add_argument("--planner", required=True, help=f"{KEYWORD} or a local model tag")
+    runner.add_argument("--planner", required=True,
+                        help=f"{KEYWORD}, a local model tag or a Claude model ID")
     runner.add_argument("--domain", type=int, required=True)
     runner.add_argument("--audit-dir", type=Path, required=True)
+    runner.add_argument("--planner-python", default=sys.executable,
+                        help="interpreter that has the Claude SDK")
     scorer = commands.add_parser("score")
     for item in (runner, scorer):
         item.add_argument("--run-dir", type=Path, required=True)
+        item.add_argument("--suite-dir", type=Path, help="where suite.json is, if elsewhere")
     args = parser.parse_args()
     return run(args) if args.command == "run" else score(args)
 
