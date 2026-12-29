@@ -15,6 +15,7 @@ import pytest
 from synria_lerobot.arm_kinematics import KinematicChain
 from synria_lerobot.arm_transfer import (
     SPEED_SHARE,
+    Load,
     Station,
     TargetArm,
     fit_take,
@@ -22,6 +23,7 @@ from synria_lerobot.arm_transfer import (
     place_path,
     smooth,
     solve_pose,
+    wrist_use,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -191,3 +193,34 @@ def test_a_lift_raises_the_path_and_changes_nothing_else() -> None:
     np.testing.assert_allclose(lifted[:, 2, 3] - flat[:, 2, 3], 0.01)
     lifted[:, 2, 3] = flat[:, 2, 3]
     np.testing.assert_allclose(lifted, flat)
+
+
+R2000 = ROOT / "config" / "fanuc_r2000ic_210f_arm.json"
+
+
+def test_the_larger_arm_has_the_catalogue_reach() -> None:
+    """2.655 m from the base axis to the J5 centre: J2 at its 76 degree stop, forearm level."""
+    chain = TargetArm.load(R2000).chain
+    forearm = 76.0 + math.degrees(math.atan2(0.225, 1.28))
+    joints = np.radians([0.0, 76.0, forearm, 0.0, 0.0, 0.0])
+    levels = [chain.joint_frames(joints + [0, 0, bend, 0, 0, 0], "simulation")[1][4][0]
+              for bend in np.radians(np.arange(-30.0, 31.0, 1.0))]
+    assert max(levels) == pytest.approx(2.655, abs=0.001)
+
+
+def test_wrist_load_is_weight_times_distance_from_each_joint() -> None:
+    """A weight straight out from the flange loads J5 fully and J6 not at all."""
+    arm = TargetArm.load(R2000)
+    straight = np.zeros((1, 6))
+    use = wrist_use(arm, straight, [Load(100.0, (0.0, 0.0, 0.0))])
+    assert use.payload == pytest.approx(100 / 210)
+    assert use.moment == pytest.approx((0.0, 100 * 9.80665 * 0.665 / 1360, 0.0), abs=1e-6)
+    assert use.inertia == pytest.approx((0.0, 100 * 0.665**2 / 147, 0.0), abs=1e-6)
+    bent = np.radians([[0.0, 0.0, 0.0, 0.0, 90.0, 0.0]])
+    assert wrist_use(arm, bent, [Load(100.0, (0.0, 0.0, 0.0))]).moment[0] == pytest.approx(
+        use.moment[1])
+    assert use.problem is None
+    heavy = wrist_use(arm, straight, [Load(250.0, (0.0, 0.0, 0.0))])
+    assert heavy.problem == "puts 120% of the rated moment at joint 5 on the wrist"
+    with pytest.raises(ValueError, match="no wrist rating"):
+        wrist_use(_arm(), straight, [Load(1.0, (0.0, 0.0, 0.0))])

@@ -1,0 +1,33 @@
+{
+ "note": "Settings for isaac/arm_transfer/play.py at 4x. The gripper, grip force, friction and drive gain are chosen; the joint force limits are the ones in the arm model. The gain keeps the arm from sagging under its own weight on the model's default drives.",
+ "flange_link": "J6_link",
+ "flange_xyz_m": [
+  0.215,
+  0.0,
+  0.0
+ ],
+ "gripper_size": 2.65,
+ "gripper_masses_kg": [
+  36.0,
+  7.0,
+  7.0
+ ],
+ "opening_m": 0.28,
+ "grip_force_n": 1500.0,
+ "finger_stiffness_n_m": 400000.0,
+ "finger_damping_n_s_m": 6000.0,
+ "drive_gain": 10.0,
+ "part_mass_kg": 47.0,
+ "surface": {
+  "x_m": [
+   0.9,
+   2.6
+  ],
+  "y_m": [
+   -1.3,
+   0.8
+  ]
+ },
+ "asset": "Fanuc/r2000ic_210f/r2000ic_210f.usd (Isaac Sim 6.2 asset pack)",
+ "licence": "CC-BY-4.0"
+}
