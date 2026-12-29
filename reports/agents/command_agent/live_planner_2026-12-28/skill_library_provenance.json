@@ -1,0 +1,59 @@
+{
+  "schema_version": "command_sim_skills_provenance_v1",
+  "lane": "simulation",
+  "physical_evidence": false,
+  "angle_convention": "URDF radians: recorded encoder angle plus the simulation offset",
+  "offsets_rad": {
+    "joint_1": 0.0,
+    "joint_2": -0.02618,
+    "joint_3": -0.058469,
+    "joint_4": 0.0,
+    "joint_5": 0.0,
+    "joint_6": 0.0
+  },
+  "inputs_sha256": {
+    "config/synria_kinematics.json": "8a41db34b99ff3424b467925c0cfe7067151601096e749fc44cb265686247172",
+    "config/synria_pose_reference.json": "2dcc732e7b2f3e9ce0a085b4aa0cf1df09f34a27dbeb61e495fdc795df5e2b93",
+    "reports/sim_policy/staged_seed2026/stages_pick_cup_20261018T221650Z.jsonl": "4c34044b4b764622089f71f6b6ce0e60ececcf22861d83e6ef5cafb489eae984",
+    "reports/sim_policy/staged_seed2026/trials_staged_expert_pick_cup_20261018T221650Z.json": "26f308612e56d8c1ce0c1c0b1733c26761fa1164e0acb6e1a731ed4558a235a3",
+    "reports/sim_policy/staged_seed2026/stages_cup_pick_and_place_20261018T222718Z.jsonl": "3001eabc620cb728103451a7376c6c510f66bde553c69c0da019ae20b8a944b4",
+    "reports/sim_policy/staged_seed2026/trials_staged_expert_cup_pick_and_place_20261018T222718Z.json": "b691283564658f23fd88fe7486442bf391a244b1b44d284f4d03d75b17998d55"
+  },
+  "skills": {
+    "pick_cup": {
+      "trial": 1,
+      "cup_m": [
+        -0.3628,
+        0.1211,
+        0.0
+      ],
+      "target_m": null
+    },
+    "cup_pick_and_place": {
+      "trial": 1,
+      "cup_m": [
+        -0.3628,
+        0.1211,
+        0.0
+      ],
+      "target_m": [
+        -0.2346,
+        0.1894,
+        0.001
+      ]
+    }
+  },
+  "start": {
+    "pose": "vendor_standby_reference",
+    "recorded_trial_start": {
+      "joint_1": -0.008751,
+      "joint_2": 1.565659,
+      "joint_3": -0.640486,
+      "joint_4": 0.034139,
+      "joint_5": -0.788772,
+      "joint_6": -0.049946
+    },
+    "why": "the recorded folded rest is a self-collision for the arm model's simplified shapes, so the approach leg from standby was planned here, not recorded"
+  },
+  "not_exported": "die_into_cup, roll_and_dump, cup_return and return_to_ready have no recorded staged motion and are refused at G2"
+}

@@ -56,6 +56,12 @@ from arm_control.trajectory import JOINT_NAMES
 from physical_ai_lab.portable import board_label
 
 PHASE_0B = "reports/synria/first_safe_motion.md"
+# The arm model MoveIt loads (synria_arm_description) names its joints Joint1..Joint6;
+# this package and its limits use joint_1..joint_6. Both describe the same URDF angles:
+# tests/test_command_agent_live.py checks the model's chain against the committed one.
+MODEL_JOINT_NAMES: dict[str, str] = {
+    name: f"Joint{index}" for index, name in enumerate(JOINT_NAMES, start=1)
+}
 CAMPAIGN_SOURCE_PATHS = (
     "agents/command_agent/__init__.py",
     "agents/command_agent/schema.py",
@@ -177,8 +183,9 @@ class MoveItSimulation:
 
     The skill library is a site-owned export of existing validated skill paths,
     such as the staged executor. It is never produced or amended by a planner.
-    Missing tasks fail closed. Services use the committed wrapper's synria_arm
-    group and joint_1..joint_6 convention; no vendor-name mapping is guessed.
+    Missing tasks fail closed. Services use the synria_arm group and the arm
+    model's own joint names (MODEL_JOINT_NAMES); library positions are URDF angles
+    under the wrapper names, and any other name in a reply is refused.
     """
 
     name = "moveit"
@@ -193,18 +200,21 @@ class MoveItSimulation:
 
     def _call(self, service_type: Any, name: str, request: Any) -> Any:
         """Bound each simulator service call; an unavailable service is a refusal."""
-        import rclpy
+        from rclpy.executors import SingleThreadedExecutor
 
         client = self._node.create_client(service_type, name)
         try:
             if not client.wait_for_service(timeout_sec=self.timeout_s):
                 raise RuntimeError(f"simulation service unavailable: {name}")
             future = client.call_async(request)
-            rclpy.spin_until_future_complete(
-                self._node,
-                future,
-                timeout_sec=self.timeout_s,
-            )
+            # The node lives in its own context, so the default executor cannot spin it.
+            executor = SingleThreadedExecutor(context=self._context)
+            try:
+                executor.add_node(self._node)
+                executor.spin_until_future_complete(future, timeout_sec=self.timeout_s)
+            finally:
+                executor.remove_node(self._node)
+                executor.shutdown()
             if not future.done() or future.result() is None:
                 future.cancel()
                 raise TimeoutError(f"simulation service timed out: {name}")
@@ -217,7 +227,7 @@ class MoveItSimulation:
         from moveit_msgs.msg import RobotState
 
         state = RobotState()
-        state.joint_state.name = list(JOINT_NAMES)
+        state.joint_state.name = [MODEL_JOINT_NAMES[name] for name in JOINT_NAMES]
         state.joint_state.position = [positions[name] for name in JOINT_NAMES]
         state.is_diff = False
         return state
@@ -322,7 +332,8 @@ class MoveItSimulation:
                 goal = Constraints()
                 for name in JOINT_NAMES:
                     joint = JointConstraint()
-                    joint.joint_name, joint.position = name, target[name]
+                    joint.joint_name = MODEL_JOINT_NAMES[name]
+                    joint.position = target[name]
                     joint.tolerance_above = joint.tolerance_below = 0.0001
                     joint.weight = 1.0
                     goal.joint_constraints.append(joint)
@@ -332,14 +343,16 @@ class MoveItSimulation:
                 traj = result.trajectory.joint_trajectory
                 if result.error_code.val != 1 or not traj.points:
                     raise ValueError(f"MoveIt could not resolve {call.skill_id}")
-                if len(traj.joint_names) != 6 or set(traj.joint_names) != set(JOINT_NAMES):
+                wrapper = {model: name for name, model in MODEL_JOINT_NAMES.items()}
+                if len(traj.joint_names) != 6 or set(traj.joint_names) != set(wrapper):
                     raise ValueError("MoveIt returned an unknown joint convention")
+                names = [wrapper[name] for name in traj.joint_names]
                 previous_t = 0.0
                 previous = start
                 for point in traj.points:
                     local_t = point.time_from_start.sec + point.time_from_start.nanosec / 1e9
                     positions = self._checked_positions(
-                        dict(zip(traj.joint_names, point.positions, strict=True)),
+                        dict(zip(names, point.positions, strict=True)),
                     )
                     if local_t == 0.0 and positions == previous:
                         continue
@@ -350,7 +363,7 @@ class MoveItSimulation:
                         name: (positions[name] - previous[name]) / delta_t for name in JOINT_NAMES
                     }
                     if point.velocities:
-                        velocities = dict(zip(traj.joint_names, point.velocities, strict=True))
+                        velocities = dict(zip(names, point.velocities, strict=True))
                         velocities = {
                             name: math.copysign(
                                 max(abs(velocities[name]), abs(derived[name])), velocities[name]
