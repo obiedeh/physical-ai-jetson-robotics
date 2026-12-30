@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 from agents.command_agent.intent_rules import UnreadRequest, interpret  # noqa: E402
 from agents.command_agent.read_back import read_back  # noqa: E402
 from agents.command_agent.schema import SKILL_IDS  # noqa: E402
+from scripts.command_agent_lessons import build as build_lessons  # noqa: E402
 from scripts.run_command_agent_live import rate  # noqa: E402
 
 SEED = 20261228
@@ -181,6 +182,8 @@ def main() -> int:
     parser.add_argument("--run-dir", type=Path, required=True)
     args = parser.parse_args()
     {"build": build, "quiz": quiz, "score": score}[args.step](args.run_dir)
+    if args.step == "score":
+        build_lessons()
     return 0
 
 

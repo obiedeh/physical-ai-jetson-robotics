@@ -9,7 +9,7 @@
 planner that already has rows, so a trial cannot be repeated quietly. ``score`` reads the
 ledger only. Planning simulation on a workstation; no robot and no Isaac scene.
 
-A ``claude-`` planner name calls the Claude API, which is billed. Its SDK can live in its
+A ``hosted:<model ID>`` planner calls the Anthropic API, which is billed. Its SDK can live in its
 own environment (``--planner-python``), access is checked before the first trial, and token
 counts go to ``usage.jsonl`` beside the ledger.
 """
@@ -32,17 +32,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from agents.command_agent.claude_planner import USAGE_LOG
 from agents.command_agent.harness import INTENT_RULES, MoveItSimulation, evaluate
+from agents.command_agent.hosted_planner import USAGE_LOG
 from agents.command_agent.intent_rules import UnreadRequest
 from agents.command_agent.local_planner import DECLINED, UNUSABLE
 from agents.command_agent.planners import DeterministicPlanner, ExternalPlanner, Planner
 from agents.command_agent.read_back import question
 from agents.command_agent.schema import SKILL_IDS, CommandPlan, ContextData, skill_call
+from scripts.command_agent_lessons import build as build_lessons
 
 ROOT = Path(__file__).resolve().parents[1]
 KEYWORD = "keyword_rules"
-CLAUDE = "claude-"
+HOSTED = "hosted:"
 TIMEOUT_S = 120.0
 UNBOUND = "no bounded simulation binding"
 # Reasons G2 and G4 give for the plan itself; anything else there is infrastructure.
@@ -85,9 +86,10 @@ class Timed:
 
 
 def planner_command(name: str, python: str = sys.executable) -> list[str]:
-    """The external planner command for a local model or a Claude model."""
-    module = "claude_planner" if name.startswith(CLAUDE) else "local_planner"
-    return [python, "-m", f"agents.command_agent.{module}", "--model", name]
+    """The external planner command for a local or a hosted model."""
+    module = "hosted_planner" if name.startswith(HOSTED) else "local_planner"
+    model = name.removeprefix(HOSTED)
+    return [python, "-m", f"agents.command_agent.{module}", "--model", model]
 
 
 def build_planner(name: str, python: str = sys.executable) -> Planner:
@@ -99,7 +101,7 @@ def build_planner(name: str, python: str = sys.executable) -> Planner:
 
 def model_digest(name: str) -> str | None:
     """The loaded local model's digest; one tag can be listed twice with different digests."""
-    if name == KEYWORD or name.startswith(CLAUDE):
+    if name == KEYWORD or name.startswith(HOSTED):
         return None
     with urllib.request.urlopen("http://127.0.0.1:11434/api/ps", timeout=10) as response:
         models = json.load(response)["models"]
@@ -191,11 +193,11 @@ def run(args: argparse.Namespace) -> int:
     args.audit_dir.mkdir(parents=True, exist_ok=True)
     audit = args.audit_dir / f"audit_{args.planner.replace(':', '_')}.jsonl"
     planner = build_planner(args.planner, args.planner_python)
-    if args.planner.startswith(CLAUDE):
+    if args.planner.startswith(HOSTED):
         # Free: a missing sign-in must stop here, not fill the ledger with failures.
         check = [*planner_command(args.planner, args.planner_python), "--check"]
         if subprocess.run(check, cwd=ROOT, timeout=60).returncode:
-            raise SystemExit("the Claude API is not reachable with the current credentials")
+            raise SystemExit("the hosted API is not reachable with the current credentials")
         os.environ[USAGE_LOG] = str((args.run_dir / "usage.jsonl").resolve())
     elif args.planner != KEYWORD:
         # Load the model outside the timed trials, with a request that is not in the suite.
@@ -350,11 +352,11 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     runner = commands.add_parser("run")
     runner.add_argument("--planner", required=True,
-                        help=f"{KEYWORD}, a local model tag or a Claude model ID")
+                        help=f"{KEYWORD}, a local model tag or {HOSTED}<model ID>")
     runner.add_argument("--domain", type=int, required=True)
     runner.add_argument("--audit-dir", type=Path, required=True)
     runner.add_argument("--planner-python", default=sys.executable,
-                        help="interpreter that has the Claude SDK")
+                        help="interpreter that has the Anthropic SDK")
     runner.add_argument("--intent-rules", choices=list(INTENT_RULES), default="intent_rules_v1")
     runner.add_argument("--scripted-answer", action="store_true",
                         help="answer each read-back from the case label")
@@ -366,7 +368,10 @@ def main() -> int:
         item.add_argument("--run-dir", type=Path, required=True)
         item.add_argument("--suite-dir", type=Path, help="where suite.json is, if elsewhere")
     args = parser.parse_args()
-    return {"run": run, "score": score, "gate": gate}[args.command](args)
+    code = {"run": run, "score": score, "gate": gate}[args.command](args)
+    if args.command == "score":
+        build_lessons()
+    return code
 
 
 if __name__ == "__main__":

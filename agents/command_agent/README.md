@@ -25,7 +25,7 @@ flowchart LR
 
 | Part | Role | File |
 |---|---|---|
-| Planner | Picks skill IDs. Keyword rules, a local model through Ollama, or a hosted model; no silent fallback | `planners.py`, `local_planner.py`, `claude_planner.py` |
+| Planner | Picks skill IDs. Keyword rules, a local model through Ollama, or a hosted model; no silent fallback | `planners.py`, `local_planner.py`, `hosted_planner.py` |
 | G0 input | Limits length; context is loaded as labelled data | `harness.py` |
 | G1 schema | Rejects anything outside the six registered skills and the strict plan format | `schema.py` |
 | G2 motion | Takes motions from a trusted library, plans them in MoveIt, checks joint, speed, reach and keep-out limits | `harness.py` |
@@ -80,6 +80,19 @@ Checked on 2026-12-30 on `rtx-5090-workstation` with the keyword planner:
 | "return the cup" | blocked at G2: no motion is available for that skill |
 
 Every run adds a line to `reports/agents/command_agent/audit.jsonl`.
+
+## Lessons learned
+
+[LESSONS.md](../../reports/agents/command_agent/LESSONS.md) collects every missed target, decision and
+repeated mistake from all runs. It is copied from the records by a script, not written by a model. Each
+scoring step refreshes it, and a test fails when it is out of date. After editing a `RESULTS.md`, run `build`.
+
+```bash
+python -m scripts.command_agent_lessons build
+python -m scripts.command_agent_lessons find qwen3 "left out"
+```
+
+`find` also searches the requests that the gates refused in everyday use.
 
 ## Limits
 

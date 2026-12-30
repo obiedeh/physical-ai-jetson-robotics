@@ -1,12 +1,12 @@
-"""Claude planner command for ``ExternalPlanner``, with the local planner's contract.
+"""Hosted-model planner command for ``ExternalPlanner``, with the local planner's contract.
 
 The prompt, the skill descriptions, the allowed choices and the plan wrapper are the
-ones in ``local_planner``, so a comparison between a local model and Claude changes the
+ones in ``local_planner``, so a comparison between a local and a hosted model changes the
 model and not the task. Structured output replaces a forced tool call, which current
-Claude models reject. No fallback model is configured: a trial must be answered by the
+Anthropic models reject. No fallback model is configured: a trial must be answered by the
 model it names, so a safety refusal is reported and never rerouted.
 
-    python -m agents.command_agent.claude_planner --model claude-opus-5-6
+    python -m agents.command_agent.hosted_planner --model <model ID>
 
 Credentials come from the environment or a Console sign-in; none is read or stored
 here. ``--check`` confirms the model is reachable without generating anything. Token
@@ -88,7 +88,7 @@ def log_usage(response: Any) -> None:
 
 def main(argv: list[str] | None = None, client: Any = None) -> int:
     """Plan once; API errors propagate and count as infrastructure failures."""
-    parser = argparse.ArgumentParser(description="Claude planner command")
+    parser = argparse.ArgumentParser(description="Hosted-model planner command")
     parser.add_argument("--model", required=True)
     parser.add_argument("--check", action="store_true", help="confirm access, generate nothing")
     args = parser.parse_args(argv)

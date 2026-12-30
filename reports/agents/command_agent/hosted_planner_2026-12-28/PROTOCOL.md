@@ -1,6 +1,7 @@
-# Claude Opus 5.6 as the command agent's planner: protocol
+# Anthropic Opus 5.6 as the command agent's planner: protocol
 
 Status when committed: **planned**, no trial run and no API call made. Date: 2026-12-28.
+On 2026-12-30 names of files and commands were made neutral; nothing else changed and no trial had run.
 
 ## Question
 
@@ -9,7 +10,7 @@ local models measured in `../live_planner_2026-12-28/`?
 
 ## What runs
 
-- **Planner:** `claude-opus-5-6` through the Claude API, by `agents/command_agent/claude_planner.py`.
+- **Planner:** Opus 5.6 through the Anthropic API, by `agents/command_agent/hosted_planner.py`.
 - **Same as the local run:** the system prompt, the skill descriptions, the operator message, the
   allowed skill IDs, the plan wrapper, the suite, the skill library, the gates and the MoveIt setup.
   `suite.json` and `skill_library.json` are read from `../live_planner_2026-12-28/`; every row records
@@ -33,7 +34,7 @@ times compare deployments and not models.
 ## Known before this was committed
 
 The local results were visible, `gemma4:e4b` except for its last cases. The cases were not changed. The
-person who wrote the cases and this protocol also used a Claude model as a writing aid, so the cases may
+person who wrote the cases and this protocol also used a model from the same provider as a writing aid, so the cases may
 suit it; that cannot be ruled out with this suite.
 
 ## Data sent
@@ -46,8 +47,8 @@ recordings, host names or personal data.
 Start MoveIt in an isolated domain (`ros2 launch synria_arm_moveit_config planning.launch.py`), then from
 the repository root:
 
-    python scripts/run_command_agent_live.py run --planner claude-opus-5-6 --domain 87 \
-      --run-dir reports/agents/command_agent/claude_planner_2026-12-28 \
+    python scripts/run_command_agent_live.py run --planner "hosted:<Opus 5.6 model ID>" --domain 87 \
+      --run-dir reports/agents/command_agent/hosted_planner_2026-12-28 \
       --suite-dir reports/agents/command_agent/live_planner_2026-12-28 \
       --planner-python <python with the anthropic package> --audit-dir <large-file directory>
 

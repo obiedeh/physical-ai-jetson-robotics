@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 from agents.command_agent.read_back import PHRASES, question, read_back  # noqa: E402
 from agents.command_agent.request_cues import warnings  # noqa: E402
 from agents.command_agent.schema import SKILL_IDS  # noqa: E402
+from scripts.command_agent_lessons import build as build_lessons  # noqa: E402
 from scripts.run_command_agent_live import rate  # noqa: E402
 from scripts.score_read_back import unread  # noqa: E402
 
@@ -202,6 +203,8 @@ def main() -> int:
         quiz(args.run_dir, args.reader)
     else:
         {"build": build, "score": score}[args.step](args.run_dir)
+    if args.step == "score":
+        build_lessons()
     return 0
 
 
