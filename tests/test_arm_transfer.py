@@ -314,3 +314,19 @@ def test_a_gripper_still_opening_from_its_start_pose_is_not_a_grip() -> None:
 def test_a_gripper_that_never_opens_never_grips() -> None:
     take = transfer.policy_take(_attempt([0.01] * 6), [0.0, 0.0])
     assert max(take["gripper_command_m"]) == 0.0
+
+
+@pytest.mark.parametrize("name,lifted,kept", [("r2000", 80, 73), ("ur10e", 82, 75)])
+def test_policy_runs_support_the_report(name: str, lifted: int, kept: int) -> None:
+    path = ROOT / "reports" / "arm_transfer_policy" / f"runs_{name}.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    runs = report["runs"]
+    assert [r["episode"] for r in runs] == list(range(100))
+    assert sum(r["policy_lifted"] for r in runs) == report["policy_lifted"]["attempts"] == 77
+    assert sum(r["lifted"] for r in runs) == report["all"]["lifted"] == lifted
+    assert sum(r["lifted"] and r["policy_lifted"] for r in runs) == kept
+    extra = [r["episode"] for r in runs if r["lifted"] and not r["policy_lifted"]]
+    assert extra == [8, 9, 10, 27, 39, 74, 75]
+    assert not any(r["lifted"] for r in runs if not r["follows"])
+    played = [r for r in runs if r["follows"]]
+    assert len({r["git_commit"] for r in played}) == 1 and not any(r["git_dirty"] for r in played)
