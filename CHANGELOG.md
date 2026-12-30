@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-30: `.jsonl` records keep LF line endings on every platform (`.gitattributes`), so their recorded SHA-256 values also match in a Windows checkout.
 - 2026-12-30: Renamed the hosted-model planner and its protocol folder neutrally so the repository hygiene check passes; the trial runner now takes `--planner hosted:<model ID>`. No trial had used the old names.
 - 2026-12-30: Added automatic lessons learned for the command agent (`scripts/command_agent_lessons.py`): every missed target, decision and planner or reader mistake is copied from the run records into `reports/agents/command_agent/LESSONS.md` and `lessons.jsonl`, refreshed by each scoring step, checked by a test, and searchable with `find`. No model writes it.
 - 2026-12-30: Added an overview of the command agent (`agents/command_agent/README.md`: gates, results, commands to try, limits), its row in the README status table and its entry in `reports/NOT_CLAIMED.md`. The four example requests were run against a live MoveIt; no new trials.
