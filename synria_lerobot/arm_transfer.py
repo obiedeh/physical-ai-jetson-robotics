@@ -67,6 +67,7 @@ class Station:
     distance_m: float
     yaw_deg: float = 0.0
     surface_height_m: float = 0.0
+    lift_m: float = 0.0  # carry the whole path this much higher over the surface
 
 
 @dataclass(frozen=True)
@@ -169,7 +170,7 @@ def place_path(path: np.ndarray, task_centre_xy: Sequence[float], station: Stati
     placed = path.copy()
     centre = np.array([task_centre_xy[0], task_centre_xy[1], 0.0])
     placed[:, :3, 3] = station.scale * (path[:, :3, 3] - centre) @ turn.T
-    placed[:, :3, 3] += [station.distance_m, 0.0, station.surface_height_m]
+    placed[:, :3, 3] += [station.distance_m, 0.0, station.surface_height_m + station.lift_m]
     placed[:, :3, :3] = turn @ path[:, :3, :3]
     return placed
 

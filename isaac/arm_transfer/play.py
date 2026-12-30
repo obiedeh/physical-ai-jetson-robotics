@@ -398,7 +398,7 @@ replay = {
                 "outcome": "touched"} for k, v in touches.items()],
     "scene": {"objects": ["work surface, 1.1 x 1.4 m, level with the robot base"],
               "scale": plan["scale"], "distance_m": plan["distance_m"], "yaw_deg": plan["yaw_deg"],
-              "surface_raised_m": args.raise_surface,
+              "lift_m": plan.get("lift_m", 0.0), "surface_raised_m": args.raise_surface,
               "assets": [{"path": "UniversalRobots/ur10e/ur10e.usd (Isaac Sim 6.2 asset pack)",
                           "sha256": sha256(args.robot_usd), "licence": "BSD-3-Clause"}]},
     "outcome": report,

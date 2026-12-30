@@ -56,7 +56,7 @@ takes were played at 2x and at the pace they were shown, from one commit
   those reach a joint torque limit; no other run does. In all 20 the operator's own fingertips
   were 1.5 to 3.5 mm below the table's height in the recording, by the arm's joint angles. The
   larger arm repeats that contact with far more force. Six runs placed the part without reaching
-  a limit. Not tried yet: carrying the path slightly higher, or compliant fingertips.
+  a limit. The next section carries the path higher.
 - **Contact costs accuracy.** The five runs with no table contact stay within 1 mm of the path. The
   others leave it by 0.9 to 25 mm, and by 102 mm in take 9.
 - **The other four misses all have more than one try.** The arm repeats the operator's correction,
@@ -70,6 +70,26 @@ takes were played at 2x and at the pace they were shown, from one commit
   All of these are chosen, not measured, and none was varied.
 - `replay_grip_take18.json` is the middle one-try take by speed, a rule set before the runs. It
   places the part, touches the table and reaches a torque limit.
+
+## The same runs carried 10 mm higher
+
+The whole path is raised by one amount for every take (`plan --lift 0.01`). The amount follows a
+rule set before the runs: the smallest 5 mm step that keeps the gripper's fingers above the table in
+every planned take. Everything else is the same ([every run](grip_runs_lift10.json)).
+
+| All 25 takes | As shown | 10 mm higher |
+|---|---|---|
+| A finger touches the table | 20 | **0** |
+| Arm reaches a torque limit | 19 | **5** |
+| Placed the part | 18 | 17 |
+| Placed the part below every torque limit | 6 | **17** |
+
+- **One placement was lost.** In take 16 the operator held the part near its top and never touched the
+  table. Held 10 mm higher still, the part turned over in the fingers in mid-air. Lifting only the
+  takes that need it was not tried.
+- **The five runs still at a limit all have more than one try**, and none of them placed the part.
+  The arm meets a part that is not where the operator's was. In take 24 its own links also touch.
+- The lift is for this gripper, size and table. It is not a general allowance.
 
 ## Why the path and not the joint angles
 
@@ -110,7 +130,8 @@ them with `tally`. Another six-joint arm needs its own file like `config/ur10e_a
 - `take_typical.json`, `take_hardest.json`: the two takes, ranked by speed used at the 2x station.
 - `replay_typical_*.json`, `replay_hardest_*.json`, `replay_grip_take18.json`: physics runs, one
   row in four; each names the full recording's hash.
-- `grip_runs.json`: totals and every run with the gripper.
+- `grip_runs.json`, `grip_runs_lift10.json`: totals and every run with the gripper, as shown and
+  carried 10 mm higher.
 
 ## Not covered
 

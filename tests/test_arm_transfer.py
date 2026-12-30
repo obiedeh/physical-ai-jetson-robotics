@@ -145,23 +145,24 @@ def test_replay_is_complete_and_its_links_match_the_arm(path: Path) -> None:
         assert (rows[:, 2].max() >= 0.02) == grip["lifted"]
 
 
-def test_grip_totals_come_from_their_runs() -> None:
+@pytest.mark.parametrize("name", ["grip_runs.json", "grip_runs_lift10.json"])
+def test_grip_totals_come_from_their_runs(name: str) -> None:
     """The counts the report quotes, and that a pushed part is never counted as placed."""
-    report = json.loads((REPORT / "grip_runs.json").read_text(encoding="utf-8"))
+    report = json.loads((REPORT / name).read_text(encoding="utf-8"))
     runs = report["runs"]
     assert len({run["git_commit"] for run in runs}) == 1
     assert not any(run["git_dirty"] for run in runs)
     single = [run for run in runs if len(run["grip_events"]) == 1]
-    for name, chosen in (("all", runs), ("one_grip", single)):
-        assert report[name]["takes"] == len(chosen)
-        assert report[name]["placed"] == sum(run["placed"] for run in chosen)
-        assert report[name]["at_torque_limit"] == sum(
+    for group, chosen in (("all", runs), ("one_grip", single)):
+        assert report[group]["takes"] == len(chosen)
+        assert report[group]["placed"] == sum(run["placed"] for run in chosen)
+        assert report[group]["at_torque_limit"] == sum(
             run["joint_torque_share_max"] >= 0.99 for run in chosen)
     for run in runs:
         if run["touched_surface"]:
             assert run["shown_tip_lowest_mm"] < 0
         else:
-            assert not run["at_torque_limit"] and run["tool_error_mm_max"] < 1
+            assert run["grips"] > 1 or run["tool_error_mm_max"] < 1
         if run["placed"]:
             assert run["part_off_mark_mm"] <= 60 and run["part_lean_deg"] <= 10
             assert any(grip["lifted"] for grip in run["grip_events"])
@@ -180,3 +181,13 @@ def test_a_scene_reset_moves_the_start_but_a_knock_does_not() -> None:
     np.testing.assert_allclose(cli.after_reset(cup, still, command)[:, 0], 0.08)
     np.testing.assert_allclose(cli.after_reset(cup, moving, command), cup)
     np.testing.assert_allclose(cli.after_reset(cup, still, np.full(40, 0.02)), cup)
+
+
+def test_a_lift_raises_the_path_and_changes_nothing_else() -> None:
+    path = np.repeat(np.eye(4)[None], 3, axis=0)
+    path[:, 0, 3] = [0.0, 0.1, 0.2]
+    flat = place_path(path, (0.1, 0.0), Station(2.0, 0.9, 180.0))
+    lifted = place_path(path, (0.1, 0.0), Station(2.0, 0.9, 180.0, lift_m=0.01))
+    np.testing.assert_allclose(lifted[:, 2, 3] - flat[:, 2, 3], 0.01)
+    lifted[:, 2, 3] = flat[:, 2, 3]
+    np.testing.assert_allclose(lifted, flat)
