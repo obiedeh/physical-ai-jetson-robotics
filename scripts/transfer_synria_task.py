@@ -7,7 +7,7 @@
 tries each one at a grid of task sizes, distances and directions, and writes the counts, the
 recommended station, the typical and the hardest take, and a one-page fit card. ``plan`` solves
 one saved take at one station and writes the arm's joint path for isaac/arm_transfer/play.py.
-``showcase`` thins the recording play.py writes. No command here moves a robot.
+``takes`` writes every take of a session as JSON. ``tally`` totals the gripper runs. ``showcase`` thins the recording play.py writes. No command here moves a robot.
 """
 
 # ruff: noqa: E501
@@ -44,11 +44,34 @@ SOURCE = ROOT / "config" / "synria_kinematics.json"
 SCALES = (1.0, 2.0, 3.0, 4.0)
 DISTANCES = (0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1)
 YAWS = (0.0, 90.0, 180.0, 270.0)
+CLOSED_COMMAND_M = 0.005  # a finger command past this is a grip
+RESET_STEP_M = 0.02  # a cup that moves this far in one sample with the arm still was reset
+STILL_RAD = 0.001
+# Outline of a Synria fingertip in the gripper frame: half its width, and its depth behind the pad.
+TIP_HALF_WIDTH_M, TIP_DEPTH_M, OPEN_TRAVEL_M = 0.0094, 0.0064, 0.025
 
 
 def sha256(path: Path) -> str:
     """Hash a file so a record can name exactly what it read."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def after_reset(cup: np.ndarray, joints: np.ndarray, command: np.ndarray) -> np.ndarray:
+    """Where the cup was, with rows from before a scene reset given the place it was reset to.
+
+    A reset moves the cup in one step while the arm is still and nothing has been gripped yet.
+    A take that starts from the old place would have the arm reach for a cup that is not there.
+    """
+    closed = np.flatnonzero(command > CLOSED_COMMAND_M)
+    before = int(closed[0]) if len(closed) else len(cup) - 1
+    step = np.linalg.norm(np.diff(cup[:, :2], axis=0), axis=1)[:before]
+    still = np.abs(np.diff(joints, axis=0)).max(axis=1)[:before] < STILL_RAD
+    resets = np.flatnonzero((step > RESET_STEP_M) & still)
+    if not len(resets):
+        return cup
+    settled = cup.copy()
+    settled[:resets[-1] + 1] = cup[min(resets[-1] + 3, len(cup) - 1)]
+    return settled
 
 
 def read_take(path: Path) -> dict[str, Any]:
@@ -57,12 +80,15 @@ def read_take(path: Path) -> dict[str, Any]:
         return dict(json.loads(path.read_text(encoding="utf-8")))
     import pyarrow.parquet as parquet
 
-    table = parquet.read_table(path, columns=["observation.state", "observation.environment_state",
+    table = parquet.read_table(path, columns=["observation.state", "observation.environment_state", "action",
                                               "episode_index"])
     state = np.asarray(table["observation.state"].to_pylist(), dtype=float)
     goal = np.asarray(table["observation.environment_state"].to_pylist(), dtype=float)
+    command = np.asarray(table["action"].to_pylist(), dtype=float)[:, 6]
+    goal[:, :3] = after_reset(goal[:, :3], state[:, :6], command)
     return {"episode": int(table["episode_index"][0].as_py()), "source_sha256": sha256(path),
             "joints_rad": state[:, :6].round(6).tolist(), "gripper_m": state[:, 6].round(6).tolist(),
+            "gripper_command_m": command.round(6).tolist(),
             "object_xyz_m": goal[:, :3].round(5).tolist(), "target_xy_m": goal[0, 3:5].round(5).tolist()}
 
 
@@ -191,10 +217,20 @@ def study(args: argparse.Namespace) -> None:
     print(json.dumps(chosen))
 
 
+def takes(args: argparse.Namespace) -> None:
+    """Write every take of a session as one JSON file each, the form plan and play.py read."""
+    info = json.loads((args.dataset / "meta" / "info.json").read_text(encoding="utf-8"))
+    args.out.mkdir(parents=True, exist_ok=True)
+    for path in sorted((args.dataset / "data").rglob("*.parquet")):
+        take = {**read_take(path), "rate_hz": info["fps"]}
+        (args.out / f"take_{take['episode']:03d}.json").write_text(
+            json.dumps(take) + "\n", encoding="utf-8")
+
+
 def plan(args: argparse.Namespace) -> None:
     """Solve one take at one station and write the joint path."""
     take = read_take(args.take)
-    station = Station(args.scale, args.distance, args.yaw)
+    station = Station(args.scale, args.distance, args.yaw, lift_m=args.lift)
     fit = solve(take, args.arm, station)
     if fit is None or not fit.follows:
         raise SystemExit("the arm cannot follow this take at this station")
@@ -202,6 +238,7 @@ def plan(args: argparse.Namespace) -> None:
     payload = {"arm": TargetArm.load(args.arm).model, "arm_config_sha256": sha256(args.arm),
                "take_sha256": sha256(args.take), "episode": take["episode"], "rate_hz": take["rate_hz"],
                "scale": station.scale, "distance_m": station.distance_m, "yaw_deg": station.yaw_deg,
+               "lift_m": station.lift_m,
                "task_centre_xy_m": centre.round(6).tolist(), "fits": fit.fits,
                "peak_speed_share": round(fit.peak_share, 4), "recorded_s": round(fit.recorded_s, 3),
                "fastest_s": round(float(fit.fastest_s or 0.0), 3),
@@ -227,6 +264,48 @@ def showcase(args: argparse.Namespace) -> None:
     print(args.out.name, args.out.stat().st_size, "bytes")
 
 
+def lowest_shown_tip(take: dict[str, Any]) -> float:
+    """How low the operator's fingertips went over the table in the recording (m, below is negative)."""
+    path = gripper_path(KinematicChain.load(SOURCE), np.asarray(take["joints_rad"]))
+    pad = OPEN_TRAVEL_M - np.asarray(take["gripper_m"])
+    corners = [path[:, 2, 3] + path[:, 2, 0] * x + path[:, 2, 1] * side * (pad + depth)
+               for x in (-TIP_HALF_WIDTH_M, TIP_HALF_WIDTH_M) for side in (-1, 1) for depth in (0, TIP_DEPTH_M)]
+    return float(np.min(corners))
+
+
+def tally(args: argparse.Namespace) -> None:
+    """Gather the ``--grip`` runs of play.py into one record with its totals."""
+    rows = []
+    for path in sorted(args.runs.glob("run_*.json")):
+        if path.name.endswith(".report.json"):
+            continue
+        run = json.loads(path.read_text(encoding="utf-8"))
+        shown_tip = lowest_shown_tip(read_take(args.takes / f"take_{run['episode']:03d}.json"))
+        rows.append({"episode": run["episode"], **run["outcome"],
+                     "shown_tip_lowest_mm": round(shown_tip * 1000, 1),
+                     "at_torque_limit": run["outcome"]["joint_torque_share_max"] >= 0.99,
+                     "touched_surface": any("Surface" in e["body"] for e in run["events"]),
+                     "grip_events": run["grips"], "git_commit": run["provenance"]["git_commit"],
+                     "git_dirty": run["provenance"]["git_dirty"], "recording_sha256": sha256(path)})
+    if not rows:
+        raise SystemExit("no runs found")
+
+    def count(chosen: list[dict[str, Any]]) -> dict[str, int]:
+        return {"takes": len(chosen), "placed": sum(r["placed"] for r in chosen),
+                "shown_placed": sum(r["shown_placed"] for r in chosen),
+                "first_grip_lifted": sum(r["first_grip_lifted"] for r in chosen),
+                "at_torque_limit": sum(r["at_torque_limit"] for r in chosen),
+                "placed_below_torque_limit": sum(r["placed"] and not r["at_torque_limit"] for r in chosen),
+                "touched_surface": sum(r["touched_surface"] for r in chosen),
+                "shown_tip_at_or_below_surface": sum(r["shown_tip_lowest_mm"] <= 0 for r in chosen)}
+
+    report = {"grip": run["grip"], "scene": {k: run["scene"][k] for k in ("scale", "distance_m", "yaw_deg", "lift_m") if k in run["scene"]},
+              "all": count(rows), "one_grip": count([r for r in rows if r["grips"] == 1]),
+              "several_grips": count([r for r in rows if r["grips"] > 1]), "runs": rows}
+    args.out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({k: report[k] for k in ("all", "one_grip", "several_grips")}, indent=1))
+
+
 def main() -> None:
     """Parse the command and run it."""
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
@@ -242,7 +321,17 @@ def main() -> None:
     b.add_argument("--scale", type=float, required=True)
     b.add_argument("--distance", type=float, required=True)
     b.add_argument("--yaw", type=float, default=0.0)
+    b.add_argument("--lift", type=float, default=0.0, help="carry the path this much higher (m)")
     b.set_defaults(run=plan)
+    d = sub.add_parser("takes")
+    d.add_argument("dataset", type=Path)
+    d.add_argument("--out", type=Path, required=True)
+    d.set_defaults(run=takes)
+    e = sub.add_parser("tally")
+    e.add_argument("runs", type=Path)
+    e.add_argument("--takes", type=Path, required=True, help="folder written by the takes command")
+    e.add_argument("--out", type=Path, required=True)
+    e.set_defaults(run=tally)
     c = sub.add_parser("showcase")
     c.add_argument("replay", type=Path)
     c.add_argument("--every", type=int, default=4)
