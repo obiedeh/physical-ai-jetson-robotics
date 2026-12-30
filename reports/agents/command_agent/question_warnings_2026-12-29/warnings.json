@@ -221,6 +221,50 @@
         },
         "errors": []
       }
+    },
+    "human_1": {
+      "old": {
+        "right_plan_confirmed": {
+          "count": 6,
+          "of": 6,
+          "interval_95": [
+            0.61,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 8,
+          "of": 8,
+          "interval_95": [
+            0.676,
+            1.0
+          ],
+          "not_met": []
+        },
+        "errors": []
+      },
+      "new": {
+        "right_plan_confirmed": {
+          "count": 6,
+          "of": 6,
+          "interval_95": [
+            0.61,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 8,
+          "of": 8,
+          "interval_95": [
+            0.676,
+            1.0
+          ],
+          "not_met": []
+        },
+        "errors": []
+      }
     }
   }
 }

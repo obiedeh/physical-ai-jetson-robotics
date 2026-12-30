@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-30: Recorded the results of the question-warning test (`reports/agents/command_agent/question_warnings_2026-12-29/RESULTS.md`). Four of seven targets met. One person refused 8 of 8 wrong plans with either wording, so no benefit was shown; agents confirmed 4 of 54 wrong plans with warnings and none without; 14 of 34 right plans got a needless warning. The person answered on one page instead of in the terminal quiz. The step stays off by default. Status: measured, no planner or simulator run.
 - 2026-12-29: Added the answers of four agents to the old and new confirmation wording, as received. With warnings they confirmed 4 of 54 wrong plans, without warnings none, so that target was missed; all right plans were confirmed with both. Status: partial; no person has answered yet.
 - 2026-12-29: Added the quiz, the four agent forms and the computer measurement of the warnings on unseen commands (`reports/agents/command_agent/question_warnings_2026-12-29/warnings.json`), committed before any reader answered. Three of four targets met; needless warnings on right plans were 14 of 34, above the 20 percent limit. Status: partial.
 - 2026-12-29: Added the 60 new commands for the question-warning test (`reports/agents/command_agent/question_warnings_2026-12-29/suite.json`), committed as received and before any measurement.
