@@ -1,0 +1,75 @@
+{
+ "what": "The five runs in which the gripper touched the arm, repeated with the arm's collision shape cut into up to 64 closer-fitting pieces per link.",
+ "runs": [
+  {
+   "episode": 14,
+   "gripper_on_arm_s": [
+    4.68,
+    5.97
+   ],
+   "placed": true,
+   "contact_pairs": 1,
+   "tool_error_mm_max": 60.79,
+   "joint_torque_share_max": 1.8557,
+   "git_commit": "419653fec98e27194eedb7183f56b50e15c18023",
+   "git_dirty": false,
+   "recording_sha256": "3f0ce164d0b6752d89d9fa1ca3722a6db19f30e4bd6370705028f36f130120a1"
+  },
+  {
+   "episode": 17,
+   "gripper_on_arm_s": [
+    1.43,
+    25.88
+   ],
+   "placed": true,
+   "contact_pairs": 1,
+   "tool_error_mm_max": 79.939,
+   "joint_torque_share_max": 1.3267,
+   "git_commit": "419653fec98e27194eedb7183f56b50e15c18023",
+   "git_dirty": false,
+   "recording_sha256": "5f531971a2074e4e76f1e56e85820508a62d006fc66b9c41ea9ff7bd8134b3a6"
+  },
+  {
+   "episode": 20,
+   "gripper_on_arm_s": [
+    3.58,
+    4.52
+   ],
+   "placed": true,
+   "contact_pairs": 1,
+   "tool_error_mm_max": 26.558,
+   "joint_torque_share_max": 1.6846,
+   "git_commit": "419653fec98e27194eedb7183f56b50e15c18023",
+   "git_dirty": false,
+   "recording_sha256": "c662fd6fed07ecc001d59b0616892c32c51367f6be02a7d32bda47530468fbce"
+  },
+  {
+   "episode": 21,
+   "gripper_on_arm_s": [
+    51.27,
+    51.47
+   ],
+   "placed": true,
+   "contact_pairs": 1,
+   "tool_error_mm_max": 4.196,
+   "joint_torque_share_max": 1.0117,
+   "git_commit": "419653fec98e27194eedb7183f56b50e15c18023",
+   "git_dirty": false,
+   "recording_sha256": "b0a26af4fca9255fade739918a4d760463511f77522887d9f652e93b85e16c2f"
+  },
+  {
+   "episode": 23,
+   "gripper_on_arm_s": [
+    4.28,
+    65.98
+   ],
+   "placed": false,
+   "contact_pairs": 1,
+   "tool_error_mm_max": 129.931,
+   "joint_torque_share_max": 1.0329,
+   "git_commit": "419653fec98e27194eedb7183f56b50e15c18023",
+   "git_dirty": false,
+   "recording_sha256": "66ed68b96fb868f45c33470a7431b32e260d71c3db88c1b1d9ebe8220a6b6a5f"
+  }
+ ]
+}

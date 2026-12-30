@@ -34,16 +34,21 @@ from synria_lerobot.arm_transfer import (  # noqa: E402
     FitResult,
     Station,
     TargetArm,
+    WristUse,
+    cylinder,
     fit_take,
     gripper_path,
     smooth,
+    wrist_use,
 )
+from synria_lerobot.arm_transfer import Load as WristLoad  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "config" / "synria_kinematics.json"
 SCALES = (1.0, 2.0, 3.0, 4.0)
 DISTANCES = (0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1)
 YAWS = (0.0, 90.0, 180.0, 270.0)
+PART_DIAMETER_M, PART_HEIGHT_M = 0.0413, 0.0699  # the cup in the recorded scene, before scaling
 CLOSED_COMMAND_M = 0.005  # a finger command past this is a grip
 RESET_STEP_M = 0.02  # a cup that moves this far in one sample with the arm still was reset
 STILL_RAD = 0.001
@@ -99,14 +104,54 @@ def solve(take: dict[str, Any], arm_path: Path, station: Station) -> FitResult |
     return fit_take(TargetArm.load(arm_path), path, centre, station, float(take["rate_hz"]))
 
 
+def part_mass(example: dict[str, Any], scale: float) -> float:
+    """Weight of a solid cylinder of the cup's outer size at this scale (kg)."""
+    return float(example["part_density_kg_m3"] * np.pi / 4 * PART_DIAMETER_M**2 * PART_HEIGHT_M * scale**3)
+
+
+def held_at(take: dict[str, Any], scale: float) -> list[tuple[float, float, float]]:
+    """The part's middle in the tool frame at each grip that lifted it, taken as held rigidly."""
+    path = gripper_path(KinematicChain.load(SOURCE), smooth(np.asarray(take["joints_rad"])))
+    cup, command = np.asarray(take["object_xyz_m"]), np.asarray(take["gripper_command_m"])
+    closed = np.concatenate([[0], (command > CLOSED_COMMAND_M).astype(int), [0]])
+    found = []
+    for first, last in zip(np.flatnonzero(np.diff(closed) == 1), np.flatnonzero(np.diff(closed) == -1),
+                           strict=True):
+        if cup[first:last, 2].max() - cup[first, 2] < 0.01:
+            continue
+        middle = cup[first] + [0.0, 0.0, PART_HEIGHT_M / 2]
+        x, y, z = scale * path[first, :3, :3].T @ (middle - path[first, :3, 3])
+        found.append((float(x), float(y), float(z)))
+    return found
+
+
+def wrist_check(take: dict[str, Any], arm: TargetArm, raw: dict[str, Any], fit: FitResult) -> WristUse | None:
+    """The worst use of the wrist rating over the take, for an arm that has one."""
+    if arm.wrist is None:
+        return None
+    example, scale = raw["example_load"], fit.station.scale
+    gripper = WristLoad(example["gripper_mass_kg"], (0.0, 0.0, -example["gripper_centre_from_tip_m"]))
+    uses = [wrist_use(arm, fit.joints_rad[::5], [gripper, cylinder(
+        part_mass(example, scale), PART_DIAMETER_M * scale, PART_HEIGHT_M * scale, centre)])
+        for centre in held_at(take, scale) or [(0.0, 0.0, 0.0)]]
+    return max(uses, key=lambda use: use.peak)
+
+
 def _cell(job: tuple[dict[str, Any], Path, Station]) -> dict[str, Any]:
     take, arm_path, station = job
     fit = solve(take, arm_path, station)
     row: dict[str, Any] = {"episode": take["episode"], "scale": station.scale,
                            "distance_m": station.distance_m, "yaw_deg": station.yaw_deg}
+    raw = json.loads(arm_path.read_text(encoding="utf-8"))
+    if "station_grid" in raw:
+        row["surface_height_m"] = station.surface_height_m
     if fit is None:
         return {**row, "fits": False, "problems": ["cannot reach the start of the task"]}
-    return {**row, "fits": fit.fits, "problems": list(fit.problems),
+    use = wrist_check(take, TargetArm.load(arm_path), raw, fit)
+    problems = [*fit.problems, *([use.problem] if use and use.problem else [])]
+    if use:
+        row |= {"wrist_share": round(use.peak, 4)}
+    return {**row, "fits": not problems, "problems": problems,
             "peak_speed_share": round(fit.peak_share, 4), "recorded_s": round(fit.recorded_s, 2),
             "fastest_s": None if fit.fastest_s is None else round(fit.fastest_s, 2),
             "busiest": fit.busiest,
@@ -115,21 +160,24 @@ def _cell(job: tuple[dict[str, Any], Path, Station]) -> dict[str, Any]:
 
 def best_station(rows: list[dict[str, Any]], scale: float) -> dict[str, Any]:
     """The station that suits the most takes at one size; ties go to the lower median speed share."""
-    groups: dict[tuple[float, float], list[dict[str, Any]]] = {}
+    groups: dict[tuple[float, float, float | None], list[dict[str, Any]]] = {}
     for row in rows:
         if row["scale"] == scale:
-            groups.setdefault((row["distance_m"], row["yaw_deg"]), []).append(row)
+            groups.setdefault((row["distance_m"], row["yaw_deg"], row.get("surface_height_m")), []).append(row)
     ranked = sorted(groups.items(), key=lambda item: (
         -sum(r["fits"] for r in item[1]),
         float(np.median([r.get("peak_speed_share", 9.0) for r in item[1]]))))
-    (distance, yaw), chosen = ranked[0]
+    (distance, yaw, height), chosen = ranked[0]
     fitting = [r for r in chosen if r["fits"]]
     reasons: dict[str, int] = {}
     for row in chosen:
         for problem in row["problems"]:
-            key = ("speed" if "speed" in problem else "work surface" if "surface" in problem else "reach")
+            key = ("weight" if "wrist" in problem else "speed" if "speed" in problem else "work surface" if "surface" in problem else "reach")
             reasons[key] = reasons.get(key, 0) + 1
-    return {"scale": scale, "distance_m": distance, "yaw_deg": yaw, "takes": len(chosen),
+    extra: dict[str, Any] = {} if height is None else {"surface_height_m": height}
+    if any("wrist_share" in r for r in chosen):
+        extra["median_wrist_share"] = _median([r for r in chosen if "wrist_share" in r], "wrist_share")
+    return {"scale": scale, "distance_m": distance, "yaw_deg": yaw, **extra, "takes": len(chosen),
             "fit": len(fitting), "reasons_not_fit": reasons,
             "tool_speed_sets_the_pace": sum(r["busiest"] == "tool" for r in fitting),
             "median_recorded_s": _median(fitting, "recorded_s"),
@@ -145,10 +193,10 @@ def fit_card(report: dict[str, Any]) -> str:
     """One page a plant manager can read."""
     pick = report["recommended"]
     yes = pick["fit"] == pick["takes"]
-    answer = "Yes, on reach and speed." if yes else (
+    answer = ("Yes, on reach, speed and weight." if "part_mass_kg" in pick else "Yes, on reach and speed.") if yes else (
         f"For {pick['fit']} of {pick['takes']} demonstrations." if pick["fit"] else "Not at this size.")
     rows = "".join(
-        f"<tr><td>{s['scale']:g}x</td><td>{s['distance_m']:g} m</td><td>{s['yaw_deg']:g} degrees</td><td>{s['fit']} of {s['takes']}</td>"
+        f"<tr><td>{s['scale']:g}x{'' if 'part_mass_kg' not in s else ', ' + format(s['part_mass_kg'], '.0f') + ' kg'}</td><td>{s['distance_m']:g} m</td><td>{s['yaw_deg']:g} degrees</td><td>{s['fit']} of {s['takes']}</td>"
         f"<td>{'' if s['median_fastest_s'] is None else format(s['median_fastest_s'], '.0f') + ' s'}</td>"
         f"<td>{html.escape(', '.join(s['reasons_not_fit']) or 'none')}</td></tr>"
         for s in report["by_scale"])
@@ -159,6 +207,7 @@ def fit_card(report: dict[str, Any]) -> str:
     hand = pick["tool_speed_sets_the_pace"]
     limit = "" if not pick["fit"] else (
         f"In {hand} of {pick['fit']} demonstrations the hand's top speed sets the pace, not a joint.")
+    part = f", with a {pick['part_mass_kg']:.0f} kg steel part" if "part_mass_kg" in pick else ""
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Fit card</title><style>
 body{{font:17px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#141a17;background:#fff;max-width:820px;margin:40px auto;padding:0 24px}}
 h1{{font-size:34px;line-height:1.15;margin:0 0 6px}}h2{{font-size:19px;margin:32px 0 8px}}.q{{color:#4b5751;margin:0 0 20px}}
@@ -166,13 +215,13 @@ h1{{font-size:34px;line-height:1.15;margin:0 0 6px}}h2{{font-size:19px;margin:32
 .a b{{display:block;font-size:30px;line-height:1.2}}.a span{{color:#4b5751;font-size:15px}}
 table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #d9dfdc}}th{{font-size:14px;color:#4b5751}}
 li{{margin:3px 0}}footer{{margin-top:28px;font-size:14px;color:#4b5751}}</style>
-<h1>{html.escape(answer)}</h1><p class="q">Could a {html.escape(report['arm'])} do this task, at {pick['scale']:g} times the size it was shown?</p>
+<h1>{html.escape(answer)}</h1><p class="q">Could a {html.escape(report['arm'])} do this task, at {pick['scale']:g} times the size it was shown{part}?</p>
 <div class="a"><div><b>{pick['fit']} of {pick['takes']}</b><span>demonstrations it can follow</span></div>
 <div><b>{pick['distance_m']:g} m</b><span>from the robot's base to the middle of the task</span></div>{fast}</div>
 <p>{limit}</p>
 <h2>Where it stops working</h2><table><tr><th>Task size</th><th>Best distance</th><th>Task turned by</th><th>Fits</th><th>Shortest time</th><th>What stops the rest</th></tr>{rows}</table>
 <h2>Check these before buying</h2><ul>{checks}</ul>
-<footer>Task shown by hand on a small arm driving its simulated twin, {html.escape(report['task'])}. Calculated, no robot was moved. Speeds held to {SPEED_SHARE * 100:.0f}% of the maker's figures, including about 1 m/s for the hand.</footer></html>
+<footer>Task shown by hand on a small arm driving its simulated twin, {html.escape(report['task'])}. Calculated, no robot was moved. Speeds held to {SPEED_SHARE * 100:.0f}% of the maker's figures, {report.get('hand_speed', 'including about 1 m/s for the hand')}.</footer></html>
 """
 
 
@@ -181,13 +230,22 @@ def study(args: argparse.Namespace) -> None:
     info = json.loads((args.dataset / "meta" / "info.json").read_text(encoding="utf-8"))
     files = sorted((args.dataset / "data").rglob("*.parquet"))
     takes = [{**read_take(f), "rate_hz": info["fps"]} for f in files]
-    stations = [Station(s, d, y) for s in SCALES for d in DISTANCES for y in YAWS]
+    raw = json.loads(args.arm.read_text(encoding="utf-8"))
+    grid = raw.get("station_grid", {"scales": SCALES, "distances_m": DISTANCES, "surface_heights_m": [0.0]})
+    if args.scale not in grid["scales"]:
+        raise SystemExit(f"--scale must be one of {list(grid['scales'])}")
+    stations = [Station(s, d, y, h) for s in grid["scales"] for d in grid["distances_m"] for y in YAWS
+                for h in grid["surface_heights_m"]]
     with ProcessPoolExecutor(args.workers) as pool:
         rows = list(pool.map(_cell, [(t, args.arm, s) for t in takes for s in stations], chunksize=4))
-    by_scale = [best_station(rows, s) for s in SCALES]
+    by_scale = [best_station(rows, s) for s in grid["scales"]]
+    loaded = {"example_load": raw["example_load"], "wrist_rating": raw["wrist"],
+              "hand_speed": f"and {raw['tool_speed_limit_m_s']:g} m/s chosen for the hand"} if "wrist" in raw else {}
+    for best in by_scale if loaded else []:
+        best["part_mass_kg"] = round(part_mass(raw["example_load"], best["scale"]), 1)
     pick = next(s for s in by_scale if s["scale"] == args.scale)
-    here = sorted((r for r in rows if (r["scale"], r["distance_m"], r["yaw_deg"]) ==
-                   (pick["scale"], pick["distance_m"], pick["yaw_deg"])),
+    spot = ("scale", "distance_m", "yaw_deg", "surface_height_m")
+    here = sorted((r for r in rows if all(r.get(k) == pick.get(k) for k in spot)),
                   key=lambda r: (not r["fits"], r.get("peak_speed_share", 9.0)))
     chosen = {"typical": here[(len(here) - 1) // 2]["episode"], "hardest": here[-1]["episode"]}
     report = {
@@ -196,14 +254,18 @@ def study(args: argparse.Namespace) -> None:
         "stations_tried": len(stations), "recommended": pick, "by_scale": by_scale,
         "shown_takes": chosen,
         "shown_takes_rule": "At the recommended station, takes ranked by peak speed share: the middle one and the last one.",
-        "not_checked": ["Weight of the part and the gripper", "Whether the gripper holds the part",
+        **loaded,
+        "not_checked": ["The real weight of the part and the gripper" if loaded else
+                        "Weight of the part and the gripper",
+                        *(["The gripper against the robot's own arm"] if loaded else []), "Whether the gripper holds the part",
                         "Collisions with the machine, guards and people",
                         "The safety assessment for the real cell"],
     }
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "study.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     columns = ["episode", "scale", "distance_m", "yaw_deg", "fits", "peak_speed_share", "recorded_s",
-               "fastest_s", "busiest", "surface_clearance_m", "problems"]
+               "fastest_s", "busiest", "surface_clearance_m",
+               *(["surface_height_m", "wrist_share"] if loaded else []), "problems"]
     with (args.out / "study_rows.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, columns)
         writer.writeheader()
@@ -230,16 +292,18 @@ def takes(args: argparse.Namespace) -> None:
 def plan(args: argparse.Namespace) -> None:
     """Solve one take at one station and write the joint path."""
     take = read_take(args.take)
-    station = Station(args.scale, args.distance, args.yaw, lift_m=args.lift)
+    station = Station(args.scale, args.distance, args.yaw, args.surface_height, args.lift)
     fit = solve(take, args.arm, station)
     if fit is None or not fit.follows:
         raise SystemExit("the arm cannot follow this take at this station")
     centre = (np.asarray(take["object_xyz_m"][0][:2]) + np.asarray(take["target_xy_m"])) / 2
+    use = wrist_check(take, TargetArm.load(args.arm), json.loads(args.arm.read_text(encoding="utf-8")), fit)
     payload = {"arm": TargetArm.load(args.arm).model, "arm_config_sha256": sha256(args.arm),
                "take_sha256": sha256(args.take), "episode": take["episode"], "rate_hz": take["rate_hz"],
                "scale": station.scale, "distance_m": station.distance_m, "yaw_deg": station.yaw_deg,
-               "lift_m": station.lift_m,
-               "task_centre_xy_m": centre.round(6).tolist(), "fits": fit.fits,
+               "surface_height_m": station.surface_height_m, "lift_m": station.lift_m,
+               "task_centre_xy_m": centre.round(6).tolist(), "fits": fit.fits and not (use and use.problem),
+               **({"wrist_share": round(use.peak, 4)} if use else {}),
                "peak_speed_share": round(fit.peak_share, 4), "recorded_s": round(fit.recorded_s, 3),
                "fastest_s": round(float(fit.fastest_s or 0.0), 3),
                "joints_rad": fit.joints_rad.round(6).tolist()}
@@ -299,7 +363,7 @@ def tally(args: argparse.Namespace) -> None:
                 "touched_surface": sum(r["touched_surface"] for r in chosen),
                 "shown_tip_at_or_below_surface": sum(r["shown_tip_lowest_mm"] <= 0 for r in chosen)}
 
-    report = {"grip": run["grip"], "scene": {k: run["scene"][k] for k in ("scale", "distance_m", "yaw_deg", "lift_m") if k in run["scene"]},
+    report = {"grip": run["grip"], "scene": {k: run["scene"][k] for k in ("scale", "distance_m", "yaw_deg", "surface_height_m", "lift_m") if k in run["scene"]},
               "all": count(rows), "one_grip": count([r for r in rows if r["grips"] == 1]),
               "several_grips": count([r for r in rows if r["grips"] > 1]), "runs": rows}
     args.out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
@@ -313,7 +377,7 @@ def main() -> None:
     a = sub.add_parser("study")
     a.add_argument("dataset", type=Path)
     a.add_argument("--task", default="cup pick and place")
-    a.add_argument("--scale", type=float, default=2.0, choices=SCALES, help="size the card answers for")
+    a.add_argument("--scale", type=float, default=2.0, help="size the card answers for")
     a.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) // 2))
     a.set_defaults(run=study)
     b = sub.add_parser("plan")
@@ -321,6 +385,7 @@ def main() -> None:
     b.add_argument("--scale", type=float, required=True)
     b.add_argument("--distance", type=float, required=True)
     b.add_argument("--yaw", type=float, default=0.0)
+    b.add_argument("--surface-height", type=float, default=0.0, help="work surface above the robot's base (m)")
     b.add_argument("--lift", type=float, default=0.0, help="carry the path this much higher (m)")
     b.set_defaults(run=plan)
     d = sub.add_parser("takes")

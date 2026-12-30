@@ -1,0 +1,45 @@
+{
+  "version": "synria_kinematics_v1",
+  "model": "FANUC R-2000iC/210F",
+  "source": "Joint origins, axes, position and speed limits from r2000ic_210f in FANUC's own fanuc_description repository, commit fb40c980 (Apache-2.0). Speeds, reach and mass agree with FANUC's catalogue RR-2000iC(E)-09a. Numbers only; no maker's file is in this repository.",
+  "joint_names": ["J1", "J2", "J3", "J4", "J5", "J6"],
+  "chain": [
+    {"xyz": [0.0, 0.0, 0.67], "rpy": [0.0, 0.0, 0.0], "axis": [0.0, 0.0, 1.0]},
+    {"xyz": [0.312, 0.0, 0.0], "rpy": [0.0, 0.0, 0.0], "axis": [0.0, 1.0, 0.0]},
+    {"xyz": [0.0, 0.0, 1.075], "rpy": [0.0, 0.0, 0.0], "axis": [0.0, -1.0, 0.0]},
+    {"xyz": [0.0, 0.0, 0.225], "rpy": [0.0, 0.0, 0.0], "axis": [-1.0, 0.0, 0.0]},
+    {"xyz": [1.28, 0.0, 0.0], "rpy": [0.0, 0.0, 0.0], "axis": [0.0, -1.0, 0.0]},
+    {"xyz": [0.0, 0.0, 0.0], "rpy": [0.0, 0.0, 0.0], "axis": [-1.0, 0.0, 0.0]}
+  ],
+  "tool": {
+    "frame": "example_gripper_tip",
+    "xyz": [0.665, 0.0, 0.0],
+    "rpy": [3.14159265358979, -1.5707963267949, 0.0],
+    "note": "The flange is 0.215 m past the J5 centre. An example gripper 45 cm long points straight out from it, turned to FANUC's flange frame. Set this to the real gripper."
+  },
+  "calibration_offsets_deg": {"simulation": {}},
+  "speed_limits_deg_s": [120.0, 105.0, 110.0, 140.0, 140.0, 220.0],
+  "position_limits_deg": [[-185.0, 185.0], [-60.0, 76.0], [-79.0, 180.0], [-360.0, 360.0], [-125.0, 125.0], [-360.0, 360.0]],
+  "position_limits_note": "J3 here is the angle between the two arm sections, which FANUC's driver documentation calls the J2J3 interaction angle. The catalogue's 312 degrees of J3 is measured from the horizontal, so the two ranges are not the same number.",
+  "tool_speed_limit_m_s": 2.0,
+  "tool_speed_note": "Chosen. The catalogue gives no top speed for the tool.",
+  "arm_radius_m": 0.2,
+  "arm_radius_note": "Chosen, to cover the forearm.",
+  "wrist": {
+    "payload_kg": 210.0,
+    "moment_nm": [1360.0, 1360.0, 735.0],
+    "inertia_kg_m2": [147.0, 147.0, 82.0],
+    "note": "Rated load at J4, J5 and J6, from FANUC's catalogue RR-2000iC(E)-09a."
+  },
+  "example_load": {
+    "gripper_mass_kg": 50.0,
+    "gripper_centre_from_tip_m": 0.25,
+    "part_density_kg_m3": 7850.0,
+    "note": "Chosen. The part is a solid steel cylinder of the cup's outer size, scaled."
+  },
+  "station_grid": {
+    "scales": [3.0, 4.0, 5.0, 6.0],
+    "distances_m": [1.2, 1.4, 1.6, 1.8, 2.0, 2.2],
+    "surface_heights_m": [0.4, 0.8]
+  }
+}
