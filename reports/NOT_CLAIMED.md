@@ -1,6 +1,6 @@
 # What Is Not Established
 
-Updated 2026-12-28. Active work; these exclusions apply to the repository's
+Updated 2026-12-30. Active work; these exclusions apply to the repository's
 current public claims.
 
 - Autonomous real-arm pick and place.
@@ -24,6 +24,10 @@ current public claims.
   higher). The gripper, weight and friction are
   chosen values; cell collisions and safety are not covered
   ([report](arm_transfer/README.md)).
+- That the command agent is safe for, or has controlled, a physical arm or an
+  Isaac scene. Its results are planning checks in an empty MoveIt scene, and its
+  confirmation question is not a safety gate
+  ([overview](../agents/command_agent/README.md)).
 - Sustained thermal and safety validation. The committed Thor benchmark and Orin
   day-one probes are short runs, not thermal soak or safety qualification.
 
