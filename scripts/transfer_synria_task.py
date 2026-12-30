@@ -7,7 +7,9 @@
 tries each one at a grid of task sizes, distances and directions, and writes the counts, the
 recommended station, the typical and the hardest take, and a one-page fit card. ``plan`` solves
 one saved take at one station and writes the arm's joint path for isaac/arm_transfer/play.py.
-``takes`` writes every take of a session as JSON. ``tally`` totals the gripper runs. ``showcase`` thins the recording play.py writes. No command here moves a robot.
+``takes`` writes every take of a session as JSON. ``policy-takes`` does the same for the attempts
+of a trained policy, from the trace of a scored campaign, and ``plans`` solves a folder of takes at
+one station. ``tally`` totals the gripper runs. ``showcase`` thins the recording play.py writes. No command here moves a robot.
 """
 
 # ruff: noqa: E501
@@ -97,11 +99,58 @@ def read_take(path: Path) -> dict[str, Any]:
             "object_xyz_m": goal[:, :3].round(5).tolist(), "target_xy_m": goal[0, 3:5].round(5).tolist()}
 
 
+def even_rows(times: np.ndarray, rows: np.ndarray, rate_hz: float) -> np.ndarray:
+    """Rows at an even rate, by cubic interpolation on their own uneven time stamps."""
+    slope = np.gradient(rows, times, axis=0)
+    wanted = np.arange(int((times[-1] - times[0]) * rate_hz) + 1) / rate_hz + times[0]
+    i = np.clip(np.searchsorted(times, wanted, side="right") - 1, 0, len(times) - 2)
+    h = (times[i + 1] - times[i])[:, None]
+    u = ((wanted - times[i])[:, None] / h)
+    return np.asarray((2 * u**3 - 3 * u**2 + 1) * rows[i] + (u**3 - 2 * u**2 + u) * h * slope[i]
+                      + (-2 * u**3 + 3 * u**2) * rows[i + 1] + (u**3 - u**2) * h * slope[i + 1])
+
+
+def policy_take(rows: list[dict[str, Any]], centre_xy_m: list[float], rate_hz: float = 15.0,
+                hold_s: float = 1.5) -> dict[str, Any]:
+    """One attempt of a trained policy in the form of a take.
+
+    The arm angles are the measured ones; the gripper follows the policy's own command. That
+    command starts part closed while the gripper opens from its start pose, so it counts as open
+    until the policy first asks for open. The last pose is held, so a hold can be judged.
+    """
+    times = np.array([row["t_s"] for row in rows], dtype=float)
+    asked: list[float] = []
+    last = 0.0
+    for row in rows:
+        last = last if row["action"] is None else float(row["action"][6])
+        asked.append(last if row["action"] is not None or asked else np.inf)
+    opened = np.flatnonzero(np.asarray(asked) <= CLOSED_COMMAND_M)
+    start = int(opened[0]) if len(opened) else len(asked)
+    asked[:start] = [0.0] * start
+    state = np.array([row["state"] for row in rows], dtype=float)
+    cup = np.array([row["cup_m"] for row in rows], dtype=float)
+    even = even_rows(times, np.column_stack([state, cup]), rate_hz)
+    at = np.arange(len(even)) / rate_hz + times[0]
+    command = np.asarray(asked)[np.clip(np.searchsorted(times, at + 1e-9, side="right") - 1, 0, None)]
+    extra = int(round(hold_s * rate_hz))
+    even = np.vstack([even, np.repeat(even[-1:], extra, axis=0)])
+    command = np.concatenate([command, np.repeat(command[-1:], extra)])
+    return {"joints_rad": even[:, :6].round(6).tolist(), "gripper_m": even[:, 6].round(6).tolist(),
+            "gripper_command_m": command.round(6).tolist(), "object_xyz_m": even[:, 7:].round(5).tolist(),
+            "target_xy_m": None, "task_centre_xy_m": centre_xy_m, "rate_hz": rate_hz}
+
+
+def task_centre(take: dict[str, Any]) -> np.ndarray:
+    """The point that is set down at the station: given, or midway from the cup to its mark."""
+    if "task_centre_xy_m" in take:
+        return np.asarray(take["task_centre_xy_m"], dtype=float)
+    return np.asarray((np.asarray(take["object_xyz_m"][0][:2]) + np.asarray(take["target_xy_m"])) / 2)
+
+
 def solve(take: dict[str, Any], arm_path: Path, station: Station) -> FitResult | None:
     """Fit one take at one station."""
     path = gripper_path(KinematicChain.load(SOURCE), smooth(np.asarray(take["joints_rad"])))
-    centre = (np.asarray(take["object_xyz_m"][0][:2]) + np.asarray(take["target_xy_m"])) / 2
-    return fit_take(TargetArm.load(arm_path), path, centre, station, float(take["rate_hz"]))
+    return fit_take(TargetArm.load(arm_path), path, task_centre(take).tolist(), station, float(take["rate_hz"]))
 
 
 def part_mass(example: dict[str, Any], scale: float) -> float:
@@ -289,26 +338,78 @@ def takes(args: argparse.Namespace) -> None:
             json.dumps(take) + "\n", encoding="utf-8")
 
 
+def policy_takes(args: argparse.Namespace) -> None:
+    """Write every attempt of a scored policy campaign as one JSON file each."""
+    trials = json.loads(args.trials.read_text(encoding="utf-8"))
+    attempts: dict[int, list[dict[str, Any]]] = {}
+    for line in args.trace.read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        attempts.setdefault(row["trial"], []).append(row)
+    if sorted(attempts) != [t["index"] for t in trials["trials"]]:
+        raise SystemExit("the trace and the trial report do not hold the same attempts")
+    args.out.mkdir(parents=True, exist_ok=True)
+    source = {"policy_id": trials["policy"]["policy_id"], "step": trials["policy"]["step"],
+              "checkpoint_sha256": trials["policy"]["checkpoint_content_sha256"],
+              "task_id": trials["task_id"], "score_rule": trials["score_rule"],
+              "placement_seed": trials["config"]["placement_seed"],
+              "lift_m": trials["config"]["lift_m"], "hold_s": trials["config"]["hold_s"],
+              "trace_sha256": sha256(args.trace), "trials_sha256": sha256(args.trials)}
+    for trial in trials["trials"]:
+        take = {"episode": args.first_episode + trial["index"], **policy_take(attempts[trial["index"]], args.centre),
+                "policy": {**source, "trial": trial["index"], "success": trial["success"]}}
+        (args.out / f"take_{take['episode']:03d}.json").write_text(json.dumps(take) + "\n", encoding="utf-8")
+
+
+def plan_record(take_path: Path, arm_path: Path, station: Station) -> tuple[dict[str, Any] | None, list[str]]:
+    """One take solved at one station: the plan, and the reasons it does not fit."""
+    take = read_take(take_path)
+    fit = solve(take, arm_path, station)
+    if fit is None:
+        return None, ["cannot reach the start of the task"]
+    if not fit.follows:
+        return None, list(fit.problems)
+    arm = TargetArm.load(arm_path)
+    use = wrist_check(take, arm, json.loads(arm_path.read_text(encoding="utf-8")), fit)
+    problems = [*fit.problems, *([use.problem] if use and use.problem else [])]
+    return {"arm": arm.model, "arm_config_sha256": sha256(arm_path),
+            "take_sha256": sha256(take_path), "episode": take["episode"], "rate_hz": take["rate_hz"],
+            "scale": station.scale, "distance_m": station.distance_m, "yaw_deg": station.yaw_deg,
+            "surface_height_m": station.surface_height_m, "lift_m": station.lift_m,
+            "task_centre_xy_m": task_centre(take).round(6).tolist(), "fits": not problems,
+            **({"wrist_share": round(use.peak, 4)} if use else {}),
+            "peak_speed_share": round(fit.peak_share, 4), "recorded_s": round(fit.recorded_s, 3),
+            "fastest_s": round(float(fit.fastest_s or 0.0), 3),
+            "joints_rad": fit.joints_rad.round(6).tolist()}, problems
+
+
 def plan(args: argparse.Namespace) -> None:
     """Solve one take at one station and write the joint path."""
-    take = read_take(args.take)
     station = Station(args.scale, args.distance, args.yaw, args.surface_height, args.lift)
-    fit = solve(take, args.arm, station)
-    if fit is None or not fit.follows:
+    payload, _ = plan_record(args.take, args.arm, station)
+    if payload is None:
         raise SystemExit("the arm cannot follow this take at this station")
-    centre = (np.asarray(take["object_xyz_m"][0][:2]) + np.asarray(take["target_xy_m"])) / 2
-    use = wrist_check(take, TargetArm.load(args.arm), json.loads(args.arm.read_text(encoding="utf-8")), fit)
-    payload = {"arm": TargetArm.load(args.arm).model, "arm_config_sha256": sha256(args.arm),
-               "take_sha256": sha256(args.take), "episode": take["episode"], "rate_hz": take["rate_hz"],
-               "scale": station.scale, "distance_m": station.distance_m, "yaw_deg": station.yaw_deg,
-               "surface_height_m": station.surface_height_m, "lift_m": station.lift_m,
-               "task_centre_xy_m": centre.round(6).tolist(), "fits": fit.fits and not (use and use.problem),
-               **({"wrist_share": round(use.peak, 4)} if use else {}),
-               "peak_speed_share": round(fit.peak_share, 4), "recorded_s": round(fit.recorded_s, 3),
-               "fastest_s": round(float(fit.fastest_s or 0.0), 3),
-               "joints_rad": fit.joints_rad.round(6).tolist()}
     args.out.write_text(json.dumps(payload) + "\n", encoding="utf-8")
     print({k: v for k, v in payload.items() if k != "joints_rad"})
+
+
+def plans(args: argparse.Namespace) -> None:
+    """Solve every take of a folder at one station; list the ones the arm cannot follow."""
+    station = Station(args.scale, args.distance, args.yaw, args.surface_height, args.lift)
+    files = sorted(args.takes.glob("take_*.json"))
+    args.out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    with ProcessPoolExecutor(args.workers) as pool:
+        for path, (payload, problems) in zip(files, pool.map(plan_record, files, [args.arm] * len(files),
+                                                             [station] * len(files)), strict=True):
+            episode = int(path.stem.split("_")[1])
+            shown = {k: v for k, v in (payload or {}).items()
+                     if k in ("peak_speed_share", "recorded_s", "fastest_s", "wrist_share")}
+            rows.append({"episode": episode, "follows": payload is not None, "fits": not problems,
+                         "problems": problems, **shown})
+            if payload is not None:
+                (args.out / f"plan_{path.name}").write_text(json.dumps(payload) + "\n", encoding="utf-8")
+    (args.out / "plans.json").write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({"takes": len(rows), "follows": sum(r["follows"] for r in rows), "fits": sum(r["fits"] for r in rows)}))
 
 
 def showcase(args: argparse.Namespace) -> None:
@@ -337,8 +438,48 @@ def lowest_shown_tip(take: dict[str, Any]) -> float:
     return float(np.min(corners))
 
 
+def tally_policy(args: argparse.Namespace) -> None:
+    """Total the runs that repeat a trained policy's attempts, by the policy's own lift rule."""
+    planned = json.loads(args.plans.read_text(encoding="utf-8"))
+    rows: list[dict[str, Any]] = []
+    for attempt in planned:
+        take = read_take(args.takes / f"take_{attempt['episode']:03d}.json")
+        row = {**attempt, "policy_lifted": take["policy"]["success"], "placement_seed": take["policy"]["placement_seed"],
+               "trial": take["policy"]["trial"], "lifted": False, "clean": False}
+        path = args.runs / f"run_{attempt['episode']:03d}.json"
+        if attempt["follows"]:
+            run = json.loads(path.read_text(encoding="utf-8"))
+            bodies = [e["body"] for e in run["events"] if "Part" not in e["body"]
+                      and not all(name.startswith("Gripper") for name in e["body"].split(" and "))]
+            touched = any("Surface" in b for b in bodies)
+            hit_arm = any("Surface" not in b for b in bodies)
+            at_limit = run["outcome"]["joint_torque_share_max"] >= 0.99
+            row |= {**run["outcome"], "lifted": run["outcome"]["held"], "touched_surface": touched,
+                    "gripper_or_arm_hit_arm": hit_arm, "at_torque_limit": at_limit,
+                    "clean": run["outcome"]["held"] and not (touched or hit_arm or at_limit),
+                    "git_commit": run["provenance"]["git_commit"], "git_dirty": run["provenance"]["git_dirty"],
+                    "recording_sha256": sha256(path)}
+        rows.append(row)
+
+    def count(chosen: list[dict[str, Any]]) -> dict[str, int]:
+        return {"attempts": len(chosen), "followed": sum(r["follows"] for r in chosen),
+                **{key: sum(bool(r.get(key)) for r in chosen)
+                   for key in ("fits", "lifted", "clean", "touched_surface", "gripper_or_arm_hit_arm", "at_torque_limit")}}
+
+    source = {k: v for k, v in take["policy"].items() if k not in ("trial", "success", "placement_seed", "trace_sha256", "trials_sha256")}
+    report = {"policy": source, "sources": sorted({(t["placement_seed"], t["trace_sha256"], t["trials_sha256"]) for t in (
+                  read_take(args.takes / f"take_{r['episode']:03d}.json")["policy"] for r in rows)}),
+              "grip": run["grip"], "scene": {k: run["scene"][k] for k in ("scale", "distance_m", "yaw_deg", "surface_height_m", "lift_m")},
+              "all": count(rows), "policy_lifted": count([r for r in rows if r["policy_lifted"]]),
+              "policy_missed": count([r for r in rows if not r["policy_lifted"]]), "runs": rows}
+    args.out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({k: report[k] for k in ("all", "policy_lifted", "policy_missed")}, indent=1))
+
+
 def tally(args: argparse.Namespace) -> None:
     """Gather the ``--grip`` runs of play.py into one record with its totals."""
+    if args.plans:
+        return tally_policy(args)
     rows = []
     for path in sorted(args.runs.glob("run_*.json")):
         if path.name.endswith(".report.json"):
@@ -388,6 +529,21 @@ def main() -> None:
     b.add_argument("--surface-height", type=float, default=0.0, help="work surface above the robot's base (m)")
     b.add_argument("--lift", type=float, default=0.0, help="carry the path this much higher (m)")
     b.set_defaults(run=plan)
+    f = sub.add_parser("plans")
+    f.add_argument("--takes", type=Path, required=True)
+    f.add_argument("--scale", type=float, required=True)
+    f.add_argument("--distance", type=float, required=True)
+    f.add_argument("--yaw", type=float, default=0.0)
+    f.add_argument("--surface-height", type=float, default=0.0, help="work surface above the robot's base (m)")
+    f.add_argument("--lift", type=float, default=0.0, help="carry the path this much higher (m)")
+    f.add_argument("--workers", type=int, default=2)
+    f.set_defaults(run=plans)
+    g = sub.add_parser("policy-takes")
+    g.add_argument("trace", type=Path)
+    g.add_argument("--trials", type=Path, required=True)
+    g.add_argument("--centre", type=float, nargs=2, required=True, help="one task centre for every attempt (m)")
+    g.add_argument("--first-episode", type=int, default=0)
+    g.set_defaults(run=policy_takes)
     d = sub.add_parser("takes")
     d.add_argument("dataset", type=Path)
     d.add_argument("--out", type=Path, required=True)
@@ -402,7 +558,9 @@ def main() -> None:
     c.add_argument("--every", type=int, default=4)
     c.add_argument("--out", type=Path, required=True)
     c.set_defaults(run=showcase)
-    for command in (a, b):
+    g.add_argument("--out", type=Path, required=True)
+    e.add_argument("--plans", type=Path, help="plans.json, so attempts the arm cannot follow are counted")
+    for command in (a, b, f):
         command.add_argument("--arm", type=Path, default=ROOT / "config" / "ur10e_arm.json")
         command.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()

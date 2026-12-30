@@ -229,7 +229,8 @@ def place(points: np.ndarray) -> np.ndarray:
 
 
 part = place(part)
-mark = place(np.array([*take["target_xy_m"], 0.0]))
+# A policy that only picks up has no mark; its attempts are judged by its own lift rule.
+mark = None if take["target_xy_m"] is None else place(np.array([*take["target_xy_m"], 0.0]))
 if args.grip:
     add_gripper_and_part()
 links = []
@@ -405,6 +406,14 @@ if args.grip:
             "off_shown_mm": round(float(np.linalg.norm(off)) * 1000, 1),
             "lean_deg": round(float(lean[after]), 1)})
 
+    def held(height: np.ndarray, needed_m: float, hold_s: float) -> bool:
+        """Raised by the needed height without a break for the needed time."""
+        longest = count = 0
+        for up in height >= table + needed_m:
+            count = count + 1 if up else 0
+            longest = max(longest, count)
+        return bool(longest > hold_s * CONTROL_HZ)
+
     def placed(spot: np.ndarray, lifted: str, tilt: float) -> bool:
         return bool(np.linalg.norm(spot[:2] - mark[:2]) <= MARK_RADIUS_M * scale
                     and tilt <= UPRIGHT_DEG and grips and grips[-1]["released"]
@@ -415,6 +424,12 @@ if args.grip:
         "first_grip_lifted": bool(grips and grips[0]["lifted"]),
         "first_set_down_off_shown_mm": grips[0]["off_shown_mm"] if grips else None,
         "first_set_down_lean_deg": grips[0]["lean_deg"] if grips else None,
+    }
+    report |= {
+        "held": held(where[:, 2], take["policy"]["lift_m"] * scale, take["policy"]["hold_s"]),
+        "shown_held": take["policy"]["success"],
+        "highest_lift_mm": round(float(where[:, 2].max() - table) * 1000, 1),
+    } if mark is None else {
         "part_off_mark_mm": round(float(np.linalg.norm(where[-1, :2] - mark[:2])) * 1000, 1),
         "part_lean_deg": round(float(lean[-1]), 1),
         "placed": placed(where[-1], "lifted", float(lean[-1])),
@@ -423,13 +438,16 @@ if args.grip:
 replay = {
     "schema": "simulation_replay_v1",
     "run_id": f"arm_transfer_ep{plan['episode']:03d}_x{plan['scale']:g}_pace{args.pace:g}{'_grip' if args.grip else ''}",
-    "lane": "simulation", "task": "cup pick and place, scaled",
-    "policy": "human demonstration on the Synria leader arm, joint path solved by inverse kinematics",
+    "lane": "simulation",
+    "task": "cup pick and place, scaled" if mark is not None else "cup pick up and hold, scaled",
+    "policy": "human demonstration on the Synria leader arm, joint path solved by inverse kinematics" if mark is not None else (
+        f"recorded motion of {take['policy']['policy_id']} on the simulated Synria arm, joint path solved by inverse "
+        "kinematics; the policy does not run on this arm"),
     "seed": 0, "episode": plan["episode"],
     "provenance": {
         "git_commit": git("rev-parse", "HEAD"), "git_dirty": bool(git("status", "--porcelain", "-uno")),
         "config_sha256": plan["arm_config_sha256"], "plan_sha256": sha256(args.plan),
-        "take_sha256": plan["take_sha256"], "checkpoint_sha256": None, "simulator": "Isaac Sim",
+        "take_sha256": plan["take_sha256"], "checkpoint_sha256": take.get("policy", {}).get("checkpoint_sha256"), "simulator": "Isaac Sim",
         "simulator_version": app.app.get_app_version() if hasattr(app, "app") else "6.2",
         "board": board_label(), "started_utc": started},
     "conventions": {"length": "m", "angle": "rad", "time": "s", "up_axis": "Z", "handedness": "right",
