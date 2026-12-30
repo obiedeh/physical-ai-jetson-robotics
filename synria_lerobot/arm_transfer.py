@@ -8,8 +8,9 @@ says whether the arm follows the path, how close each joint comes to its speed l
 shortest time the same motion could take.
 
 The answer covers reach, joint range, joint speed, tool speed and the height of the arm above
-the work surface. It does not cover payload, grip, collisions with the station, or force. Nothing
-here sends a command to a robot.
+the work surface. For an arm whose maker publishes a rated wrist load it also covers the weight of
+the part and gripper. It does not cover grip, collisions with the station, or force. Nothing here
+sends a command to a robot.
 """
 
 from __future__ import annotations
@@ -32,6 +33,25 @@ SPEED_SHARE = 0.8
 ARM_RADIUS_M = 0.07
 SURFACE_CLEARANCE_M = 0.03
 SMOOTHING_WINDOW = 9
+GRAVITY_M_S2 = 9.80665
+
+
+@dataclass(frozen=True)
+class WristRating:
+    """The maker's rated load at the wrist; moment and inertia are about joints 4, 5 and 6."""
+
+    payload_kg: float
+    moment_nm: np.ndarray
+    inertia_kg_m2: np.ndarray
+
+
+@dataclass(frozen=True)
+class Load:
+    """Something the wrist carries: its centre in the tool frame, and its own largest inertia."""
+
+    mass_kg: float
+    centre_m: tuple[float, float, float]
+    own_inertia_kg_m2: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -44,6 +64,8 @@ class TargetArm:
     lower_rad: np.ndarray
     upper_rad: np.ndarray
     tool_speed_m_s: float
+    arm_radius_m: float = ARM_RADIUS_M
+    wrist: WristRating | None = None
 
     @classmethod
     def load(cls, path: Path) -> TargetArm:
@@ -55,8 +77,18 @@ class TargetArm:
             raise ValueError("a target arm needs six position ranges and six positive speed limits")
         if (limits[:, 0] >= limits[:, 1]).any() or float(raw["tool_speed_limit_m_s"]) <= 0:
             raise ValueError("a target arm's limits must be ordered and positive")
+        wrist = None
+        if "wrist" in raw:
+            rated = raw["wrist"]
+            moment, inertia = (np.asarray(rated[key], dtype=float)
+                               for key in ("moment_nm", "inertia_kg_m2"))
+            wrist = WristRating(float(rated["payload_kg"]), moment, inertia)
+            if (wrist.payload_kg <= 0 or moment.shape != (3,) or (moment <= 0).any()
+                    or inertia.shape != (3,) or (inertia <= 0).any()):
+                raise ValueError("a wrist rating needs a payload and three moments and inertias")
         return cls(str(raw["model"]), KinematicChain(raw), speed, limits[:, 0], limits[:, 1],
-                   float(raw["tool_speed_limit_m_s"]))
+                   float(raw["tool_speed_limit_m_s"]),
+                   float(raw.get("arm_radius_m", ARM_RADIUS_M)), wrist)
 
 
 @dataclass(frozen=True)
@@ -241,7 +273,8 @@ def _follow(arm: TargetArm, path: np.ndarray, start: np.ndarray, station: Statio
         misses.append(miss)
         tilts.append(tilt)
         # Upper arm and forearm run between these centres; the gripper works at the surface.
-        clearances.append(float(origins[2:5, 2].min()) - ARM_RADIUS_M - station.surface_height_m)
+        clearances.append(float(origins[2:5, 2].min()) - arm.arm_radius_m
+                          - station.surface_height_m)
         if miss > POSITION_TOLERANCE_M or tilt > ROTATION_TOLERANCE_RAD:
             break  # off the path: this start has failed, and what follows says nothing more
     track = np.stack(rows)
@@ -262,3 +295,60 @@ def fit_take(arm: TargetArm, path: np.ndarray, task_centre_xy: Sequence[float], 
     if not runs:
         return None
     return min(runs, key=lambda run: (len(run.problems), not run.follows, run.peak_share))
+
+
+def cylinder(mass_kg: float, diameter_m: float, height_m: float,
+             centre_m: tuple[float, float, float]) -> Load:
+    """A solid cylinder, with the larger of its two inertias so its tilt does not matter."""
+    radius = diameter_m / 2
+    own = max(mass_kg * radius**2 / 2, mass_kg * (3 * radius**2 + height_m**2) / 12)
+    return Load(mass_kg, centre_m, own)
+
+
+@dataclass(frozen=True)
+class WristUse:
+    """The share of the maker's wrist rating a load uses at its worst point on the path."""
+
+    payload: float
+    moment: tuple[float, ...]
+    inertia: tuple[float, ...]
+
+    @property
+    def peak(self) -> float:
+        """The highest share of any of the seven ratings."""
+        return max(self.payload, *self.moment, *self.inertia)
+
+    @property
+    def problem(self) -> str | None:
+        """The rating that is exceeded by most, in plain words; None inside all of them."""
+        if self.peak <= 1.0:
+            return None
+        named = [("weight", self.payload)]
+        named += [(f"moment at joint {n + 4}", v) for n, v in enumerate(self.moment)]
+        named += [(f"inertia at joint {n + 4}", v) for n, v in enumerate(self.inertia)]
+        name, share = max(named, key=lambda item: item[1])
+        return f"puts {share * 100:.0f}% of the rated {name} on the wrist"
+
+
+def wrist_use(arm: TargetArm, joints_rad: np.ndarray, loads: Sequence[Load]) -> WristUse:
+    """Compare a load with the maker's rating, joint by joint, over a joint path.
+
+    The moment is the full weight at its distance from the joint's axis, as if that axis were
+    level, so it does not credit a pose that happens to hang the load straight down.
+    """
+    if arm.wrist is None:
+        raise ValueError("this arm has no wrist rating")
+    moment, inertia = np.zeros(3), np.zeros(3)
+    centres = np.array([[*load.centre_m, 1.0] for load in loads])
+    mass = np.array([load.mass_kg for load in loads])
+    own = sum(load.own_inertia_kg_m2 for load in loads)
+    for joints in joints_rad:
+        tool, origins, axes = arm.chain.joint_frames(joints, TARGET_LANE)
+        points = (centres @ tool.T)[:, :3]
+        for k in range(3):
+            arms = np.cross(points - origins[k + 3], axes[k + 3])
+            moment[k] = max(moment[k], GRAVITY_M_S2 * float(np.linalg.norm(mass @ arms)))
+            inertia[k] = max(inertia[k], float(mass @ (arms**2).sum(axis=1)) + own)
+    return WristUse(float(mass.sum()) / arm.wrist.payload_kg,
+                    tuple(float(v) for v in moment / arm.wrist.moment_nm),
+                    tuple(float(v) for v in inertia / arm.wrist.inertia_kg_m2))
