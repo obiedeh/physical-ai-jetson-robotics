@@ -236,11 +236,16 @@ class FakeArmFeed:
 
 def test_time_it_listens_read_only_and_stores_the_confirmed_window(tmp_path: Path) -> None:
     """Three moves are timed from the arm feed, a window is proposed, the operator confirms."""
+    import threading
     import time
 
     feeds: list[FakeArmFeed] = []
+    started_checked = threading.Event()
 
     def factory(topic: str) -> FakeArmFeed:
+        # Runs on the timing thread: no sample arrives until the start checks are done,
+        # so a slow machine cannot find the first move already under way.
+        assert started_checked.wait(60)
         assert topic == "/joint_states"
         feed = FakeArmFeed()
         feeds.append(feed)
@@ -255,7 +260,8 @@ def test_time_it_listens_read_only_and_stores_the_confirmed_window(tmp_path: Pat
         assert status["running"] is True and status["phase"] == "learning rest"
         with pytest.raises(RuntimeError, match="already running"):
             service.mutate(["library", "lib_roll_a_die_1", "time", "start"], {})
-        deadline = time.monotonic() + 30
+        started_checked.set()
+        deadline = time.monotonic() + 120
         while time.monotonic() < deadline:
             status = service.read(["library", "lib_roll_a_die_1", "time"], {})
             if len(status["runs"]) >= 3:

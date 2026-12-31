@@ -13,6 +13,9 @@ import pytest
 
 from synria_lerobot import recorder
 
+# Generous limit for closing a source whose worker is healthy; it normally ends at once.
+SHUTDOWN_S = 30.0
+
 
 def fake_ros(monkeypatch: pytest.MonkeyPatch, *, fail_subscription: bool = False) -> Any:
     control = SimpleNamespace(
@@ -399,7 +402,7 @@ def test_rate_measurement_counts_callbacks_not_cache_reads_over_full_window(
     control = fake_ros(monkeypatch)
     clock = SimpleNamespace(now=10.0, next_message=10.02, sleeps=[])
     monkeypatch.setattr(recorder.time, "monotonic", lambda: clock.now)
-    source = recorder.RosJointStateSource("/unused", node_name="fake", timeout_s=0.01)
+    source = recorder.RosJointStateSource("/unused", node_name="fake", timeout_s=SHUTDOWN_S)
     control.callback(joint_message(0.1))
 
     def sleep(duration: float) -> None:
@@ -431,7 +434,7 @@ def test_rate_measurement_refuses_unhealthy_callback_stream(
     clock = SimpleNamespace(now=10.0)
     monkeypatch.setattr(recorder.time, "monotonic", lambda: clock.now)
     source = recorder.RosJointStateSource(
-        "/unused", node_name="fake", timeout_s=0.01, first_sample_timeout_s=0.01,
+        "/unused", node_name="fake", timeout_s=SHUTDOWN_S, first_sample_timeout_s=0.01,
     )
     if failure != "missing":
         control.callback(joint_message(0.1))
@@ -463,7 +466,7 @@ def test_rate_measurement_rejects_invalid_age_threshold_before_reading(
     monkeypatch: pytest.MonkeyPatch, max_age: float
 ) -> None:
     fake_ros(monkeypatch)
-    source = recorder.RosJointStateSource("/unused", node_name="fake", timeout_s=0.01)
+    source = recorder.RosJointStateSource("/unused", node_name="fake", timeout_s=SHUTDOWN_S)
     try:
         with pytest.raises(ValueError, match="positive and finite"):
             source.measure_rate(max_age_s=max_age)
@@ -475,7 +478,7 @@ def test_terminal_worker_fault_cannot_pass_rate_snapshot(monkeypatch: pytest.Mon
     control = fake_ros(monkeypatch)
     state = SimpleNamespace(now=10.0, terminal_clock_reads=0)
     monkeypatch.setattr(recorder.time, "monotonic", lambda: state.now)
-    source = recorder.RosJointStateSource("/unused", node_name="fake", timeout_s=0.01)
+    source = recorder.RosJointStateSource("/unused", node_name="fake", timeout_s=SHUTDOWN_S)
     control.callback(joint_message(0.1))
 
     def clock() -> float:
