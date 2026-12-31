@@ -636,8 +636,8 @@ def test_stop_signals_work_when_started_with_sigint_ignored() -> None:
         "from synria_lerobot.policy_server import restore_stop_signals\n"
         "assert signal.getsignal(signal.SIGINT) is signal.SIG_IGN\n"
         "restore_stop_signals()\n"
-        "print('ready', flush=True)\n"
         "try:\n"
+        "    print('ready', flush=True)\n"  # Inside the try: the signal can follow at once.
         "    time.sleep(30)\n"
         "except KeyboardInterrupt:\n"
         "    print('stopped', flush=True)\n"

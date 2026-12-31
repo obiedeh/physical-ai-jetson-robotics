@@ -33,6 +33,9 @@ from synria_lerobot.physical_contract import ActionSource, PhysicalDatasetContra
 from synria_lerobot.policy_client import FakePolicy
 from synria_lerobot.sessions import OperatorAbort
 
+# Ceiling for waits that should end at once; only a hung or very slow machine reaches it.
+PATIENT_S = 30.0
+
 
 def directory_link(path: Path, target: Path) -> None:
     try:
@@ -92,7 +95,9 @@ def commit(repository: Path, path: Path) -> None:
 
 
 @pytest.fixture
-def probe_setup(tmp_path: Path) -> Any:
+def probe_setup(tmp_path: Path, request: pytest.FixtureRequest) -> Any:
+    """Freeze one probe set; pass the capture shutdown limit indirectly to test a timeout."""
+    shutdown_timeout_s = getattr(request, "param", PATIENT_S)
     repository = tmp_path / "repo"
     repository.mkdir()
     subprocess.run(["git", "init", "-q", str(repository)], check=True)
@@ -119,7 +124,9 @@ def probe_setup(tmp_path: Path) -> Any:
         physical_contract=contract.as_dict(fps=10),
         held_out_episodes=[2],
         held_out_frame_counts={"2": 3},
-        capture=dict(fps=30, max_duration_s=2, shutdown_timeout_s=0.5),
+        capture=dict(
+            fps=30, max_duration_s=2 * PATIENT_S, shutdown_timeout_s=shutdown_timeout_s
+        ),
         physical_trials=[fixed_probe_trial()],
     )
     probe.write_text(json.dumps(config))
@@ -461,8 +468,8 @@ def make_clips(tmp_path: Path, io: FakeIO, **kwargs: Any) -> TrialClipCapture:
         tmp_path / "raw-clips",
         tmp_path / "repository",
         fps=100,
-        max_duration_s=1,
-        shutdown_timeout_s=0.2,
+        max_duration_s=2 * PATIENT_S,
+        shutdown_timeout_s=PATIENT_S,
         writer_factory=FakeClipWriter,
         **kwargs,
     )
@@ -474,7 +481,9 @@ def test_clip_worker_records_both_views_through_operator_wait_with_timestamps(
     io = FakeIO(tmp_path)
     capture = make_clips(tmp_path, io)
     capture.start()
-    time.sleep(0.05)
+    deadline = time.monotonic() + PATIENT_S
+    while capture._count < 2 and time.monotonic() < deadline:
+        time.sleep(0.005)
     label_stamp = time.monotonic()
     capture.stop()
     record = capture.evidence(label_stamp)
@@ -509,8 +518,8 @@ def test_clip_start_failure_closes_first_writer_and_keeps_missing_view_reason(
         tmp_path / "clips",
         tmp_path / "repository",
         fps=30,
-        max_duration_s=1,
-        shutdown_timeout_s=0.2,
+        max_duration_s=2 * PATIENT_S,
+        shutdown_timeout_s=PATIENT_S,
         writer_factory=broken_front,
     )
     with pytest.raises(RuntimeError, match="capture failed"):
@@ -534,17 +543,22 @@ def test_clip_fault_and_duration_cap_preserve_partial_video(tmp_path: Path, faul
             raise RuntimeError("synthetic observation failure")
         return source(task)
 
+    def clock() -> float:
+        """Jump past the cap after two samples, so a slow machine still records some video."""
+        return time.monotonic() + (1000 if fault == "duration" and len(calls) >= 2 else 0)
+
     capture = TrialClipCapture(
         observe,
         tmp_path / "clips",
         tmp_path / "repository",
         fps=100,
-        max_duration_s=0.03,
-        shutdown_timeout_s=0.2,
+        max_duration_s=500,
+        shutdown_timeout_s=PATIENT_S,
         writer_factory=FakeClipWriter,
+        clock=clock,
     )
     capture.start()
-    assert capture._finished.wait(0.5)
+    assert capture._finished.wait(PATIENT_S)
     with pytest.raises(RuntimeError, match="capture failed"):
         capture.stop()
     evidence = capture.evidence()
@@ -577,7 +591,7 @@ def test_hung_clip_worker_retains_writers_until_bounded_retry(tmp_path: Path) ->
         assert not capture.stopped and not capture.evidence()["complete"]
     finally:
         release.set()
-        capture._thread.join(0.5)
+        capture._thread.join(PATIENT_S)
         capture.stop()
     assert capture.stopped
 
@@ -685,7 +699,17 @@ def test_physical_probe_captures_full_trial_label_and_both_external_clips(
     grade = io.grade_skill
 
     def delayed_grade(move: Any) -> Any:
-        time.sleep(0.08)
+        # Two frames before the label; stopping the clip then adds the final one.
+        deadline = time.monotonic() + PATIENT_S
+        while time.monotonic() < deadline:
+            rows = [
+                line
+                for path in (tmp_path / "raw-videos").rglob("frame_timestamps.jsonl")
+                for line in path.read_text(encoding="utf-8").splitlines()
+            ]
+            if len(rows) >= 2:
+                break
+            time.sleep(0.01)
         return grade(move)
 
     io.grade_skill = delayed_grade
@@ -1067,7 +1091,7 @@ def test_capture_failure_during_policy_request_prevents_command_offer(
     class Transport:
         def request(self, payload: dict, timeout_s: float) -> dict:
             fail_capture.set()
-            assert workers[0]._finished.wait(0.1)
+            assert workers[0]._finished.wait(PATIENT_S)
             return FakePolicy((0,) * 7).request(payload, timeout_s)
 
     io.observe = observation
@@ -1080,6 +1104,7 @@ def test_capture_failure_during_policy_request_prevents_command_offer(
     assert "trial camera capture failed" in attempt["errors"]
 
 
+@pytest.mark.parametrize("probe_setup", [0.5], indirect=True)
 def test_live_clip_worker_retains_session_sources_and_failed_attempt(
     probe_setup: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -1091,7 +1116,7 @@ def test_live_clip_worker_retains_session_sources_and_failed_attempt(
     workers = []
 
     def blocked(task: str) -> Any:
-        assert release.wait(60)
+        assert release.wait(2 * PATIENT_S)
         return observe(task)
 
     def capture_factory(*args: Any, **kwargs: Any) -> TrialClipCapture:
@@ -1114,7 +1139,7 @@ def test_live_clip_worker_retains_session_sources_and_failed_attempt(
         for capture in workers:
             # The run already asked the worker to stop. Give a slow machine time to write the
             # last frame, since stop() itself waits only the short shutdown limit under test.
-            capture._thread.join(60)
+            capture._thread.join(PATIENT_S)
             capture.stop()
         io.close()
 
