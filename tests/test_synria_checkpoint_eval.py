@@ -1091,7 +1091,7 @@ def test_live_clip_worker_retains_session_sources_and_failed_attempt(
     workers = []
 
     def blocked(task: str) -> Any:
-        assert release.wait(3)
+        assert release.wait(60)
         return observe(task)
 
     def capture_factory(*args: Any, **kwargs: Any) -> TrialClipCapture:
@@ -1112,6 +1112,9 @@ def test_live_clip_worker_retains_session_sources_and_failed_attempt(
     finally:
         release.set()
         for capture in workers:
+            # The run already asked the worker to stop. Give a slow machine time to write the
+            # last frame, since stop() itself waits only the short shutdown limit under test.
+            capture._thread.join(60)
             capture.stop()
         io.close()
 

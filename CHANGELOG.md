@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-31: Two tests that sometimes failed on Windows CI no longer depend on machine speed (`tests/test_console_task_library.py`, `tests/test_synria_checkpoint_eval.py`). The first now holds back the arm feed until its start checks are done; the second waits for the clip worker to finish before cleaning up. No product code changed.
 - 2026-12-30: `.jsonl` records keep LF line endings on every platform (`.gitattributes`), so their recorded SHA-256 values also match in a Windows checkout.
 - 2026-12-30: Renamed the hosted-model planner and its protocol folder neutrally so the repository hygiene check passes; the trial runner now takes `--planner hosted:<model ID>`. No trial had used the old names.
 - 2026-12-30: Added automatic lessons learned for the command agent (`scripts/command_agent_lessons.py`): every missed target, decision and planner or reader mistake is copied from the run records into `reports/agents/command_agent/LESSONS.md` and `lessons.jsonl`, refreshed by each scoring step, checked by a test, and searchable with `find`. No model writes it.
