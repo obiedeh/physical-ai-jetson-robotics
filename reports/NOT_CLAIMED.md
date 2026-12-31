@@ -32,6 +32,11 @@ current public claims.
   part, or that a policy was trained for it. In simulation 17 of 24 replayed takes placed
   the part, only 13 of them cleanly, and in 5 the gripper hit the arm itself. The joint force limits come from the
   arm model, not FANUC's catalogue ([report](arm_transfer_r2000/README.md)).
+- A trained policy controlling a UR10e or a FANUC arm. Its recorded motion from the simulated Synria arm is
+  replayed there, scaled; the policy never saw either arm or the larger part
+  ([report](arm_transfer_policy/README.md)).
+- A larger arm improving a policy. The 7 attempts that lift only on the larger arms come from the simulated
+  gripper and solid part.
 - Sustained thermal and safety validation. The committed Thor benchmark and Orin
   day-one probes are short runs, not thermal soak or safety qualification.
 
