@@ -270,3 +270,63 @@ def test_heavy_arm_replay_links_match_the_arm() -> None:
         for joint in range(6):
             link = replay["bodies"][f"J{joint + 1}_link"]["position"][index]
             np.testing.assert_allclose(origins[joint], link, atol=1e-3)
+
+
+def _tool():
+    script = ROOT / "scripts" / "transfer_synria_task.py"
+    spec = importlib.util.spec_from_file_location("transfer_synria_task", script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+transfer = _tool()
+
+
+def _attempt(asked: list[float | None]) -> list[dict]:
+    """A policy trace: uneven time stamps, one joint moving at a steady 0.1 rad/s."""
+    times = np.concatenate([[0.0, 0.5], 0.5 + 0.2 * np.arange(1, len(asked) - 1)]).tolist()
+    return [{"t_s": t, "state": [0.1 * t, 0, 0, 0, 0, 0, 0.01], "cup_m": [-0.3, 0.1, 0.0],
+             "action": None if a is None else [0, 0, 0, 0, 0, 0, a]}
+            for t, a in zip(times, asked, strict=True)]
+
+
+def test_a_policy_attempt_keeps_its_own_clock_and_holds_its_last_pose() -> None:
+    asked = [0.01, 0.008, 0.0, 0.0, 0.0, 0.015, 0.015, 0.015]
+    take = transfer.policy_take(_attempt(asked), [-0.34, 0.0])
+    joint = np.asarray(take["joints_rad"])[:, 0]
+    moving = joint[:-22]
+    assert np.allclose(np.diff(moving) * 15.0, 0.1, atol=1e-4)
+    assert np.all(joint[-22:] == moving[-1])
+    assert take["target_xy_m"] is None
+    assert transfer.task_centre(take).tolist() == [-0.34, 0.0]
+
+
+def test_a_gripper_still_opening_from_its_start_pose_is_not_a_grip() -> None:
+    asked = [None, 0.01, 0.0, 0.0, 0.0, 0.015, None, 0.015]
+    take = transfer.policy_take(_attempt(asked), [0.0, 0.0])
+    closed = np.asarray(take["gripper_command_m"]) > transfer.CLOSED_COMMAND_M
+    starts = np.flatnonzero(np.diff(np.concatenate([[0], closed.astype(int)])) == 1)
+    assert len(starts) == 1 and starts[0] / 15.0 >= 1.29
+    assert closed[starts[0]:].all()
+
+
+def test_a_gripper_that_never_opens_never_grips() -> None:
+    take = transfer.policy_take(_attempt([0.01] * 6), [0.0, 0.0])
+    assert max(take["gripper_command_m"]) == 0.0
+
+
+@pytest.mark.parametrize("name,lifted,kept", [("r2000", 80, 73), ("ur10e", 82, 75)])
+def test_policy_runs_support_the_report(name: str, lifted: int, kept: int) -> None:
+    path = ROOT / "reports" / "arm_transfer_policy" / f"runs_{name}.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    runs = report["runs"]
+    assert [r["episode"] for r in runs] == list(range(100))
+    assert sum(r["policy_lifted"] for r in runs) == report["policy_lifted"]["attempts"] == 77
+    assert sum(r["lifted"] for r in runs) == report["all"]["lifted"] == lifted
+    assert sum(r["lifted"] and r["policy_lifted"] for r in runs) == kept
+    extra = [r["episode"] for r in runs if r["lifted"] and not r["policy_lifted"]]
+    assert extra == [8, 9, 10, 27, 39, 74, 75]
+    assert not any(r["lifted"] for r in runs if not r["follows"])
+    played = [r for r in runs if r["follows"]]
+    assert len({r["git_commit"] for r in played}) == 1 and not any(r["git_dirty"] for r in played)
