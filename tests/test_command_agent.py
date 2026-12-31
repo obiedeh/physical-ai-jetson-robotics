@@ -13,6 +13,7 @@ from typer.testing import CliRunner
 
 from agents.command_agent import cli
 from agents.command_agent.harness import (
+    MODEL_JOINT_NAMES,
     PHASE_0B,
     KeepOut,
     MoveItSimulation,
@@ -688,11 +689,11 @@ def mock_ros(monkeypatch: Any) -> dict[str, Any]:
                 error_code=NS(val=1),
                 trajectory=NS(
                     joint_trajectory=NS(
-                        joint_names=list(JOINT_NAMES),
+                        joint_names=state.get("reply_names", list(MODEL_JOINT_NAMES.values())),
                         points=[
                             NS(
                                 time_from_start=NS(sec=1, nanosec=0),
-                                positions=[target[n] for n in JOINT_NAMES],
+                                positions=[target[n] for n in MODEL_JOINT_NAMES.values()],
                                 velocities=[],
                             )
                         ],
@@ -754,11 +755,40 @@ def test_moveit_adapter_plans_every_skill_and_checks_collision_before_decision(
         blocked(result, "G4")
 
 
+def test_moveit_reply_in_another_joint_convention_is_refused(
+    tmp_path: Path,
+    mock_ros: Any,
+) -> None:
+    mock_ros["reply_names"] = list(JOINT_NAMES)
+    library = tmp_path / "skills.json"
+    zeros = dict.fromkeys(JOINT_NAMES, 0.0)
+    library.write_text(
+        json.dumps(
+            {
+                "schema_version": "command_sim_skills_v1",
+                "start_positions": zeros,
+                "skills": {"pick_cup": [dict.fromkeys(JOINT_NAMES, 0.1)]},
+            }
+        )
+    )
+    result = evaluate(
+        "pick up the cup",
+        DeterministicPlanner(),
+        simulation=MoveItSimulation(library, 73),
+        root=tmp_path,
+    )
+    blocked(result, "G2")
+    assert "unknown joint convention" in result["gates"][-1]["reason"]
+    sent = [r for n, r in mock_ros["calls"] if n == "/compute_fk"][0]
+    assert sent.robot_state.joint_state.name == list(MODEL_JOINT_NAMES.values())
+
+
 def test_moveit_service_timeout_destroys_client(monkeypatch: Any) -> None:
     import sys
 
     closed = []
     monkeypatch.setitem(sys.modules, "rclpy", NS())
+    monkeypatch.setitem(sys.modules, "rclpy.executors", NS(SingleThreadedExecutor=NS))
     sim = MoveItSimulation()
     sim._node = NS(
         create_client=lambda *a: NS(wait_for_service=lambda **kw: False),

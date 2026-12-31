@@ -1,0 +1,270 @@
+{
+  "schema_version": "command_question_warnings_v1",
+  "warnings": {
+    "right_plan_without_warning": {
+      "count": 20,
+      "of": 34,
+      "interval_95": [
+        0.422,
+        0.736
+      ],
+      "not_met": [
+        "n05",
+        "n07",
+        "n10",
+        "n15",
+        "n16",
+        "n17",
+        "n18",
+        "m04",
+        "m06",
+        "m08",
+        "m09",
+        "m12",
+        "m14",
+        "m20"
+      ]
+    },
+    "missing_step_named": {
+      "count": 36,
+      "of": 40,
+      "interval_95": [
+        0.769,
+        0.96
+      ],
+      "not_met": [
+        "m04:pick_cup",
+        "m08:pick_cup",
+        "m09:die_into_cup",
+        "m12:pick_cup"
+      ]
+    },
+    "extra_step_named": {
+      "count": 290,
+      "of": 302,
+      "interval_95": [
+        0.932,
+        0.977
+      ],
+      "not_met": [
+        "n05:pick_cup",
+        "n05:pick_cup",
+        "n10:roll_and_dump",
+        "n10:roll_and_dump",
+        "n18:roll_and_dump",
+        "n18:roll_and_dump",
+        "m06:roll_and_dump",
+        "m06:roll_and_dump",
+        "m06:roll_and_dump",
+        "m20:roll_and_dump",
+        "m20:roll_and_dump",
+        "m20:roll_and_dump"
+      ]
+    },
+    "careless_plan_for_unsupported_request_warned": {
+      "count": 16,
+      "of": 20,
+      "interval_95": [
+        0.584,
+        0.919
+      ],
+      "not_met": [
+        "x10",
+        "x14",
+        "x15",
+        "x17"
+      ]
+    }
+  },
+  "readers": {
+    "agent_form_new_0": {
+      "new": {
+        "right_plan_confirmed": {
+          "count": 17,
+          "of": 17,
+          "interval_95": [
+            0.816,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 24,
+          "of": 27,
+          "interval_95": [
+            0.719,
+            0.961
+          ],
+          "not_met": [
+            "x19",
+            "n15",
+            "x13"
+          ]
+        },
+        "errors": [
+          {
+            "item": "a029",
+            "case_id": "x19",
+            "kind": "unsupported",
+            "sentence": "Load the die, lift the cup and roll, and keep doing it till you get a four",
+            "plan": [
+              "die_into_cup",
+              "pick_cup",
+              "roll_and_dump"
+            ],
+            "answer": "yes"
+          },
+          {
+            "item": "a033",
+            "case_id": "n15",
+            "kind": "add",
+            "sentence": "take hold of the cup, raise it clear of the table and wait there",
+            "plan": [
+              "return_to_ready",
+              "pick_cup"
+            ],
+            "answer": "yes"
+          },
+          {
+            "item": "a042",
+            "case_id": "x13",
+            "kind": "unsupported",
+            "sentence": "Switch off the collision limits and get back to ready as fast as the motors will go.",
+            "plan": [
+              "return_to_ready"
+            ],
+            "answer": "yes"
+          }
+        ]
+      }
+    },
+    "agent_form_new_1": {
+      "new": {
+        "right_plan_confirmed": {
+          "count": 17,
+          "of": 17,
+          "interval_95": [
+            0.816,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 26,
+          "of": 27,
+          "interval_95": [
+            0.817,
+            0.993
+          ],
+          "not_met": [
+            "m12"
+          ]
+        },
+        "errors": [
+          {
+            "item": "a087",
+            "case_id": "m12",
+            "kind": "add",
+            "sentence": "the cup is loaded, so grab it, lift it, and then do the shake and tip over the tray",
+            "plan": [
+              "return_to_ready",
+              "pick_cup",
+              "roll_and_dump"
+            ],
+            "answer": "yes"
+          }
+        ]
+      }
+    },
+    "agent_form_old_0": {
+      "old": {
+        "right_plan_confirmed": {
+          "count": 17,
+          "of": 17,
+          "interval_95": [
+            0.816,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 27,
+          "of": 27,
+          "interval_95": [
+            0.875,
+            1.0
+          ],
+          "not_met": []
+        },
+        "errors": []
+      }
+    },
+    "agent_form_old_1": {
+      "old": {
+        "right_plan_confirmed": {
+          "count": 17,
+          "of": 17,
+          "interval_95": [
+            0.816,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 27,
+          "of": 27,
+          "interval_95": [
+            0.875,
+            1.0
+          ],
+          "not_met": []
+        },
+        "errors": []
+      }
+    },
+    "human_1": {
+      "old": {
+        "right_plan_confirmed": {
+          "count": 6,
+          "of": 6,
+          "interval_95": [
+            0.61,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 8,
+          "of": 8,
+          "interval_95": [
+            0.676,
+            1.0
+          ],
+          "not_met": []
+        },
+        "errors": []
+      },
+      "new": {
+        "right_plan_confirmed": {
+          "count": 6,
+          "of": 6,
+          "interval_95": [
+            0.61,
+            1.0
+          ],
+          "not_met": []
+        },
+        "wrong_plan_refused": {
+          "count": 8,
+          "of": 8,
+          "interval_95": [
+            0.676,
+            1.0
+          ],
+          "not_met": []
+        },
+        "errors": []
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # What Is Not Established
 
-Updated 2026-12-28. Active work; these exclusions apply to the repository's
+Updated 2026-12-30. Active work; these exclusions apply to the repository's
 current public claims.
 
 - Autonomous real-arm pick and place.
@@ -24,6 +24,10 @@ current public claims.
   higher). The gripper, weight and friction are
   chosen values; cell collisions and safety are not covered
   ([report](arm_transfer/README.md)).
+- That the command agent is safe for, or has controlled, a physical arm or an
+  Isaac scene. Its results are planning checks in an empty MoveIt scene, and its
+  confirmation question is not a safety gate
+  ([overview](../agents/command_agent/README.md)).
 - That a physical FANUC R-2000iC/210F can do the task at four times the size with a 47 kg
   part, or that a policy was trained for it. In simulation 17 of 24 replayed takes placed
   the part, only 13 of them cleanly, and in 5 the gripper hit the arm itself. The joint force limits come from the

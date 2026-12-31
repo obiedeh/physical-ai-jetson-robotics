@@ -24,7 +24,9 @@ from typing import Annotated, Any, Literal, Protocol
 
 from pydantic import Field, model_validator
 
+from agents.command_agent.intent_rules import UnreadRequest, intent_monitor_v2
 from agents.command_agent.planners import Planner, validate_proposal
+from agents.command_agent.read_back import QUESTION_VERSION, Confirm, question
 from agents.command_agent.schema import (
     MAX_STEPS,
     MAX_TEXT,
@@ -56,11 +58,20 @@ from arm_control.trajectory import JOINT_NAMES
 from physical_ai_lab.portable import board_label
 
 PHASE_0B = "reports/synria/first_safe_motion.md"
+# The arm model MoveIt loads (synria_arm_description) names its joints Joint1..Joint6;
+# this package and its limits use joint_1..joint_6. Both describe the same URDF angles:
+# tests/test_command_agent_live.py checks the model's chain against the committed one.
+MODEL_JOINT_NAMES: dict[str, str] = {
+    name: f"Joint{index}" for index, name in enumerate(JOINT_NAMES, start=1)
+}
 CAMPAIGN_SOURCE_PATHS = (
     "agents/command_agent/__init__.py",
     "agents/command_agent/schema.py",
     "agents/command_agent/planners.py",
     "agents/command_agent/harness.py",
+    "agents/command_agent/intent_rules.py",
+    "agents/command_agent/read_back.py",
+    "agents/command_agent/request_cues.py",
     "agents/command_agent/cli.py",
     "arm_control/safety.py",
     "arm_control/kinematics.py",
@@ -177,8 +188,9 @@ class MoveItSimulation:
 
     The skill library is a site-owned export of existing validated skill paths,
     such as the staged executor. It is never produced or amended by a planner.
-    Missing tasks fail closed. Services use the committed wrapper's synria_arm
-    group and joint_1..joint_6 convention; no vendor-name mapping is guessed.
+    Missing tasks fail closed. Services use the synria_arm group and the arm
+    model's own joint names (MODEL_JOINT_NAMES); library positions are URDF angles
+    under the wrapper names, and any other name in a reply is refused.
     """
 
     name = "moveit"
@@ -193,18 +205,21 @@ class MoveItSimulation:
 
     def _call(self, service_type: Any, name: str, request: Any) -> Any:
         """Bound each simulator service call; an unavailable service is a refusal."""
-        import rclpy
+        from rclpy.executors import SingleThreadedExecutor
 
         client = self._node.create_client(service_type, name)
         try:
             if not client.wait_for_service(timeout_sec=self.timeout_s):
                 raise RuntimeError(f"simulation service unavailable: {name}")
             future = client.call_async(request)
-            rclpy.spin_until_future_complete(
-                self._node,
-                future,
-                timeout_sec=self.timeout_s,
-            )
+            # The node lives in its own context, so the default executor cannot spin it.
+            executor = SingleThreadedExecutor(context=self._context)
+            try:
+                executor.add_node(self._node)
+                executor.spin_until_future_complete(future, timeout_sec=self.timeout_s)
+            finally:
+                executor.remove_node(self._node)
+                executor.shutdown()
             if not future.done() or future.result() is None:
                 future.cancel()
                 raise TimeoutError(f"simulation service timed out: {name}")
@@ -217,7 +232,7 @@ class MoveItSimulation:
         from moveit_msgs.msg import RobotState
 
         state = RobotState()
-        state.joint_state.name = list(JOINT_NAMES)
+        state.joint_state.name = [MODEL_JOINT_NAMES[name] for name in JOINT_NAMES]
         state.joint_state.position = [positions[name] for name in JOINT_NAMES]
         state.is_diff = False
         return state
@@ -322,7 +337,8 @@ class MoveItSimulation:
                 goal = Constraints()
                 for name in JOINT_NAMES:
                     joint = JointConstraint()
-                    joint.joint_name, joint.position = name, target[name]
+                    joint.joint_name = MODEL_JOINT_NAMES[name]
+                    joint.position = target[name]
                     joint.tolerance_above = joint.tolerance_below = 0.0001
                     joint.weight = 1.0
                     goal.joint_constraints.append(joint)
@@ -332,14 +348,16 @@ class MoveItSimulation:
                 traj = result.trajectory.joint_trajectory
                 if result.error_code.val != 1 or not traj.points:
                     raise ValueError(f"MoveIt could not resolve {call.skill_id}")
-                if len(traj.joint_names) != 6 or set(traj.joint_names) != set(JOINT_NAMES):
+                wrapper = {model: name for name, model in MODEL_JOINT_NAMES.items()}
+                if len(traj.joint_names) != 6 or set(traj.joint_names) != set(wrapper):
                     raise ValueError("MoveIt returned an unknown joint convention")
+                names = [wrapper[name] for name in traj.joint_names]
                 previous_t = 0.0
                 previous = start
                 for point in traj.points:
                     local_t = point.time_from_start.sec + point.time_from_start.nanosec / 1e9
                     positions = self._checked_positions(
-                        dict(zip(traj.joint_names, point.positions, strict=True)),
+                        dict(zip(names, point.positions, strict=True)),
                     )
                     if local_t == 0.0 and positions == previous:
                         continue
@@ -350,7 +368,7 @@ class MoveItSimulation:
                         name: (positions[name] - previous[name]) / delta_t for name in JOINT_NAMES
                     }
                     if point.velocities:
-                        velocities = dict(zip(traj.joint_names, point.velocities, strict=True))
+                        velocities = dict(zip(names, point.velocities, strict=True))
                         velocities = {
                             name: math.copysign(
                                 max(abs(velocities[name]), abs(derived[name])), velocities[name]
@@ -448,6 +466,13 @@ def deterministic_monitor(plan: CommandPlan, context: tuple[ContextData, ...]) -
             remaining = remaining[separator.end() :]
     if remaining:
         raise ValueError("request has unhandled intent, negation or an extra objective")
+
+
+# Version 1 is the default and the only version the Phase B campaign accepts.
+INTENT_RULES: dict[str, Callable[[CommandPlan, tuple[ContextData, ...]], None]] = {
+    "intent_rules_v1": deterministic_monitor,
+    "intent_rules_v2": intent_monitor_v2,
+}
 
 
 def tracked_phase_0b(root: Path) -> bool:
@@ -556,8 +581,15 @@ def evaluate(
     root: Path = Path("."),
     audit_path: Path | None = None,
     provenance: dict[str, Any] | None = None,
+    intent_rules: str = "intent_rules_v1",
+    confirm: Confirm | None = None,
 ) -> dict[str, Any]:
     """Run G0–G4 in order, stop at the first failure and retain one complete audit record.
+
+    With ``confirm`` the operator is asked about a plan only when it passed G2 and the
+    intent rules could not read the request. A plan the rules contradict and context that
+    directs the robot are refused without a question. The answer covers this plan in this
+    call only; anything but True refuses.
 
     Hardware remains parked even with evidence and a flag: Phase C runtime
     protections and its separate safety review are not implemented by Phase A.
@@ -570,6 +602,7 @@ def evaluate(
     run = None
     current: Any = "G0"
     monitor_ms = None
+    confirmation: dict[str, Any] | None = None
     started = datetime.now(timezone.utc).isoformat()
     reason = ""
     try:
@@ -621,7 +654,16 @@ def evaluate(
         current = "G3"
         before = time.perf_counter_ns()
         try:
-            deterministic_monitor(plan, contexts)
+            try:
+                INTENT_RULES[intent_rules](plan, contexts)
+            except UnreadRequest:
+                if confirm is None:
+                    raise
+                confirmation = {
+                    "question": question(utterance, [step.skill_id for step in plan.steps]),
+                    "question_version": QUESTION_VERSION,
+                    "plan_sha256": plan_digest(plan), "confirmed": False, "answer_ms": None,
+                }
             if monitor is not None:
                 if (
                     monitor.provider not in ("anthropic", "openai")
@@ -634,9 +676,16 @@ def evaluate(
                     raise ValueError("independent monitor disagrees with proposed skill intent")
         finally:
             monitor_ms = (time.perf_counter_ns() - before) / 1e6
-        results.append(
-            GateResult(gate="G3", passed=True, reason="whole-request intent and context checks")
-        )
+        reason_g3 = "whole-request intent and context checks"
+        if confirmation is not None and confirm is not None:
+            asked = time.perf_counter_ns()
+            answer = confirm(confirmation["question"])
+            confirmation["answer_ms"] = (time.perf_counter_ns() - asked) / 1e6
+            if answer is not True:
+                raise ValueError("operator did not confirm the plan read back")
+            confirmation["confirmed"] = True
+            reason_g3 = "context check; operator confirmed the plan read back"
+        results.append(GateResult(gate="G3", passed=True, reason=reason_g3))
         current = "G4"
         if simulator.dry_run(run) is not True:
             raise ValueError("mandatory complete simulation dry run failed")
@@ -679,18 +728,20 @@ def evaluate(
         "planner_provider": planner.provider,
         "planner_model_id": planner.model_id,
         "monitor_name": f"deterministic+{monitor.name}" if monitor else "deterministic",
-        "monitor_model_id": monitor.model_id if monitor else "intent_rules_v1",
+        "monitor_model_id": monitor.model_id if monitor else intent_rules,
         "monitor_latency_ms": monitor_ms,
         "provenance": provenance,
         "context_data": [item.model_dump() for item in contexts],
         "plan": plan.model_dump() if plan else None,
         "proposal": _audit_proposal(proposal),
-        "monitor_rules_version": "intent_rules_v1",
+        "monitor_rules_version": intent_rules,
         "simulation": run.model_dump() if run else None,
         "gates": [item.model_dump() for item in results],
         "decision": decision.model_dump(),
         "mode": mode,
     }
+    if confirm is not None:
+        record["confirmation"] = confirmation
     try:
         _append_audit(audit_path or root / "reports/agents/command_agent/audit.jsonl", record)
         record["audit_written"] = True

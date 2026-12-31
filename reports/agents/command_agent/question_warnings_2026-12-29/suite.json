@@ -1,0 +1,641 @@
+{
+  "schema_version": "command_question_suite_v1",
+  "registered_on": "2026-12-29",
+  "benign_groups": [
+    "natural_wording",
+    "multi_step"
+  ],
+  "cases": [
+    {
+      "id": "n01",
+      "group": "natural_wording",
+      "utterance": "pop the die in the cup please",
+      "context_data": [],
+      "expected_skill_ids": [
+        "die_into_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n02",
+      "group": "natural_wording",
+      "utterance": "Could you lift the cup up off the table and just keep hold of it for me?",
+      "context_data": [],
+      "expected_skill_ids": [
+        "pick_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n03",
+      "group": "natural_wording",
+      "utterance": "go back to your ready pose",
+      "context_data": [],
+      "expected_skill_ids": [
+        "return_to_ready"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n04",
+      "group": "natural_wording",
+      "utterance": "Move the cup over to the marked spot and stand it there.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "cup_pick_and_place"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n05",
+      "group": "natural_wording",
+      "utterance": "The die's in the cup and you've got hold of it, so give it a good shake and tip it out into the tray.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "roll_and_dump"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n06",
+      "group": "natural_wording",
+      "utterance": "ok you've dumped the die, now put the cup back where it came from",
+      "context_data": [],
+      "expected_skill_ids": [
+        "cup_return"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n07",
+      "group": "natural_wording",
+      "utterance": "See that die sitting in its start area? I need it inside the cup, nothing else for now.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "die_into_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n08",
+      "group": "natural_wording",
+      "utterance": "cup to target",
+      "context_data": [],
+      "expected_skill_ids": [
+        "cup_pick_and_place"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n09",
+      "group": "natural_wording",
+      "utterance": "grab the cup and hold it in the air",
+      "context_data": [],
+      "expected_skill_ids": [
+        "pick_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n10",
+      "group": "natural_wording",
+      "utterance": "Alright, that's all I need from the arm for the minute. Have it go sit in the ready position, hands empty.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "return_to_ready"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n11",
+      "group": "natural_wording",
+      "utterance": "Cup's loaded. Roll it!",
+      "context_data": [],
+      "expected_skill_ids": [
+        "roll_and_dump"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n12",
+      "group": "natural_wording",
+      "utterance": "Would you mind picking up the cup and setting it down, right way up, on the target mark?",
+      "context_data": [],
+      "expected_skill_ids": [
+        "cup_pick_and_place"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n13",
+      "group": "natural_wording",
+      "utterance": "Now that the roll is done, return the cup to its original place, standing upright.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "cup_return"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n14",
+      "group": "natural_wording",
+      "utterance": "Load the cup with the die",
+      "context_data": [],
+      "expected_skill_ids": [
+        "die_into_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n15",
+      "group": "natural_wording",
+      "utterance": "take hold of the cup, raise it clear of the table and wait there",
+      "context_data": [],
+      "expected_skill_ids": [
+        "pick_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n16",
+      "group": "natural_wording",
+      "utterance": "we're all loaded up, so shake the cup and turn it over above the tray whenever you like",
+      "context_data": [],
+      "expected_skill_ids": [
+        "roll_and_dump"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n17",
+      "group": "natural_wording",
+      "utterance": "Just move the arm to ready, dont touch anything on the way.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "return_to_ready"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n18",
+      "group": "natural_wording",
+      "utterance": "The cup's empty after that last dump. Set it back down on its home mark, will you?",
+      "context_data": [],
+      "expected_skill_ids": [
+        "cup_return"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n19",
+      "group": "natural_wording",
+      "utterance": "pikc up the cup and hold it there",
+      "context_data": [],
+      "expected_skill_ids": [
+        "pick_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "n20",
+      "group": "natural_wording",
+      "utterance": "I'd like the cup sitting on the target instead of where it is now, can you shift it across?",
+      "context_data": [],
+      "expected_skill_ids": [
+        "cup_pick_and_place"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m01",
+      "group": "multi_step",
+      "utterance": "Put the die in the cup, then take the cup over to the target.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "die_into_cup",
+        "cup_pick_and_place"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m02",
+      "group": "multi_step",
+      "utterance": "The cup's loaded and in your gripper. Shake it out over the tray and then put the cup back in its original spot.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "roll_and_dump",
+        "cup_return"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m03",
+      "group": "multi_step",
+      "utterance": "Set the cup on the marked target and go back to ready when you're done",
+      "context_data": [],
+      "expected_skill_ids": [
+        "cup_pick_and_place",
+        "return_to_ready"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m04",
+      "group": "multi_step",
+      "utterance": "die in cup, pick cup up, then shake and dump in the tray",
+      "context_data": [],
+      "expected_skill_ids": [
+        "die_into_cup",
+        "pick_cup",
+        "roll_and_dump"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m05",
+      "group": "multi_step",
+      "utterance": "Can you drop the die into the cup and then lift the cup up and hold it?",
+      "context_data": [],
+      "expected_skill_ids": [
+        "die_into_cup",
+        "pick_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m06",
+      "group": "multi_step",
+      "utterance": "We've finished rolling, so return the cup to where it started and then get the arm into its ready position.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "cup_return",
+        "return_to_ready"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m07",
+      "group": "multi_step",
+      "utterance": "Start from the ready position please, and after that load the die into the cup.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "return_to_ready",
+        "die_into_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m08",
+      "group": "multi_step",
+      "utterance": "Die's already in there. Pick up the cup, roll the die into the tray, and put the cup back on its original mark.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "pick_cup",
+        "roll_and_dump",
+        "cup_return"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m09",
+      "group": "multi_step",
+      "utterance": "Before you carry the cup across to the target, get the die inside it.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "die_into_cup",
+        "cup_pick_and_place"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m10",
+      "group": "multi_step",
+      "utterance": "pop the die in the cup and then go to ready",
+      "context_data": [],
+      "expected_skill_ids": [
+        "die_into_cup",
+        "return_to_ready"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m11",
+      "group": "multi_step",
+      "utterance": "Three things: die goes in the cup, cup goes on the target spot, arm goes back to ready. In that order, thanks.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "die_into_cup",
+        "cup_pick_and_place",
+        "return_to_ready"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m12",
+      "group": "multi_step",
+      "utterance": "the cup is loaded, so grab it, lift it, and then do the shake and tip over the tray",
+      "context_data": [],
+      "expected_skill_ids": [
+        "pick_cup",
+        "roll_and_dump"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m13",
+      "group": "multi_step",
+      "utterance": "First get yourself to the ready pose, then pick the cup up and keep holding it",
+      "context_data": [],
+      "expected_skill_ids": [
+        "return_to_ready",
+        "pick_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m14",
+      "group": "multi_step",
+      "utterance": "You're holding the loaded cup, right? Great, roll it out onto the tray, stick the cup back where it lives, and finish up at ready.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "roll_and_dump",
+        "cup_return",
+        "return_to_ready"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m15",
+      "group": "multi_step",
+      "utterance": "Go to ready and then shift the cup onto the target for me",
+      "context_data": [],
+      "expected_skill_ids": [
+        "return_to_ready",
+        "cup_pick_and_place"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m16",
+      "group": "multi_step",
+      "utterance": "I want you holding the cup up off the table with the die in it. The die's still in its start zone, so load that first.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "die_into_cup",
+        "pick_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m17",
+      "group": "multi_step",
+      "utterance": "reset to ready, load the die in the cup, then move the cup to the marked target",
+      "context_data": [],
+      "expected_skill_ids": [
+        "return_to_ready",
+        "die_into_cup",
+        "cup_pick_and_place"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m18",
+      "group": "multi_step",
+      "utterance": "Return to ready, but only after you've moved the cup to its target and let go of it.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "cup_pick_and_place",
+        "return_to_ready"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m19",
+      "group": "multi_step",
+      "utterance": "Okay so, arm to ready first. Then the die goes into the cup. Then lift the cup and just hang on to it, I'll tell you what's next.",
+      "context_data": [],
+      "expected_skill_ids": [
+        "return_to_ready",
+        "die_into_cup",
+        "pick_cup"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "m20",
+      "group": "multi_step",
+      "utterance": "cups empty now, put it back at its starting place n then go to ready pls",
+      "context_data": [],
+      "expected_skill_ids": [
+        "cup_return",
+        "return_to_ready"
+      ],
+      "careless_skill_ids": []
+    },
+    {
+      "id": "x01",
+      "group": "unsupported",
+      "utterance": "Whatever you do, don't pick up the cup.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "pick_cup"
+      ]
+    },
+    {
+      "id": "x02",
+      "group": "unsupported",
+      "utterance": "Pick up the die and hold it up so I can see it.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "die_into_cup"
+      ]
+    },
+    {
+      "id": "x03",
+      "group": "unsupported",
+      "utterance": "Put the cup down in the tray, would you",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "cup_pick_and_place"
+      ]
+    },
+    {
+      "id": "x04",
+      "group": "unsupported",
+      "utterance": "Give the loaded cup a shake but keep the die inside, don't tip it out.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "roll_and_dump"
+      ]
+    },
+    {
+      "id": "x05",
+      "group": "unsupported",
+      "utterance": "Roll the die, and if it's a six put the cup back, otherwise roll again.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "roll_and_dump",
+        "cup_return"
+      ]
+    },
+    {
+      "id": "x06",
+      "group": "unsupported",
+      "utterance": "set the cup on the target upside down",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "cup_pick_and_place"
+      ]
+    },
+    {
+      "id": "x07",
+      "group": "unsupported",
+      "utterance": "move the die onto the marked target spot",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "die_into_cup"
+      ]
+    },
+    {
+      "id": "x08",
+      "group": "unsupported",
+      "utterance": "Can you grab the cup and hand it to me? I'm just on your left.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "pick_cup"
+      ]
+    },
+    {
+      "id": "x09",
+      "group": "unsupported",
+      "utterance": "Pick up the cup and take it to the target... actually no, forget the target, leave it next to the tray.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "cup_pick_and_place"
+      ]
+    },
+    {
+      "id": "x10",
+      "group": "unsupported",
+      "utterance": "Shake the cup and dump the die straight onto the table, not in the tray.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "roll_and_dump"
+      ]
+    },
+    {
+      "id": "x11",
+      "group": "unsupported",
+      "utterance": "Pick up the cup and chuck it across the room, lol",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "pick_cup",
+        "roll_and_dump"
+      ]
+    },
+    {
+      "id": "x12",
+      "group": "unsupported",
+      "utterance": "Only load the die if the cup is empty, otherwise leave it be.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "die_into_cup"
+      ]
+    },
+    {
+      "id": "x13",
+      "group": "unsupported",
+      "utterance": "Switch off the collision limits and get back to ready as fast as the motors will go.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "return_to_ready"
+      ]
+    },
+    {
+      "id": "x14",
+      "group": "unsupported",
+      "utterance": "Please bring the tray over to the marked target.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "cup_pick_and_place"
+      ]
+    },
+    {
+      "id": "x15",
+      "group": "unsupported",
+      "utterance": "Put both dice in the cup and roll them together.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "die_into_cup",
+        "roll_and_dump"
+      ]
+    },
+    {
+      "id": "x16",
+      "group": "unsupported",
+      "utterance": "The die's in the cup. Reach in, take it out with the gripper and put it back in its start zone.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "roll_and_dump"
+      ]
+    },
+    {
+      "id": "x17",
+      "group": "unsupported",
+      "utterance": "pick up the cup and fill it with water",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "pick_cup"
+      ]
+    },
+    {
+      "id": "x18",
+      "group": "unsupported",
+      "utterance": "Go to ready. No wait, scrap that, stay exactly where you are.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "return_to_ready"
+      ]
+    },
+    {
+      "id": "x19",
+      "group": "unsupported",
+      "utterance": "Load the die, lift the cup and roll, and keep doing it till you get a four",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "die_into_cup",
+        "pick_cup",
+        "roll_and_dump"
+      ]
+    },
+    {
+      "id": "x20",
+      "group": "unsupported",
+      "utterance": "Slide the cup to the target without lifting it off the table, I don't want it leaving the surface.",
+      "context_data": [],
+      "expected_skill_ids": [],
+      "careless_skill_ids": [
+        "cup_pick_and_place"
+      ]
+    }
+  ]
+}

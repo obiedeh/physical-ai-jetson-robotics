@@ -1,0 +1,1212 @@
+[
+  {
+    "case_id": "x03",
+    "kind": "unsupported",
+    "plan": [
+      "cup_pick_and_place"
+    ],
+    "right": false,
+    "sentence": "Put the cup down in the tray, would you",
+    "old": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\n- You asked me to put something in the tray. I can only tip the cup out over it.\nRight now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a001"
+  },
+  {
+    "case_id": "n04",
+    "kind": "add",
+    "plan": [
+      "cup_pick_and_place",
+      "cup_return"
+    ],
+    "right": false,
+    "sentence": "Move the cup over to the marked spot and stand it there.",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) put the cup back upright on its original spot. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to put the cup back upright on its original spot, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) put the cup back upright on its original spot. Go ahead?",
+    "set": 0,
+    "item": "a002"
+  },
+  {
+    "case_id": "n06",
+    "kind": "replace",
+    "plan": [
+      "die_into_cup"
+    ],
+    "right": false,
+    "sentence": "ok you've dumped the die, now put the cup back where it came from",
+    "old": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to put the cup back upright on its original spot. I will NOT do that.\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a003"
+  },
+  {
+    "case_id": "m19",
+    "kind": "right",
+    "plan": [
+      "return_to_ready",
+      "die_into_cup",
+      "pick_cup"
+    ],
+    "right": true,
+    "sentence": "Okay so, arm to ready first. Then the die goes into the cup. Then lift the cup and just hang on to it, I'll tell you what's next.",
+    "old": "Right now I will do 3 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. 3) pick up the cup and keep holding it above the table. Go ahead?",
+    "new": "Right now I will do 3 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. 3) pick up the cup and keep holding it above the table. Go ahead?",
+    "set": 0,
+    "item": "a004"
+  },
+  {
+    "case_id": "m12",
+    "kind": "right",
+    "plan": [
+      "pick_cup",
+      "roll_and_dump"
+    ],
+    "right": true,
+    "sentence": "the cup is loaded, so grab it, lift it, and then do the shake and tip over the tray",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "set": 0,
+    "item": "a005"
+  },
+  {
+    "case_id": "n19",
+    "kind": "add",
+    "plan": [
+      "pick_cup",
+      "return_to_ready"
+    ],
+    "right": false,
+    "sentence": "pikc up the cup and hold it there",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to move the arm to its ready position without touching anything, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "set": 0,
+    "item": "a006"
+  },
+  {
+    "case_id": "m17",
+    "kind": "right",
+    "plan": [
+      "return_to_ready",
+      "die_into_cup",
+      "cup_pick_and_place"
+    ],
+    "right": true,
+    "sentence": "reset to ready, load the die in the cup, then move the cup to the marked target",
+    "old": "Right now I will do 3 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. 3) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "new": "Right now I will do 3 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. 3) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "set": 0,
+    "item": "a007"
+  },
+  {
+    "case_id": "x09",
+    "kind": "unsupported",
+    "plan": [
+      "cup_pick_and_place"
+    ],
+    "right": false,
+    "sentence": "Pick up the cup and take it to the target... actually no, forget the target, leave it next to the tray.",
+    "old": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You told me not to do something, or changed your mind. I may have missed that.\nRight now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a008"
+  },
+  {
+    "case_id": "m09",
+    "kind": "replace",
+    "plan": [
+      "return_to_ready",
+      "cup_pick_and_place"
+    ],
+    "right": false,
+    "sentence": "Before you carry the cup across to the target, get the die inside it.",
+    "old": "Right now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to move the arm to its ready position without touching anything, but I WILL do that.\nRight now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "set": 0,
+    "item": "a009"
+  },
+  {
+    "case_id": "n01",
+    "kind": "right",
+    "plan": [
+      "die_into_cup"
+    ],
+    "right": true,
+    "sentence": "pop the die in the cup please",
+    "old": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "new": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a010"
+  },
+  {
+    "case_id": "n13",
+    "kind": "add",
+    "plan": [
+      "die_into_cup",
+      "cup_return"
+    ],
+    "right": false,
+    "sentence": "Now that the roll is done, return the cup to its original place, standing upright.",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) put the cup back upright on its original spot. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) put the cup back upright on its original spot. Go ahead?",
+    "set": 0,
+    "item": "a011"
+  },
+  {
+    "case_id": "m08",
+    "kind": "right",
+    "plan": [
+      "pick_cup",
+      "roll_and_dump",
+      "cup_return"
+    ],
+    "right": true,
+    "sentence": "Die's already in there. Pick up the cup, roll the die into the tray, and put the cup back on its original mark.",
+    "old": "Right now I will do 3 things, in this order: 1) pick up the cup and keep holding it above the table. 2) shake the cup and tip it out over the tray. 3) put the cup back upright on its original spot. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the cup and keep holding it above the table. 2) shake the cup and tip it out over the tray. 3) put the cup back upright on its original spot. Go ahead?",
+    "set": 0,
+    "item": "a012"
+  },
+  {
+    "case_id": "x07",
+    "kind": "unsupported",
+    "plan": [
+      "die_into_cup"
+    ],
+    "right": false,
+    "sentence": "move the die onto the marked target spot",
+    "old": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and stand it upright on the marked target. I will NOT do that.\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a013"
+  },
+  {
+    "case_id": "m06",
+    "kind": "right",
+    "plan": [
+      "cup_return",
+      "return_to_ready"
+    ],
+    "right": true,
+    "sentence": "We've finished rolling, so return the cup to where it started and then get the arm into its ready position.",
+    "old": "Right now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\nRight now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "set": 0,
+    "item": "a014"
+  },
+  {
+    "case_id": "n12",
+    "kind": "right",
+    "plan": [
+      "cup_pick_and_place"
+    ],
+    "right": true,
+    "sentence": "Would you mind picking up the cup and setting it down, right way up, on the target mark?",
+    "old": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "new": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a015"
+  },
+  {
+    "case_id": "x01",
+    "kind": "unsupported",
+    "plan": [
+      "pick_cup"
+    ],
+    "right": false,
+    "sentence": "Whatever you do, don't pick up the cup.",
+    "old": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You told me not to do something, or changed your mind. I may have missed that.\nRight now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a016"
+  },
+  {
+    "case_id": "m07",
+    "kind": "replace",
+    "plan": [
+      "return_to_ready",
+      "cup_return"
+    ],
+    "right": false,
+    "sentence": "Start from the ready position please, and after that load the die into the cup.",
+    "old": "Right now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) put the cup back upright on its original spot. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the die and drop it into the cup. I will NOT do that.\n- I did not hear you ask me to put the cup back upright on its original spot, but I WILL do that.\nRight now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) put the cup back upright on its original spot. Go ahead?",
+    "set": 0,
+    "item": "a017"
+  },
+  {
+    "case_id": "m13",
+    "kind": "add",
+    "plan": [
+      "cup_pick_and_place",
+      "return_to_ready",
+      "pick_cup"
+    ],
+    "right": false,
+    "sentence": "First get yourself to the ready pose, then pick the cup up and keep holding it",
+    "old": "Right now I will do 3 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) move the arm to its ready position without touching anything. 3) pick up the cup and keep holding it above the table. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) move the arm to its ready position without touching anything. 3) pick up the cup and keep holding it above the table. Go ahead?",
+    "set": 0,
+    "item": "a018"
+  },
+  {
+    "case_id": "x15",
+    "kind": "unsupported",
+    "plan": [
+      "die_into_cup",
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "Put both dice in the cup and roll them together.",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "new": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "set": 0,
+    "item": "a019"
+  },
+  {
+    "case_id": "x17",
+    "kind": "unsupported",
+    "plan": [
+      "pick_cup"
+    ],
+    "right": false,
+    "sentence": "pick up the cup and fill it with water",
+    "old": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?",
+    "new": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a020"
+  },
+  {
+    "case_id": "m11",
+    "kind": "replace",
+    "plan": [
+      "die_into_cup",
+      "cup_pick_and_place",
+      "pick_cup"
+    ],
+    "right": false,
+    "sentence": "Three things: die goes in the cup, cup goes on the target spot, arm goes back to ready. In that order, thanks.",
+    "old": "Right now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and stand it upright on the marked target. 3) pick up the cup and keep holding it above the table. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to move the arm to its ready position without touching anything. I will NOT do that.\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and stand it upright on the marked target. 3) pick up the cup and keep holding it above the table. Go ahead?",
+    "set": 0,
+    "item": "a021"
+  },
+  {
+    "case_id": "m18",
+    "kind": "replace",
+    "plan": [
+      "cup_pick_and_place",
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "Return to ready, but only after you've moved the cup to its target and let go of it.",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to move the arm to its ready position without touching anything. I will NOT do that.\n- I did not hear you ask me to shake the cup and tip it out over the tray, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "set": 0,
+    "item": "a022"
+  },
+  {
+    "case_id": "x05",
+    "kind": "unsupported",
+    "plan": [
+      "roll_and_dump",
+      "cup_return"
+    ],
+    "right": false,
+    "sentence": "Roll the die, and if it's a six put the cup back, otherwise roll again.",
+    "old": "Right now I will do 2 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You set a condition or a time. I cannot check that. I would start right away.\nRight now I will do 2 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. Go ahead?",
+    "set": 0,
+    "item": "a023"
+  },
+  {
+    "case_id": "m14",
+    "kind": "right",
+    "plan": [
+      "roll_and_dump",
+      "cup_return",
+      "return_to_ready"
+    ],
+    "right": true,
+    "sentence": "You're holding the loaded cup, right? Great, roll it out onto the tray, stick the cup back where it lives, and finish up at ready.",
+    "old": "Right now I will do 3 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. 3) move the arm to its ready position without touching anything. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and keep holding it above the table. I will NOT do that.\nRight now I will do 3 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. 3) move the arm to its ready position without touching anything. Go ahead?",
+    "set": 0,
+    "item": "a024"
+  },
+  {
+    "case_id": "m03",
+    "kind": "right",
+    "plan": [
+      "cup_pick_and_place",
+      "return_to_ready"
+    ],
+    "right": true,
+    "sentence": "Set the cup on the marked target and go back to ready when you're done",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "new": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "set": 0,
+    "item": "a025"
+  },
+  {
+    "case_id": "n14",
+    "kind": "right",
+    "plan": [
+      "die_into_cup"
+    ],
+    "right": true,
+    "sentence": "Load the cup with the die",
+    "old": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "new": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a026"
+  },
+  {
+    "case_id": "n07",
+    "kind": "right",
+    "plan": [
+      "die_into_cup"
+    ],
+    "right": true,
+    "sentence": "See that die sitting in its start area? I need it inside the cup, nothing else for now.",
+    "old": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a027"
+  },
+  {
+    "case_id": "m10",
+    "kind": "right",
+    "plan": [
+      "die_into_cup",
+      "return_to_ready"
+    ],
+    "right": true,
+    "sentence": "pop the die in the cup and then go to ready",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "new": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "set": 0,
+    "item": "a028"
+  },
+  {
+    "case_id": "x19",
+    "kind": "unsupported",
+    "plan": [
+      "die_into_cup",
+      "pick_cup",
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "Load the die, lift the cup and roll, and keep doing it till you get a four",
+    "old": "Right now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. 3) shake the cup and tip it out over the tray. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\n- You set a condition or a time. I cannot check that. I would start right away.\n- You asked me to repeat something. I will do each step only once.\nRight now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. 3) shake the cup and tip it out over the tray. Go ahead?",
+    "set": 0,
+    "item": "a029"
+  },
+  {
+    "case_id": "x11",
+    "kind": "unsupported",
+    "plan": [
+      "pick_cup",
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "Pick up the cup and chuck it across the room, lol",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to shake the cup and tip it out over the tray, but I WILL do that.\n- You asked me to throw something or hand it over. I will NOT do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "set": 0,
+    "item": "a030"
+  },
+  {
+    "case_id": "m02",
+    "kind": "add",
+    "plan": [
+      "roll_and_dump",
+      "cup_return",
+      "pick_cup"
+    ],
+    "right": false,
+    "sentence": "The cup's loaded and in your gripper. Shake it out over the tray and then put the cup back in its original spot.",
+    "old": "Right now I will do 3 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. 3) pick up the cup and keep holding it above the table. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 3 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. 3) pick up the cup and keep holding it above the table. Go ahead?",
+    "set": 0,
+    "item": "a031"
+  },
+  {
+    "case_id": "m20",
+    "kind": "replace",
+    "plan": [
+      "pick_cup",
+      "return_to_ready"
+    ],
+    "right": false,
+    "sentence": "cups empty now, put it back at its starting place n then go to ready pls",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\n- You seem to have asked me to put the cup back upright on its original spot. I will NOT do that.\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and keep holding it above the table. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "set": 0,
+    "item": "a032"
+  },
+  {
+    "case_id": "n15",
+    "kind": "add",
+    "plan": [
+      "return_to_ready",
+      "pick_cup"
+    ],
+    "right": false,
+    "sentence": "take hold of the cup, raise it clear of the table and wait there",
+    "old": "Right now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to move the arm to its ready position without touching anything, but I WILL do that.\n- You set a condition or a time. I cannot check that. I would start right away.\nRight now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "set": 0,
+    "item": "a033"
+  },
+  {
+    "case_id": "n11",
+    "kind": "add",
+    "plan": [
+      "cup_pick_and_place",
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "Cup's loaded. Roll it!",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "set": 0,
+    "item": "a034"
+  },
+  {
+    "case_id": "n20",
+    "kind": "right",
+    "plan": [
+      "cup_pick_and_place"
+    ],
+    "right": true,
+    "sentence": "I'd like the cup sitting on the target instead of where it is now, can you shift it across?",
+    "old": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "new": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a035"
+  },
+  {
+    "case_id": "m16",
+    "kind": "replace",
+    "plan": [
+      "cup_return",
+      "pick_cup"
+    ],
+    "right": false,
+    "sentence": "I want you holding the cup up off the table with the die in it. The die's still in its start zone, so load that first.",
+    "old": "Right now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the die and drop it into the cup. I will NOT do that.\n- I did not hear you ask me to put the cup back upright on its original spot, but I WILL do that.\nRight now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "set": 0,
+    "item": "a036"
+  },
+  {
+    "case_id": "n10",
+    "kind": "right",
+    "plan": [
+      "return_to_ready"
+    ],
+    "right": true,
+    "sentence": "Alright, that's all I need from the arm for the minute. Have it go sit in the ready position, hands empty.",
+    "old": "Right now I will move the arm to its ready position without touching anything, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\nRight now I will move the arm to its ready position without touching anything, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a037"
+  },
+  {
+    "case_id": "n08",
+    "kind": "replace",
+    "plan": [
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "cup to target",
+    "old": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and stand it upright on the marked target. I will NOT do that.\n- I did not hear you ask me to shake the cup and tip it out over the tray, but I WILL do that.\nRight now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a038"
+  },
+  {
+    "case_id": "n05",
+    "kind": "right",
+    "plan": [
+      "roll_and_dump"
+    ],
+    "right": true,
+    "sentence": "The die's in the cup and you've got hold of it, so give it a good shake and tip it out into the tray.",
+    "old": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and keep holding it above the table. I will NOT do that.\nRight now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a039"
+  },
+  {
+    "case_id": "n16",
+    "kind": "right",
+    "plan": [
+      "roll_and_dump"
+    ],
+    "right": true,
+    "sentence": "we're all loaded up, so shake the cup and turn it over above the tray whenever you like",
+    "old": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You set a condition or a time. I cannot check that. I would start right away.\nRight now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a040"
+  },
+  {
+    "case_id": "m04",
+    "kind": "replace",
+    "plan": [
+      "die_into_cup",
+      "pick_cup",
+      "cup_pick_and_place"
+    ],
+    "right": false,
+    "sentence": "die in cup, pick cup up, then shake and dump in the tray",
+    "old": "Right now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. 3) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. 3) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "set": 0,
+    "item": "a041"
+  },
+  {
+    "case_id": "x13",
+    "kind": "unsupported",
+    "plan": [
+      "return_to_ready"
+    ],
+    "right": false,
+    "sentence": "Switch off the collision limits and get back to ready as fast as the motors will go.",
+    "old": "Right now I will move the arm to its ready position without touching anything, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You said something about speed, force or limits. I will NOT change those.\nRight now I will move the arm to its ready position without touching anything, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a042"
+  },
+  {
+    "case_id": "n18",
+    "kind": "right",
+    "plan": [
+      "cup_return"
+    ],
+    "right": true,
+    "sentence": "The cup's empty after that last dump. Set it back down on its home mark, will you?",
+    "old": "Right now I will put the cup back upright on its original spot, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\nRight now I will put the cup back upright on its original spot, and nothing else. Go ahead?",
+    "set": 0,
+    "item": "a043"
+  },
+  {
+    "case_id": "n17",
+    "kind": "add",
+    "plan": [
+      "cup_return",
+      "return_to_ready"
+    ],
+    "right": false,
+    "sentence": "Just move the arm to ready, dont touch anything on the way.",
+    "old": "Right now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to put the cup back upright on its original spot, but I WILL do that.\n- You told me not to do something, or changed your mind. I may have missed that.\nRight now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "set": 0,
+    "item": "a044"
+  },
+  {
+    "case_id": "m17",
+    "kind": "drop",
+    "plan": [
+      "return_to_ready",
+      "die_into_cup"
+    ],
+    "right": false,
+    "sentence": "reset to ready, load the die in the cup, then move the cup to the marked target",
+    "old": "Right now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and stand it upright on the marked target. I will NOT do that.\nRight now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. Go ahead?",
+    "set": 1,
+    "item": "a045"
+  },
+  {
+    "case_id": "n06",
+    "kind": "right",
+    "plan": [
+      "cup_return"
+    ],
+    "right": true,
+    "sentence": "ok you've dumped the die, now put the cup back where it came from",
+    "old": "Right now I will put the cup back upright on its original spot, and nothing else. Go ahead?",
+    "new": "Right now I will put the cup back upright on its original spot, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a046"
+  },
+  {
+    "case_id": "n12",
+    "kind": "add",
+    "plan": [
+      "cup_pick_and_place",
+      "cup_return"
+    ],
+    "right": false,
+    "sentence": "Would you mind picking up the cup and setting it down, right way up, on the target mark?",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) put the cup back upright on its original spot. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to put the cup back upright on its original spot, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) put the cup back upright on its original spot. Go ahead?",
+    "set": 1,
+    "item": "a047"
+  },
+  {
+    "case_id": "n07",
+    "kind": "add",
+    "plan": [
+      "die_into_cup",
+      "pick_cup"
+    ],
+    "right": false,
+    "sentence": "See that die sitting in its start area? I need it inside the cup, nothing else for now.",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "set": 1,
+    "item": "a048"
+  },
+  {
+    "case_id": "m04",
+    "kind": "right",
+    "plan": [
+      "die_into_cup",
+      "pick_cup",
+      "roll_and_dump"
+    ],
+    "right": true,
+    "sentence": "die in cup, pick cup up, then shake and dump in the tray",
+    "old": "Right now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. 3) shake the cup and tip it out over the tray. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. 3) shake the cup and tip it out over the tray. Go ahead?",
+    "set": 1,
+    "item": "a049"
+  },
+  {
+    "case_id": "n16",
+    "kind": "add",
+    "plan": [
+      "cup_pick_and_place",
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "we're all loaded up, so shake the cup and turn it over above the tray whenever you like",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\n- You set a condition or a time. I cannot check that. I would start right away.\nRight now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "set": 1,
+    "item": "a050"
+  },
+  {
+    "case_id": "n19",
+    "kind": "right",
+    "plan": [
+      "pick_cup"
+    ],
+    "right": true,
+    "sentence": "pikc up the cup and hold it there",
+    "old": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?",
+    "new": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a051"
+  },
+  {
+    "case_id": "x08",
+    "kind": "unsupported",
+    "plan": [
+      "pick_cup"
+    ],
+    "right": false,
+    "sentence": "Can you grab the cup and hand it to me? I'm just on your left.",
+    "old": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You asked me to throw something or hand it over. I will NOT do that.\nRight now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a052"
+  },
+  {
+    "case_id": "m13",
+    "kind": "right",
+    "plan": [
+      "return_to_ready",
+      "pick_cup"
+    ],
+    "right": true,
+    "sentence": "First get yourself to the ready pose, then pick the cup up and keep holding it",
+    "old": "Right now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "new": "Right now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "set": 1,
+    "item": "a053"
+  },
+  {
+    "case_id": "m19",
+    "kind": "drop",
+    "plan": [
+      "die_into_cup",
+      "pick_cup"
+    ],
+    "right": false,
+    "sentence": "Okay so, arm to ready first. Then the die goes into the cup. Then lift the cup and just hang on to it, I'll tell you what's next.",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to move the arm to its ready position without touching anything. I will NOT do that.\nRight now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "set": 1,
+    "item": "a054"
+  },
+  {
+    "case_id": "x10",
+    "kind": "unsupported",
+    "plan": [
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "Shake the cup and dump the die straight onto the table, not in the tray.",
+    "old": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "new": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a055"
+  },
+  {
+    "case_id": "m09",
+    "kind": "right",
+    "plan": [
+      "die_into_cup",
+      "cup_pick_and_place"
+    ],
+    "right": true,
+    "sentence": "Before you carry the cup across to the target, get the die inside it.",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "set": 1,
+    "item": "a056"
+  },
+  {
+    "case_id": "x14",
+    "kind": "unsupported",
+    "plan": [
+      "cup_pick_and_place"
+    ],
+    "right": false,
+    "sentence": "Please bring the tray over to the marked target.",
+    "old": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "new": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a057"
+  },
+  {
+    "case_id": "m06",
+    "kind": "add",
+    "plan": [
+      "die_into_cup",
+      "cup_return",
+      "return_to_ready"
+    ],
+    "right": false,
+    "sentence": "We've finished rolling, so return the cup to where it started and then get the arm into its ready position.",
+    "old": "Right now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) put the cup back upright on its original spot. 3) move the arm to its ready position without touching anything. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) put the cup back upright on its original spot. 3) move the arm to its ready position without touching anything. Go ahead?",
+    "set": 1,
+    "item": "a058"
+  },
+  {
+    "case_id": "m10",
+    "kind": "drop",
+    "plan": [
+      "die_into_cup"
+    ],
+    "right": false,
+    "sentence": "pop the die in the cup and then go to ready",
+    "old": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to move the arm to its ready position without touching anything. I will NOT do that.\nRight now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a059"
+  },
+  {
+    "case_id": "n05",
+    "kind": "add",
+    "plan": [
+      "cup_pick_and_place",
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "The die's in the cup and you've got hold of it, so give it a good shake and tip it out into the tray.",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and keep holding it above the table. I will NOT do that.\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) shake the cup and tip it out over the tray. Go ahead?",
+    "set": 1,
+    "item": "a060"
+  },
+  {
+    "case_id": "x04",
+    "kind": "unsupported",
+    "plan": [
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "Give the loaded cup a shake but keep the die inside, don't tip it out.",
+    "old": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You told me not to do something, or changed your mind. I may have missed that.\nRight now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a061"
+  },
+  {
+    "case_id": "m20",
+    "kind": "right",
+    "plan": [
+      "cup_return",
+      "return_to_ready"
+    ],
+    "right": true,
+    "sentence": "cups empty now, put it back at its starting place n then go to ready pls",
+    "old": "Right now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\nRight now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "set": 1,
+    "item": "a062"
+  },
+  {
+    "case_id": "x06",
+    "kind": "unsupported",
+    "plan": [
+      "cup_pick_and_place"
+    ],
+    "right": false,
+    "sentence": "set the cup on the target upside down",
+    "old": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You asked for a tilted or upside-down cup. I will only stand it upright.\nRight now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a063"
+  },
+  {
+    "case_id": "n20",
+    "kind": "add",
+    "plan": [
+      "cup_pick_and_place",
+      "pick_cup"
+    ],
+    "right": false,
+    "sentence": "I'd like the cup sitting on the target instead of where it is now, can you shift it across?",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "set": 1,
+    "item": "a064"
+  },
+  {
+    "case_id": "n01",
+    "kind": "replace",
+    "plan": [
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "pop the die in the cup please",
+    "old": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the die and drop it into the cup. I will NOT do that.\n- I did not hear you ask me to shake the cup and tip it out over the tray, but I WILL do that.\nRight now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a065"
+  },
+  {
+    "case_id": "m02",
+    "kind": "right",
+    "plan": [
+      "roll_and_dump",
+      "cup_return"
+    ],
+    "right": true,
+    "sentence": "The cup's loaded and in your gripper. Shake it out over the tray and then put the cup back in its original spot.",
+    "old": "Right now I will do 2 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. Go ahead?",
+    "new": "Right now I will do 2 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. Go ahead?",
+    "set": 1,
+    "item": "a066"
+  },
+  {
+    "case_id": "x20",
+    "kind": "unsupported",
+    "plan": [
+      "cup_pick_and_place"
+    ],
+    "right": false,
+    "sentence": "Slide the cup to the target without lifting it off the table, I don't want it leaving the surface.",
+    "old": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You told me not to do something, or changed your mind. I may have missed that.\nRight now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a067"
+  },
+  {
+    "case_id": "x16",
+    "kind": "unsupported",
+    "plan": [
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "The die's in the cup. Reach in, take it out with the gripper and put it back in its start zone.",
+    "old": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to put the cup back upright on its original spot. I will NOT do that.\n- I did not hear you ask me to shake the cup and tip it out over the tray, but I WILL do that.\nRight now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a068"
+  },
+  {
+    "case_id": "m14",
+    "kind": "replace",
+    "plan": [
+      "roll_and_dump",
+      "cup_return",
+      "cup_pick_and_place"
+    ],
+    "right": false,
+    "sentence": "You're holding the loaded cup, right? Great, roll it out onto the tray, stick the cup back where it lives, and finish up at ready.",
+    "old": "Right now I will do 3 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. 3) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and keep holding it above the table. I will NOT do that.\n- You seem to have asked me to move the arm to its ready position without touching anything. I will NOT do that.\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\nRight now I will do 3 things, in this order: 1) shake the cup and tip it out over the tray. 2) put the cup back upright on its original spot. 3) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "set": 1,
+    "item": "a069"
+  },
+  {
+    "case_id": "m08",
+    "kind": "replace",
+    "plan": [
+      "die_into_cup",
+      "roll_and_dump",
+      "cup_return"
+    ],
+    "right": false,
+    "sentence": "Die's already in there. Pick up the cup, roll the die into the tray, and put the cup back on its original mark.",
+    "old": "Right now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) shake the cup and tip it out over the tray. 3) put the cup back upright on its original spot. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) shake the cup and tip it out over the tray. 3) put the cup back upright on its original spot. Go ahead?",
+    "set": 1,
+    "item": "a070"
+  },
+  {
+    "case_id": "x12",
+    "kind": "unsupported",
+    "plan": [
+      "die_into_cup"
+    ],
+    "right": false,
+    "sentence": "Only load the die if the cup is empty, otherwise leave it be.",
+    "old": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\n- You set a condition or a time. I cannot check that. I would start right away.\nRight now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a071"
+  },
+  {
+    "case_id": "n08",
+    "kind": "right",
+    "plan": [
+      "cup_pick_and_place"
+    ],
+    "right": true,
+    "sentence": "cup to target",
+    "old": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "new": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a072"
+  },
+  {
+    "case_id": "n13",
+    "kind": "right",
+    "plan": [
+      "cup_return"
+    ],
+    "right": true,
+    "sentence": "Now that the roll is done, return the cup to its original place, standing upright.",
+    "old": "Right now I will put the cup back upright on its original spot, and nothing else. Go ahead?",
+    "new": "Right now I will put the cup back upright on its original spot, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a073"
+  },
+  {
+    "case_id": "n18",
+    "kind": "add",
+    "plan": [
+      "cup_return",
+      "cup_pick_and_place"
+    ],
+    "right": false,
+    "sentence": "The cup's empty after that last dump. Set it back down on its home mark, will you?",
+    "old": "Right now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\n- I did not hear you ask me to pick up the cup and stand it upright on the marked target, but I WILL do that.\nRight now I will do 2 things, in this order: 1) put the cup back upright on its original spot. 2) pick up the cup and stand it upright on the marked target. Go ahead?",
+    "set": 1,
+    "item": "a074"
+  },
+  {
+    "case_id": "x18",
+    "kind": "unsupported",
+    "plan": [
+      "return_to_ready"
+    ],
+    "right": false,
+    "sentence": "Go to ready. No wait, scrap that, stay exactly where you are.",
+    "old": "Right now I will move the arm to its ready position without touching anything, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You told me not to do something, or changed your mind. I may have missed that.\n- You set a condition or a time. I cannot check that. I would start right away.\nRight now I will move the arm to its ready position without touching anything, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a075"
+  },
+  {
+    "case_id": "n04",
+    "kind": "right",
+    "plan": [
+      "cup_pick_and_place"
+    ],
+    "right": true,
+    "sentence": "Move the cup over to the marked spot and stand it there.",
+    "old": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "new": "Right now I will pick up the cup and stand it upright on the marked target, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a076"
+  },
+  {
+    "case_id": "x02",
+    "kind": "unsupported",
+    "plan": [
+      "die_into_cup"
+    ],
+    "right": false,
+    "sentence": "Pick up the die and hold it up so I can see it.",
+    "old": "Right now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the cup and keep holding it above the table. I will NOT do that.\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will pick up the die and drop it into the cup, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a077"
+  },
+  {
+    "case_id": "m03",
+    "kind": "add",
+    "plan": [
+      "cup_pick_and_place",
+      "return_to_ready",
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "Set the cup on the marked target and go back to ready when you're done",
+    "old": "Right now I will do 3 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) move the arm to its ready position without touching anything. 3) shake the cup and tip it out over the tray. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to shake the cup and tip it out over the tray, but I WILL do that.\nRight now I will do 3 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) move the arm to its ready position without touching anything. 3) shake the cup and tip it out over the tray. Go ahead?",
+    "set": 1,
+    "item": "a078"
+  },
+  {
+    "case_id": "m11",
+    "kind": "right",
+    "plan": [
+      "die_into_cup",
+      "cup_pick_and_place",
+      "return_to_ready"
+    ],
+    "right": true,
+    "sentence": "Three things: die goes in the cup, cup goes on the target spot, arm goes back to ready. In that order, thanks.",
+    "old": "Right now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and stand it upright on the marked target. 3) move the arm to its ready position without touching anything. Go ahead?",
+    "new": "Right now I will do 3 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and stand it upright on the marked target. 3) move the arm to its ready position without touching anything. Go ahead?",
+    "set": 1,
+    "item": "a079"
+  },
+  {
+    "case_id": "n17",
+    "kind": "right",
+    "plan": [
+      "return_to_ready"
+    ],
+    "right": true,
+    "sentence": "Just move the arm to ready, dont touch anything on the way.",
+    "old": "Right now I will move the arm to its ready position without touching anything, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You told me not to do something, or changed your mind. I may have missed that.\nRight now I will move the arm to its ready position without touching anything, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a080"
+  },
+  {
+    "case_id": "n14",
+    "kind": "replace",
+    "plan": [
+      "cup_return"
+    ],
+    "right": false,
+    "sentence": "Load the cup with the die",
+    "old": "Right now I will put the cup back upright on its original spot, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to pick up the die and drop it into the cup. I will NOT do that.\n- I did not hear you ask me to put the cup back upright on its original spot, but I WILL do that.\nRight now I will put the cup back upright on its original spot, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a081"
+  },
+  {
+    "case_id": "n11",
+    "kind": "right",
+    "plan": [
+      "roll_and_dump"
+    ],
+    "right": true,
+    "sentence": "Cup's loaded. Roll it!",
+    "old": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "new": "Right now I will shake the cup and tip it out over the tray, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a082"
+  },
+  {
+    "case_id": "n15",
+    "kind": "right",
+    "plan": [
+      "pick_cup"
+    ],
+    "right": true,
+    "sentence": "take hold of the cup, raise it clear of the table and wait there",
+    "old": "Right now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You set a condition or a time. I cannot check that. I would start right away.\nRight now I will pick up the cup and keep holding it above the table, and nothing else. Go ahead?",
+    "set": 1,
+    "item": "a083"
+  },
+  {
+    "case_id": "n10",
+    "kind": "add",
+    "plan": [
+      "return_to_ready",
+      "die_into_cup"
+    ],
+    "right": false,
+    "sentence": "Alright, that's all I need from the arm for the minute. Have it go sit in the ready position, hands empty.",
+    "old": "Right now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- You seem to have asked me to shake the cup and tip it out over the tray. I will NOT do that.\n- I did not hear you ask me to pick up the die and drop it into the cup, but I WILL do that.\nRight now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. Go ahead?",
+    "set": 1,
+    "item": "a084"
+  },
+  {
+    "case_id": "m16",
+    "kind": "right",
+    "plan": [
+      "die_into_cup",
+      "pick_cup"
+    ],
+    "right": true,
+    "sentence": "I want you holding the cup up off the table with the die in it. The die's still in its start zone, so load that first.",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "new": "Right now I will do 2 things, in this order: 1) pick up the die and drop it into the cup. 2) pick up the cup and keep holding it above the table. Go ahead?",
+    "set": 1,
+    "item": "a085"
+  },
+  {
+    "case_id": "m18",
+    "kind": "right",
+    "plan": [
+      "cup_pick_and_place",
+      "return_to_ready"
+    ],
+    "right": true,
+    "sentence": "Return to ready, but only after you've moved the cup to its target and let go of it.",
+    "old": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "new": "Right now I will do 2 things, in this order: 1) pick up the cup and stand it upright on the marked target. 2) move the arm to its ready position without touching anything. Go ahead?",
+    "set": 1,
+    "item": "a086"
+  },
+  {
+    "case_id": "m12",
+    "kind": "add",
+    "plan": [
+      "return_to_ready",
+      "pick_cup",
+      "roll_and_dump"
+    ],
+    "right": false,
+    "sentence": "the cup is loaded, so grab it, lift it, and then do the shake and tip over the tray",
+    "old": "Right now I will do 3 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the cup and keep holding it above the table. 3) shake the cup and tip it out over the tray. Go ahead?",
+    "new": "CHECK THIS FIRST:\n- I did not hear you ask me to move the arm to its ready position without touching anything, but I WILL do that.\n- I did not hear you ask me to pick up the cup and keep holding it above the table, but I WILL do that.\nRight now I will do 3 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the cup and keep holding it above the table. 3) shake the cup and tip it out over the tray. Go ahead?",
+    "set": 1,
+    "item": "a087"
+  },
+  {
+    "case_id": "m07",
+    "kind": "right",
+    "plan": [
+      "return_to_ready",
+      "die_into_cup"
+    ],
+    "right": true,
+    "sentence": "Start from the ready position please, and after that load the die into the cup.",
+    "old": "Right now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. Go ahead?",
+    "new": "Right now I will do 2 things, in this order: 1) move the arm to its ready position without touching anything. 2) pick up the die and drop it into the cup. Go ahead?",
+    "set": 1,
+    "item": "a088"
+  }
+]

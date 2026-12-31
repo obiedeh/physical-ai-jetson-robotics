@@ -9,12 +9,14 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 from typing import Annotated, Any
 
 import typer
 
 from agents.command_agent.harness import (
+    INTENT_RULES,
     MoveItSimulation,
     campaign_preflight,
     campaign_report,
@@ -54,6 +56,12 @@ class LaunchPlanner:
             command = os.environ.get("SYNRIA_TASK_PLANNER_COMMAND", "")
             return ExternalPlanner(command).plan(utterance, context)
         raise ValueError("planner must be deterministic, anthropic, openai or external")
+
+
+def ask_operator(question: str) -> bool:
+    """Ask on stderr so stdout stays JSON; only a typed "yes" confirms."""
+    typer.echo(f"{question} Type yes to continue: ", err=True, nl=False)
+    return sys.stdin.readline().strip().lower() == "yes"
 
 
 def command(
@@ -97,6 +105,13 @@ def command(
     trial_ledger: Annotated[
         Path | None, typer.Option(help="Original append-only trial JSONL for --report-profile.")
     ] = None,
+    intent_rules: Annotated[
+        str, typer.Option(help="intent_rules_v1 (default) or intent_rules_v2")
+    ] = "intent_rules_v1",
+    confirm: Annotated[
+        bool,
+        typer.Option("--confirm", help="Ask about plans that intent_rules_v2 cannot check."),
+    ] = False,
     confirm_5090_released: Annotated[
         bool, typer.Option("--confirm-5090-released", help="Operator release for this batch only.")
     ] = False,
@@ -113,6 +128,8 @@ def command(
             or simulation_domain_id is not None
             or planner != "deterministic"
             or monitor != "deterministic"
+            or intent_rules != "intent_rules_v1"
+            or confirm
             or (
                 preflight_profile is not None
                 and (report_profile is not None or trial_ledger is not None)
@@ -159,6 +176,10 @@ def command(
             raise ValueError("dry-run and hardware enable cannot be combined")
         if monitor not in ("deterministic", "anthropic", "openai"):
             raise ValueError("monitor must be deterministic or a known provider")
+        if intent_rules not in INTENT_RULES:
+            raise ValueError("unknown intent rules version")
+        if confirm and (intent_rules != "intent_rules_v2" or not sys.stdin.isatty()):
+            raise ValueError("--confirm needs intent_rules_v2 and an operator at a terminal")
         return parse_json(context.read_bytes()) if context else []
 
     root = Path(__file__).resolve().parents[2]
@@ -175,6 +196,8 @@ def command(
         enable_hardware=enable_hardware,
         root=root,
         provenance=host_provenance(),
+        intent_rules=intent_rules,
+        confirm=ask_operator if confirm else None,
     )
     typer.echo(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     raise typer.Exit(2 if result["decision"]["outcome"] == "blocked" else 0)
